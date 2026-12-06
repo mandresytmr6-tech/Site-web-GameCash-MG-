@@ -313,6 +313,34 @@ nav.bn{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in
 .cin{text-align:center;font-size:1.8rem!important;letter-spacing:.4em;font-weight:800;padding:0 0 0 .4em!important}
 .dm{background:var(--pri2);color:var(--pri);border-radius:14px;padding:12px;font-size:.82rem;margin-top:14px;text-align:center}.dm b{letter-spacing:.2em;font-size:1.05rem}
 .rc h2,.rc .sub,.rc .fg,.rc .dm,.rc .btn,.rc .hint{animation:fup .45s both}.rc .btn.full{box-shadow:0 8px 18px rgba(11,99,246,.32)}
+/* ===== Code de vérification : 6 cases (inscription + mot de passe oublié) ===== */
+.otp{display:flex;gap:8px;justify-content:center;margin:6px 0 4px;animation:fup .45s both}
+.otp .oc{width:46px;height:58px;border-radius:14px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font:800 1.65rem/1 inherit;font-family:inherit;text-align:center;padding:0;outline:0;caret-color:var(--pri);-webkit-appearance:none;appearance:none;transition:border-color .18s,box-shadow .18s,transform .18s,background .18s,color .18s}
+.otp .oc:focus{border-color:var(--pri);box-shadow:0 0 0 4px var(--pri2);transform:translateY(-2px)}
+.otp .oc.f{border-color:var(--pri);background:var(--pri2)}
+.otp .oc:disabled{opacity:.45}
+.otp.bz .oc{border-color:var(--pri);animation:otpb .9s ease-in-out infinite}
+.otp.bz .oc:nth-child(2){animation-delay:.07s}.otp.bz .oc:nth-child(3){animation-delay:.14s}.otp.bz .oc:nth-child(4){animation-delay:.21s}.otp.bz .oc:nth-child(5){animation-delay:.28s}.otp.bz .oc:nth-child(6){animation-delay:.35s}
+.otp.ok .oc{border-color:#16b364;background:#16b3641a;color:#16b364;transform:none}
+.otp.er .oc{border-color:#ff3b5c;background:#ff3b5c14;color:#ff3b5c}
+.otp.er{animation:otps .4s}
+@keyframes otpb{50%{transform:translateY(-5px)}}
+@keyframes otps{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.otm{display:block;text-align:center;min-height:1.4em;margin:8px 0 2px;font-size:.86rem;font-weight:600;color:var(--mut)}
+.otm.er{color:#ff3b5c}.otm.ok{color:#16b364}
+.otx{margin:12px 0 4px;padding:10px 14px;border-radius:14px;background:var(--pri2);color:var(--pri);font-size:.84rem;font-weight:600;text-align:center;line-height:1.45}
+.otx b{font-variant-numeric:tabular-nums;font-size:.98rem}
+.otx.ex{background:#ff3b5c14;color:#ff3b5c}
+.vhow{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:.85rem;color:var(--mut);counter-reset:v}
+.vhow li{counter-increment:v;display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.vhow li::before{content:counter(v);flex:none;width:22px;height:22px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font-size:.72rem;font-weight:800;margin-top:1px}
+.vhow b{color:var(--tx)}
+.ors{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px;font-size:.84rem;color:var(--mut);text-align:center}
+.ors .lk[disabled]{opacity:.5;pointer-events:none}
+.rc .otp,.rc .otx,.rc .vhow,.rc .ors{animation:fup .45s both}
+@media(max-width:380px){.otp{gap:6px}.otp .oc{width:41px;height:52px;font-size:1.45rem;border-radius:12px}}
+@media(prefers-reduced-motion:reduce){.otp.bz .oc,.otp.er{animation:none}}
+
 
 .tabs{position:relative}.tabs .pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 12px)/2);border-radius:11px;background:var(--pri);box-shadow:0 4px 12px rgba(11,99,246,.3);transform:translateX(calc(var(--i,0)*(100% + 4px)));transition:transform .5s cubic-bezier(.65,0,.25,1)}.tabs.t3 .pill{width:calc((100% - 16px)/3)}
 .tabs button{position:relative;z-index:1;transition:color .3s}.tabs button:not(.on){color:var(--pri)}.tabs button.on{background:none!important;box-shadow:none!important;color:#fff;animation:none!important}
@@ -6154,32 +6182,236 @@ document.addEventListener("change",function(e){var t=e.target;if(t&&t.id==="aT")
 document.addEventListener("input",function(e){var t=e.target,g=t.closest&&t.closest(".fg");if(g&&g.classList.contains("bad"))fe(t.id,"");
   if(t.id==="aP"&&tab==="up"&&!sess){var v=t.value,s=(v.length>=6)+(v.length>=10)+(/[a-z]/.test(v)&&/[A-Z]/.test(v))+/\d/.test(v)+/[^A-Za-z0-9]/.test(v),bar=$(".str i");bar.style.width=(v?Math.max(1,s)*20:0)+"%";bar.style.background=s<=2?"#ff3b5c":s<=3?"#ffb020":"#16b364";$("#strT").textContent=v?(s<=2?"Faible":s<=3?"Moyen":"Fort"):""}});
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT"&&e.target.type!=="checkbox"&&e.target.closest("#accBox")){var g=$("#aGo")||$("#aSave")||$("#aPw");if(g)g.click()}});
-var rstep=1,rcode="",rec=document.createElement("div");rec.id="rec";rec.className="rec";document.body.appendChild(rec);
+var rstep=1,rcode="",rsb=false,rMask="",rCodeOk="",rTm=0,rOT=null,vOT=null,vf=null,vfKeep=null,rec=document.createElement("div");rec.id="rec";rec.className="rec";document.body.appendChild(rec);
+var vfy=document.createElement("div");vfy.id="vfy";vfy.className="rec";document.body.appendChild(vfy);
 function gen(){rcode=String(Math.floor(100000+Math.random()*900000))}
+/* ----- appel de la fonction Supabase « account-otp » (envoi + vérification des codes e-mail) ----- */
+function acc(action,body){
+  body=body||{};body.action=action;
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},20000);
+  return fetch(SB_URL+"/functions/v1/account-otp",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined}).then(function(r){
+    clearTimeout(tm);
+    return r.json().catch(function(){return{}}).then(function(d){if(r.ok&&d&&d.ok)return d;d=d||{};if(!d.message)d.message="Une erreur est survenue. Réessayez.";throw d})
+  },function(){clearTimeout(tm);throw {error:"network",message:"Connexion impossible. Vérifiez votre réseau puis réessayez."}})
+}
+/* ----- cases du code : une case par chiffre, collage possible, vérification automatique au 6e chiffre ----- */
+function otpHtml(id){
+  var h='<div class="otp" id="'+id+'" role="group" aria-label="Code de vérification à 6 chiffres">';
+  for(var i=0;i<6;i++)h+='<input class="oc" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="'+(i?"off":"one-time-code")+'" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Chiffre '+(i+1)+' sur 6" data-i="'+i+'">';
+  return h+'</div><small class="otm" id="'+id+'M" role="status" aria-live="polite"></small>'
+}
+function otpBind(root,done){
+  var ins=Array.prototype.slice.call(root.querySelectorAll(".oc"));
+  function val(){return ins.map(function(x){return x.value}).join("")}
+  function sync(){ins.forEach(function(x){x.classList.toggle("f",!!x.value);x.dataset.p=x.value})}
+  function busyNow(){return root.classList.contains("bz")||root.classList.contains("ok")||root.classList.contains("er")}
+  function chk(){sync();var v=val();if(v.length===6&&!busyNow())done(v)}
+  function fill(from,str){var d=String(str).replace(/\D/g,""),k=0;for(;k<d.length&&from+k<6;k++)ins[from+k].value=d.charAt(k);return k}
+  ins.forEach(function(el,i){
+    el.addEventListener("input",function(){
+      var d=el.value.replace(/\D/g,"");
+      if(d.length===2&&el.dataset.p&&d.charAt(0)===el.dataset.p)d=d.charAt(1);
+      if(!d){el.value="";sync();return}
+      el.value=d.charAt(0);
+      var used=1;if(d.length>1)used+=fill(i+1,d.slice(1));
+      var nx=Math.min(i+used,5);ins[nx].focus();
+      chk()
+    });
+    el.addEventListener("keydown",function(e){
+      if(e.key==="Backspace"){
+        if(!el.value&&i>0){e.preventDefault();ins[i-1].value="";ins[i-1].focus();sync()}
+        else{setTimeout(sync,0)}
+      }
+      else if(e.key==="ArrowLeft"&&i>0){e.preventDefault();ins[i-1].focus()}
+      else if(e.key==="ArrowRight"&&i<5){e.preventDefault();ins[i+1].focus()}
+      else if(e.key==="Enter"){e.preventDefault();chk()}
+    });
+    el.addEventListener("paste",function(e){
+      var t=(e.clipboardData||window.clipboardData).getData("text"),d=String(t).replace(/\D/g,"");
+      if(!d)return;e.preventDefault();
+      ins.forEach(function(x){x.value=""});var k=fill(0,d);ins[Math.min(k,6)-1].focus();chk()
+    });
+    el.addEventListener("focus",function(){try{el.select()}catch(_){}})
+  });
+  return {
+    val:val,
+    focus:function(){var f=ins.filter(function(x){return !x.value})[0]||ins[5];f.focus()},
+    clear:function(){ins.forEach(function(x){x.value="";x.disabled=false});sync();ins[0].focus()},
+    reset:function(){root.className="otp";delete root.dataset.dead;ins.forEach(function(x){x.value="";x.disabled=false});sync();ins[0].focus()},
+    lock:function(){ins.forEach(function(x){x.disabled=true})}
+  }
+}
+/* ----- compte à rebours : « expire dans 1 h » + délai avant de pouvoir renvoyer le code ----- */
+var otpS={r:{exp:0,re:0},v:{exp:0,re:0}};
+function mmss(ms){var t=Math.max(0,Math.ceil(ms/1000)),m=Math.floor(t/60);return (m<10?"0":"")+m+":"+("0"+t%60).slice(-2)}
+function hhmm(t){try{return new Date(t).toLocaleTimeString("fr-FR",{timeZone:"Indian/Antananarivo",hour:"2-digit",minute:"2-digit"}).replace(":","h")}catch(e){return ""}}
+function otpTick(){
+  ["r","v"].forEach(function(k){
+    var st=otpS[k],t=$("#"+k+"T"),b=$("#"+k+"R");if(!t&&!b)return;
+    var left=st.exp-Date.now();
+    if(t){
+      var ex=left<=0;t.classList.toggle("ex",ex);
+      t.innerHTML=ex?"Ce code a expiré. Demandez-en un nouveau avec « Renvoyer le code ».":"Ce code expire dans 1 heure · il reste <b>"+mmss(left)+"</b> (jusqu’à "+hhmm(st.exp)+", heure de Madagascar)";
+      if(ex){var o=$("#"+k+"O");if(o&&!o.dataset.dead){o.dataset.dead="1";(k==="r"?rOT:vOT)&&(k==="r"?rOT:vOT).lock()}}
+    }
+    if(b&&!b.dataset.wait){var w=Math.ceil((st.re-Date.now())/1000);b.disabled=w>0;b.textContent=w>0?"Renvoyer le code ("+w+" s)":"Renvoyer le code"}
+  })
+}
+function otpStart(){clearInterval(rTm);rTm=setInterval(otpTick,1000);otpTick()}
+function otpStop(){if(!rec.classList.contains("on")&&!vfy.classList.contains("on"))clearInterval(rTm)}
+/* ================= MOT DE PASSE OUBLIÉ ================= */
 function recRender(){
   var s=rstep,h="",ic=s===2?"mail":s===4?"check":"lock",st="";
   [1,2,3].forEach(function(k){st+='<i class="'+(k<=Math.min(s,3)?"on":"")+'"></i>'});
-  if(s===1)h='<h2>Mot de passe oublié ?</h2><p class="sub">Pas d’inquiétude : indiquez l’e-mail de votre compte et nous vous enverrons un code de vérification.</p>'+fld("rE","E-mail","email","vous@exemple.com","email")+'<button class="btn full" id="recGo"><span>Envoyer le code</span></button>';
-  else if(s===2)h='<h2>Consultez votre e-mail</h2><p class="sub">Saisissez le code reçu par e-mail à <b>'+esc(rsM)+'</b>.</p><div class="fg"><div class="pw"><input class="fld cin" id="rC" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="••••••"></div><small class="em"></small></div><button class="btn full" id="recGo"><span>Vérifier le code</span></button><p class="hint">Pas reçu ? <button class="lk" id="recResend">Renvoyer le code</button></p>';
-  else if(s===3)h='<h2>Nouveau mot de passe</h2><p class="sub">Choisissez un mot de passe d’au moins 8 caractères.</p>'+fld("rP","Nouveau mot de passe","password","8 caractères minimum","new-password")+fld("rP2","Confirmer le mot de passe","password","Saisissez-le à nouveau","new-password")+'<button class="btn full" id="recGo"><span>Enregistrer</span></button>';
+  if(s===1)h='<h2>Mot de passe oublié ?</h2><p class="sub">Pas d’inquiétude. Indiquez l’e-mail de votre compte : nous vous envoyons un code à 6 chiffres pour choisir un nouveau mot de passe.</p>'+fld("rE","E-mail du compte","email","vous@exemple.com","email")+'<small class="otm er" id="rErr" role="alert"></small><button class="btn full" id="recGo"><span>Envoyer le code</span></button><ol class="vhow"><li>Vous recevez un e-mail de <b>GameCash MG</b> avec un code à 6 chiffres.</li><li>Vous saisissez le code : il se vérifie tout seul, sans bouton.</li><li>Vous choisissez votre nouveau mot de passe.</li></ol>';
+  else if(s===2)h='<h2>Entrez le code</h2><p class="sub">Si un compte existe avec <b>'+esc(rMask||rsM)+'</b>, un code à 6 chiffres vient d’y être envoyé. Saisissez-le dans les cases : la vérification est automatique.</p>'+otpHtml("rO")+'<div class="otx" id="rT"></div><div class="ors"><span>Rien reçu ? Regardez aussi dans vos courriers indésirables (spam).</span><button type="button" class="lk" id="rR">Renvoyer le code</button><button type="button" class="lk" id="rChg">Changer d’adresse e-mail</button></div>';
+  else if(s===3)h='<h2>Nouveau mot de passe</h2><p class="sub">Code vérifié ✓ Choisissez un mot de passe d’au moins 8 caractères. Vos anciens appareils seront déconnectés.</p>'+fld("rP","Nouveau mot de passe","password","8 caractères minimum","new-password",'<div class="str"><i></i></div><small class="sl2" id="rStr"></small>')+fld("rP2","Confirmer le mot de passe","password","Saisissez-le à nouveau","new-password")+'<button class="btn full" id="recGo"><span>Enregistrer le mot de passe</span></button>';
   else h='<h2>Mot de passe mis à jour</h2><p class="sub">Votre compte est de nouveau protégé. Connectez-vous dès maintenant avec votre nouveau mot de passe.</p><button class="btn full" id="recDone"><span>Se connecter</span></button>';
   rec.innerHTML='<div class="rc'+(s===4?" ok":"")+'"><div class="rt"><button id="recBack" aria-label="Retour"><svg><use href="#i-back"/></svg></button><b>Récupération du compte</b></div>'+(s<4?'<div class="rs">'+st+'</div>':"")+'<div class="ri"><svg><use href="#i-'+ic+'"/></svg></div>'+h+'</div>';
+  if(s===2){rOT=otpBind($("#rO"),recVerify);otpStart();setTimeout(function(){if(rOT)rOT.focus()},350)}
 }
-function openRec(){var pe=$("#aM")?$("#aM").value.trim():"";rstep=1;rsM="";recRender();if(pe)$("#rE").value=pe;rec.classList.add("on");document.body.style.overflow="hidden";rec.scrollTop=0}
-function closeRec(){rec.classList.remove("on");document.body.style.overflow=""}
-function rbusy(fn){var g=$("#recGo");g.classList.add("ld");g.disabled=true;setTimeout(fn,700)}
-rec.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;
-  if(t.id==="recBack"){if(rstep>1&&rstep<4){rstep--;recRender()}else closeRec()}
-  else if(t.id==="recResend"){gen();recRender();toast("Nouveau code envoyé")}
+function openRec(){
+  var pe=$("#aM")?$("#aM").value.trim():"";
+  rstep=1;rsM="";rMask="";rsb=false;rCodeOk="";recRender();
+  if(pe&&$("#rE"))$("#rE").value=pe;
+  rec.classList.add("on");document.body.style.overflow="hidden";rec.scrollTop=0;
+  setTimeout(function(){var x=$("#rE");if(x&&!x.value)x.focus()},400)
+}
+function closeRec(){rec.classList.remove("on");if(!vfy.classList.contains("on"))document.body.style.overflow="";rCodeOk="";otpStop()}
+function recSend(btn){
+  var m=$("#rE").value.trim().toLowerCase(),er=$("#rErr");er.textContent="";
+  if(vchk([["rE",/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m),"Veuillez saisir une adresse e-mail valide."]]))return;
+  btn.classList.add("ld");btn.disabled=true;
+  acc("recovery_send",{email:m}).then(function(d){
+    rsM=m;rMask=d.to||"";rsb=false;
+    otpS.r.exp=Date.now()+(d.expires_in||3600)*1000;otpS.r.re=Date.now()+(d.resend_in||60)*1000;
+    rstep=2;recRender()
+  },function(x){
+    btn.classList.remove("ld");btn.disabled=false;
+    if(x&&x.error==="bad_email")fe("rE",x.message);else er.textContent=(x&&x.message)||"Erreur. Réessayez."
+  })
+}
+function recVerify(v){
+  var o=$("#rO"),m=$("#rOM");if(!o)return;
+  o.classList.add("bz");m.className="otm";m.textContent="Vérification du code…";
+  acc("recovery_check",{email:rsM,code:v}).then(function(){
+    o.classList.remove("bz");o.classList.add("ok");m.className="otm ok";m.textContent="Code correct ✓";rCodeOk=v;
+    setTimeout(function(){if(rstep===2){rstep=3;recRender();setTimeout(function(){var x=$("#rP");if(x)x.focus()},300)}},650)
+  },function(x){
+    o.classList.remove("bz");
+    if(x&&x.error==="network"){m.className="otm er";m.textContent=x.message+" Modifiez un chiffre ou appuyez sur Entrée pour réessayer.";return}
+    o.classList.add("er");m.className="otm er";m.textContent=(x&&x.message)||"Code incorrect.";
+    var dead=x&&x.reason&&x.reason!=="wrong"&&x.reason!=="format";
+    setTimeout(function(){o.classList.remove("er");if(dead){o.dataset.dead="1";rOT.lock()}else{rOT.clear()}},750)
+  })
+}
+function recResend(b){
+  if(otpS.r.re>Date.now())return;
+  b.dataset.wait="1";b.disabled=true;var m=$("#rOM");
+  acc("recovery_send",{email:rsM}).then(function(d){
+    delete b.dataset.wait;
+    otpS.r.exp=Date.now()+(d.expires_in||3600)*1000;otpS.r.re=Date.now()+(d.resend_in||60)*1000;
+    rOT.reset();m.className="otm ok";m.textContent="Nouveau code envoyé ✓ L’ancien code ne fonctionne plus.";otpTick();toast("Nouveau code envoyé")
+  },function(x){
+    delete b.dataset.wait;
+    if(x&&x.retry_after)otpS.r.re=Date.now()+x.retry_after*1000;
+    m.className="otm er";m.textContent=(x&&x.message)||"Envoi impossible. Réessayez.";otpTick()
+  })
+}
+function recReset(btn){
+  var p=$("#rP").value;
+  if(vchk([["rP",p.length>=8,"8 caractères minimum."],["rP2",$("#rP2").value===p,"Les mots de passe ne correspondent pas."]]))return;
+  btn.classList.add("ld");btn.disabled=true;
+  var ok=function(){btn.classList.remove("ld");btn.disabled=false;rstep=4;rCodeOk="";recRender();toast("Mot de passe mis à jour")};
+  var ko=function(x){
+    btn.classList.remove("ld");btn.disabled=false;
+    if(x&&x.error==="code"){rstep=2;recRender();var m=$("#rOM");if(m){m.className="otm er";m.textContent=x.message}return}
+    if(x&&(x.error==="bad_password"||x.error==="weak_password"||x.error==="same_password"))fe("rP",x.message);else fe("rP2",(x&&x.message)||"Erreur. Réessayez.")
+  };
+  if(rsb&&sb){sb.auth.updateUser({password:p}).then(function(r){if(r.error)return ko({message:emsg(r.error)});ok()},function(){ko({message:"Connexion impossible. Réessayez."})});return}
+  acc("recovery_reset",{email:rsM,code:rCodeOk,password:p}).then(ok,ko)
+}
+rec.addEventListener("click",function(e){
+  var t=e.target.closest("button");if(!t||t.disabled)return;
+  if(t.id==="recBack"){
+    if(rstep===3&&rsb){closeRec();return}
+    if(rstep>1&&rstep<4){rstep--;recRender();if(rstep===1&&rsM&&$("#rE"))$("#rE").value=rsM}else closeRec()
+  }
+  else if(t.id==="rChg"){rstep=1;recRender();var x=$("#rE");if(x){x.value=rsM;x.focus()}}
+  else if(t.id==="rR"){recResend(t)}
   else if(t.id==="recDone"){closeRec();tab="in";go("account");renderAcc();var a=$("#aM");if(a)a.value=rsM}
-  else if(t.id==="recGo"){
-    if(rstep===1){var m=$("#rE").value.trim().toLowerCase(),u=users.filter(function(x){return x.m===m})[0];if(vchk([["rE",/^\S+@\S+\.\S+$/.test(m),"Veuillez saisir une adresse e-mail valide."]])||vchk([["rE",!!u,"Aucun compte avec cet e-mail."]]))return;rsM=m;rbusy(function(){gen();rstep=2;recRender()})}
-    else if(rstep===2){if(vchk([["rC",$("#rC").value===rcode,"Code incorrect. Veuillez réessayer."]]))return;rbusy(function(){rstep=3;recRender()})}
-    else if(rstep===3){var p=$("#rP").value;if(vchk([["rP",p.length>=8,"8 caractères minimum."],["rP2",$("#rP2").value===p,"Les mots de passe ne correspondent pas."]]))return;rbusy(function(){var x=users.filter(function(y){return y.m===rsM})[0];if(x){x.h=hp(p);store.set("gc_users",users)}rstep=4;recRender();toast("Mot de passe mis à jour")})}
-  }});
-rec.addEventListener("input",function(e){var t=e.target;if(t.id==="rC")t.value=t.value.replace(/\D/g,"").slice(0,8)});
-rec.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT"){var g=$("#recGo");if(g)g.click()}});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closeRec()});
+  else if(t.id==="recGo"){if(rstep===1)recSend(t);else if(rstep===3)recReset(t)}
+});
+rec.addEventListener("input",function(e){
+  var t=e.target;
+  if(t.id==="rP"){
+    var v=t.value,sc=(v.length>=6)+(v.length>=10)+(/[a-z]/.test(v)&&/[A-Z]/.test(v))+/\d/.test(v)+/[^A-Za-z0-9]/.test(v),bar=$(".str i",rec);
+    if(bar){bar.style.width=(v?Math.max(1,sc)*20:0)+"%";bar.style.background=sc<=2?"#ff3b5c":sc<=3?"#ffb020":"#16b364";var tx=$("#rStr");if(tx)tx.textContent=v?(sc<=2?"Faible":sc<=3?"Moyen":"Fort"):""}
+  }
+});
+rec.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT"&&!e.target.classList.contains("oc")){var g=$("#recGo");if(g&&!g.disabled)g.click()}});
+/* ================= INSCRIPTION : vérification de l'e-mail par code ================= */
+function vfyRender(){
+  if(!vf)return;
+  vfy.innerHTML='<div class="rc"><div class="rt"><button id="vBack" aria-label="Retour"><svg><use href="#i-back"/></svg></button><b>Vérification de votre e-mail</b></div><div class="rs"><i class="on"></i><i class="on"></i><i></i></div><div class="ri"><svg><use href="#i-mail"/></svg></div><h2>Un code vous a été envoyé</h2><p class="sub">Nous venons d’envoyer un code à 6 chiffres à <b>'+esc(vf.to||vf.email)+'</b>. Saisissez-le ci-dessous pour terminer la création de votre compte.</p>'+otpHtml("vO")+'<div class="otx" id="vT"></div><ol class="vhow"><li>Ouvrez votre messagerie (Gmail, Yahoo, Outlook…).</li><li>Cherchez l’e-mail de <b>GameCash MG</b> (regardez aussi dans les courriers indésirables).</li><li>Saisissez le code ici : la vérification est automatique et votre compte est créé tout de suite.</li></ol><div class="ors"><button type="button" class="lk" id="vR">Renvoyer le code</button><button type="button" class="lk" id="vChg">Modifier mon adresse e-mail</button></div></div>';
+  vOT=otpBind($("#vO"),vfyDo);otpS.v.exp=vf.exp;otpS.v.re=vf.re;otpStart();
+  setTimeout(function(){if(vOT)vOT.focus()},400)
+}
+function openVfy(o){
+  vf=o;vfKeep=o;vfyRender();vfy.classList.add("on");document.body.style.overflow="hidden";vfy.scrollTop=0
+}
+function closeVfy(done){
+  vfy.classList.remove("on");if(!rec.classList.contains("on"))document.body.style.overflow="";
+  if(done){vfKeep=null}
+  vf=null;otpStop()
+}
+function vfyDo(v){
+  if(!vf)return;
+  var o=$("#vO"),m=$("#vOM"),d=vf;if(!o)return;
+  o.classList.add("bz");m.className="otm";m.textContent="Vérification du code…";
+  acc("signup_create",{name:d.name,phone:d.phone,email:d.email,password:d.password,code:v}).then(function(){
+    o.classList.remove("bz");o.classList.add("ok");m.className="otm ok";m.textContent="Code correct ✓ Création de votre compte…";
+    return sb.auth.signInWithPassword({email:d.email,password:d.password}).then(function(r){
+      if(r.error){
+        m.textContent="Compte créé ✓ Ouvrez l’onglet « Connexion » pour vous connecter.";
+        setTimeout(function(){closeVfy(true);swapMode("in");setTimeout(function(){var a=$("#aM");if(a)a.value=d.email},260)},1800);return
+      }
+      try{gcTrack("signup_completed")}catch(_){}
+      closeVfy(true);toast("Compte créé. Bienvenue "+String(d.name).split(" ")[0]+" !")
+    },function(){
+      m.textContent="Compte créé ✓ Ouvrez l’onglet « Connexion » pour vous connecter.";
+      setTimeout(function(){closeVfy(true);swapMode("in")},1800)
+    })
+  },function(x){
+    o.classList.remove("bz");
+    if(x&&x.error==="network"){m.className="otm er";m.textContent=x.message+" Modifiez un chiffre ou appuyez sur Entrée pour réessayer.";return}
+    if(x&&x.error==="exists"){closeVfy(true);swapMode("in");setTimeout(function(){var a=$("#aM");if(a)a.value=d.email;fe("aP","")},260);toast("Un compte existe déjà avec cet e-mail. Connectez-vous.","red");return}
+    if(x&&SU_FIELD[x.error]&&x.error!=="exists"){closeVfy();var f=$("#"+SU_FIELD[x.error]);if(f){fe(SU_FIELD[x.error],x.message);try{f.focus()}catch(_){}}else toast(x.message,"red");return}
+    o.classList.add("er");m.className="otm er";m.textContent=(x&&x.message)||"Code incorrect.";
+    var dead=x&&x.reason&&x.reason!=="wrong"&&x.reason!=="format";
+    setTimeout(function(){o.classList.remove("er");if(dead){o.dataset.dead="1";vOT.lock()}else{vOT.clear()}},750)
+  })
+}
+function vfyResend(b){
+  if(!vf||otpS.v.re>Date.now())return;
+  b.dataset.wait="1";b.disabled=true;var m=$("#vOM");
+  acc("signup_resend",{email:vf.email}).then(function(d){
+    delete b.dataset.wait;
+    vf.exp=Date.now()+(d.expires_in||3600)*1000;vf.re=Date.now()+(d.resend_in||60)*1000;otpS.v.exp=vf.exp;otpS.v.re=vf.re;
+    vOT.reset();m.className="otm ok";m.textContent="Nouveau code envoyé ✓ L’ancien code ne fonctionne plus.";otpTick();toast("Nouveau code envoyé")
+  },function(x){
+    delete b.dataset.wait;
+    if(x&&x.retry_after){vf.re=Date.now()+x.retry_after*1000;otpS.v.re=vf.re}
+    m.className="otm er";m.textContent=(x&&x.message)||"Envoi impossible. Réessayez.";otpTick()
+  })
+}
+vfy.addEventListener("click",function(e){
+  var t=e.target.closest("button");if(!t||t.disabled)return;
+  if(t.id==="vBack")closeVfy();
+  else if(t.id==="vChg"){vfKeep=null;closeVfy();var a=$("#aM");if(a){a.focus();try{a.select()}catch(_){}}}
+  else if(t.id==="vR")vfyResend(t)
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(vfy.classList.contains("on"))closeVfy();else closeRec()}});
 var gcThBusy=0;
 window.gcToggleTheme=function(){
   if(gcThBusy)return;
@@ -6353,7 +6585,13 @@ function doAuth(){
  if(tab==="up"){var n=$("#aN").value.trim(),ph=$("#aPh").value.replace(/[\s.-]/g,""),t=$("#aT").checked;
   bad=vchk([["aN",n.length>=2,"Entrez votre nom complet."],["aPh",/^(?:\+?261|0)3[2-478]\d{7}$/.test(ph),"Numéro invalide (ex. 034 12 345 67)."],["aM",em,"Entrez une adresse e-mail valide."],["aP",p.length>=8,"8 caractères minimum."],["aP2",$("#aP2").value===p,"Les mots de passe ne correspondent pas."]]);
   $("#aTe").textContent=t?"":"Vous devez accepter les conditions.";if(!t)bad++;if(bad)return shk();if(suLock>Date.now()){suTick();return shk()}suMsg("");if(!cap&&!tsPc())return tsDefer();
-  return run(function(){return fetch(SB_URL+"/functions/v1/signup",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},body:JSON.stringify({name:n,phone:ph,email:m,password:p,captcha:cap,pc:tsPc()&&!cap?1:0}),signal:(window.AbortController?(function(){var c=new AbortController();setTimeout(function(){c.abort()},18000);return c.signal})():undefined)}).then(function(r){return r.json().catch(function(){return {}}).then(function(d){if(!r.ok||!d||!d.ok){if(d&&d.error==="captcha")throw {ts:1,fr:d.message||"Vérification de sécurité échouée. Réessayez."};if(d&&d.error==="rate_limited")throw {fr:String(d.message||"Trop de tentatives.").split(" Réessayez")[0],wait:Number(d.retry_after)||600};throw {fr:(d&&d.message)||"Inscription impossible. Réessayez.",f:d&&SU_FIELD[d.error]}}})}).then(function(){return sb.auth.signInWithPassword({email:m,password:p})}).then(function(r){if(r.error)throw {fr:"Compte créé. Ouvrez l’onglet « Connexion » pour vous connecter."};gcTrack("signup_completed");toast("Compte créé. Bienvenue "+n.split(" ")[0]+" !")})})}
+  if(vfKeep&&vfKeep.email===m&&vfKeep.exp>Date.now()){vfKeep.name=n;vfKeep.phone=ph;vfKeep.password=p;return openVfy(vfKeep)}
+  return run(function(){return acc("signup_send",{name:n,phone:ph,email:m,password:p,captcha:cap,pc:tsPc()&&!cap?1:0}).then(function(d){openVfy({name:n,phone:ph,email:m,password:p,to:d.to,exp:Date.now()+(d.expires_in||3600)*1000,re:Date.now()+(d.resend_in||60)*1000})},function(x){
+    x=x||{};
+    if(x.error==="captcha")throw {ts:1,fr:x.message||"Vérification de sécurité échouée. Réessayez."};
+    if(x.error==="rate_limited")throw {fr:String(x.message||"Trop de tentatives.").split(" Réessayez")[0],wait:Number(x.retry_after)||600};
+    throw {fr:x.message||"Inscription impossible. Réessayez.",f:SU_FIELD[x.error]}
+  })})}
  bad=vchk([["aM",em,"Entrez une adresse e-mail valide."],["aP",p.length>=1,"Entrez votre mot de passe."]]);if(bad)return shk();
  if(!cap&&!tsPc())return tsDefer();
  run(function(){return fetch(SB_URL+"/functions/v1/turnstile-login",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY,Authorization:"Bearer "+SB_KEY},body:JSON.stringify({email:m,password:p,captcha:cap,pc:tsPc()&&!cap?1:0})}).then(function(r){return r.json().catch(function(){return {}}).then(function(d){
@@ -6430,10 +6668,7 @@ document.addEventListener("click",function(e){var t=e.target.closest?e.target.cl
   sb.auth.signInWithPassword({email:sess,password:$("#aC").value}).then(function(r){if(r.error){fe("aC","Mot de passe actuel incorrect.");throw 0}return sb.auth.updateUser({password:np})}).then(function(r){if(r.error)throw r.error;toast("Mot de passe mis à jour");$$("#aBody input").forEach(function(i){i.value=""})}).catch(function(x){if(x)toast(emsg(x),"red")})}
  else if(id==="aSave"){var u=curU();if(u)setTimeout(function(){sb.auth.updateUser({data:{name:u.n,phone:u.p||""}})},0)}
 },true);
-rec.addEventListener("click",function(e){var t=e.target.closest("button");if(!t||!rsb||!sb)return;
- if(t.id==="recBack"){e.stopImmediatePropagation();rsb=false;closeRec()}
- else if(t.id==="recGo"&&rstep===3){e.stopImmediatePropagation();var p=$("#rP").value;if(vchk([["rP",p.length>=8,"8 caractères minimum."],["rP2",$("#rP2").value===p,"Les mots de passe ne correspondent pas."]]))return;
-  sb.auth.updateUser({password:p}).then(function(r){if(r.error){toast(emsg(r.error),"red");return}rsb=false;rstep=4;recRender();toast("Mot de passe mis à jour")})}},true);
+/* (Mot de passe oublié : tout est géré plus haut, par code à 6 chiffres) */
 /* ===== Supabase : catalogue, réglages, profil synchronisé, temps réel ===== */
 function payNow(o){if((o.st||"pending")!=="pending"||!o.pu||isExp(o))return"";return '<a class="btn full" href="'+esc(o.pu)+'" style="display:flex;align-items:center;justify-content:center;text-decoration:none;margin:12px 0"><span>Payer maintenant</span></a>'}
 /* ===== v5 : états de paiement (plus jamais de « vérification » quand rien n’a été payé) ===== */
@@ -6615,33 +6850,7 @@ function admBadge(){
 
 
 /*GC-AI:PUBLIC-START*/
-/* ===== Mot de passe oublié : vrai code OTP envoyé par Supabase ===== */
-var rlast=0;
-function otpSend(m,cb){
- if(!sb){toast("Service indisponible. Réessayez.","red");return cb&&cb(false)}
- sb.auth.resetPasswordForEmail(m).then(function(r){
-  if(r.error){var x=(r.error.message||"").toLowerCase();
-   toast(x.indexOf("security purposes")>-1||x.indexOf("rate")>-1?"Patientez une minute avant de redemander un code.":emsg(r.error),"red");return cb&&cb(false)}
-  rlast=Date.now();cb&&cb(true)}).catch(function(){toast("Connexion impossible. Réessayez.","red");cb&&cb(false)})}
-rec.addEventListener("click",function(e){var t=e.target.closest("button");if(!t||!sb)return;
- var done=function(){var g=$("#recGo");if(g){g.classList.remove("ld");g.disabled=false}};
- if(t.id==="recResend"){e.stopImmediatePropagation();
-  if(Date.now()-rlast<60000){toast("Patientez "+Math.ceil((60000-(Date.now()-rlast))/1000)+" s avant de renvoyer.","red");return}
-  otpSend(rsM,function(ok){if(ok)toast("Nouveau code envoyé")})}
- else if(t.id==="recGo"&&rstep===1){e.stopImmediatePropagation();
-  var m=$("#rE").value.trim().toLowerCase();
-  if(vchk([["rE",/^\S+@\S+\.\S+$/.test(m),"Veuillez saisir une adresse e-mail valide."]]))return;
-  var g=t;g.classList.add("ld");g.disabled=true;
-  otpSend(m,function(ok){done();if(ok){rsM=m;rstep=2;recRender();var c=$("#rC");if(c)c.focus()}})}
- else if(t.id==="recGo"&&rstep===2){e.stopImmediatePropagation();
-  var c=($("#rC").value||"").replace(/\D/g,"");
-  if(vchk([["rC",c.length>=6,"Veuillez saisir le code reçu par e-mail."]]))return;
-  var g2=t;g2.classList.add("ld");g2.disabled=true;window.__rvf=true;
-  sb.auth.verifyOtp({email:rsM,token:c,type:"recovery"}).then(function(r){
-   window.__rvf=false;done();
-   if(r.error||!r.data||!r.data.session){vchk([["rC",false,"Code incorrect ou expiré."]]);return}
-   rsb=true;rstep=3;recRender();toast("Code vérifié")}).catch(function(){window.__rvf=false;done();vchk([["rC",false,"Code incorrect ou expiré."]])})}
-},true);
+/* ===== Mot de passe oublié + vérification d’e-mail à l’inscription : voir « account-otp » (Supabase) ===== */
 
 
 /*GC-AI:PUBLIC-END*/
@@ -7425,6 +7634,7 @@ function actInfo(l){var a=l.action||"",d=l.detail||{},t=l.target||"",F=function(
   if(a==="order:payment")return[d.to==="success"?"Paiement reçu":"Paiement","w","pay","Commande "+t+" : "+F(OPS,d.to)+(d.total?" · "+ar(d.total):"")];
   if(a==="order:delivery")return["Livraison","i","del","Commande "+t+" : "+F(DST,d.to)];
   if(a.indexOf("delivery:")===0)return["Livraison "+F(DST,a.slice(9)).toLowerCase(),a==="delivery:completed"?"g":a==="delivery:failed"?"r":"w","del","Commande "+t+(d.item?" · "+d.item+(d.qty>1?" ×"+d.qty:""):"")];
+  if(a==="user:delete")return["Compte client supprimé","r","usr",(d.name||"Client")+(d.email?" · "+d.email:"")+(d.orders_kept?" · "+d.orders_kept+" commande(s) conservée(s)":"")];
   if(a==="user:signup")return["Nouveau compte","g","usr",(d.name||"Client")+" vient de s’inscrire"];
   if(a==="admin:login")return["Connexion admin","g","sec",t||"Administrateur"];
   if(a==="admin:login_fail")return["Connexion échouée","r","sec",(t||"?")+(d.ip?" · "+d.ip:"")];
@@ -7503,11 +7713,12 @@ async function ud(id){var u=(S.us||[]).filter(function(x){return x.id===id})[0];
  pinTxt=D.pin_set?("Créé le "+d(D.pin_created_at)+(D.pin_locked_until&&new Date(D.pin_locked_until)>new Date()?" · verrouillé jusqu’à "+d(D.pin_locked_until):"")+(D.pin_fails?" · "+D.pin_fails+" échec(s)":"")):"Pas encore créé",
  sh=D.ship&&typeof D.ship==="object"?Object.keys(D.ship).map(function(k){return D.ship[k]?esc(k)+" : "+esc(String(D.ship[k])):""}).filter(Boolean).join("<br>"):"",
  gi=D.game_ids&&typeof D.game_ids==="object"?Object.keys(D.game_ids).map(function(k){var v=D.game_ids[k];return esc(k)+" : "+esc(typeof v==="object"?JSON.stringify(v):String(v))}).join("<br>"):"";
+ var canDel=(S.me==="owner"||S.me==="admin")&&u.role!=="owner"&&(!u.role||S.me==="owner")&&String(u.email||"").toLowerCase()!==String(S.mail||"").toLowerCase();
  modal('<div class="udh"><span class="rav'+(u.role?" r-"+u.role:"")+'">'+xav(u.id,u.name)+'</span><div class="rlm"><b>'+esc(u.name)+'</b><small>'+(u.pseudo?"@"+esc(u.pseudo):esc(u.email||""))+mtB(MATR.u[u.id])+'</small></div>'+(u.role?pill([RLN[u.role]||u.role,u.role==="owner"?"g":"i"]):pill(["Client",""]))+'</div>'+
   '<div class="ust"><div><small>Commandes</small><b>'+u.orders+'</b></div><div><small>Dépensé</small><b>'+ar(u.spent)+'</b></div><div><small>Panier moyen</small><b>'+(u.orders?ar(u.spent/u.orders):"—")+'</b></div></div>'+
   kv("E-mail",u.email?esc(u.email)+" "+cpb(u.email):"")+kv("Téléphone",u.phone?esc(u.phone)+" "+cpb(u.phone):"")+kv("Inscrit le",d(u.created_at))+kv("Dernière connexion",u.last_sign_in_at?d(u.last_sign_in_at)+" · "+rel(u.last_sign_in_at):"")+
   '<h3 class="udt">Compte complet</h3>'+kv("ID compte",esc(id))+kv("Nom",esc(D.name||u.name||""))+kv("Pseudo",D.pseudo?"@"+esc(D.pseudo):"")+kv("Méthode de connexion",esc(prov||"—"))+kv("E-mail confirmé",D.email_confirmed_at?d(D.email_confirmed_at):"Non")+sk("Mot de passe",pwTxt,!!D.has_password)+sk("Code PIN carte cadeau",pinTxt,!!D.pin_set)+kv("Adresse / livraison",sh)+kv("IDs de jeu",gi)+kv("Profil modifié",d(D.profile_updated_at))+(D.banned_until&&new Date(D.banned_until)>new Date()?kv("Suspendu jusqu’à",d(D.banned_until)):"")+
-  '<div class="xr" style="margin-top:10px;gap:8px;flex-wrap:wrap">'+(u.email&&!google?'<button class="xb s" data-a="upr" data-i="'+esc(id)+'">Envoyer un lien de réinitialisation du mot de passe</button>':"")+(D.pin_set&&S.me!=="support"&&S.me!=="viewer"?'<button class="xb s" data-a="upn" data-i="'+esc(id)+'">Réinitialiser le code PIN</button>':"")+'</div>'+
+  '<div class="xr" style="margin-top:10px;gap:8px;flex-wrap:wrap">'+(u.email&&!google?'<button class="xb s" data-a="upr" data-i="'+esc(id)+'">Envoyer un lien de réinitialisation du mot de passe</button>':"")+(D.pin_set&&S.me!=="support"&&S.me!=="viewer"?'<button class="xb s" data-a="upn" data-i="'+esc(id)+'">Réinitialiser le code PIN</button>':"")+(canDel?'<button class="xb d" data-a="udel" data-i="'+esc(id)+'">Supprimer ce compte</button>':"")+'</div>'+
   '<h3 class="udt">Commandes récentes</h3>'+(os.length?os.map(function(o){return '<div class="udo" data-a="od" data-i="'+esc(o.id)+'"><b>'+esc(o.id)+'</b><span>'+fd(o.created_at)+'</span><span>'+ar(o.total_mga)+'</span>'+pill(ST[o.status]||[o.status,""])+'</div>'}).join(""):'<p class="rln">Aucune commande retrouvée pour ce compte.</p>')+
   '<div class="xbar"><button class="xb s" data-a="mc">Fermer</button></div>')}
 A.addEventListener("click",function(e){if(e.target.id==="xm"){unmodal();return}var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,i=b.dataset.i;
@@ -7515,10 +7726,15 @@ A.addEventListener("click",function(e){if(e.target.id==="xm"){unmodal();return}v
  else if(a==="eye"){var v=b.previousElementSibling;if(v&&v.classList.contains("eyv")){var on=v.dataset.o==="1";v.textContent=on?v.dataset.h:v.dataset.s;v.dataset.o=on?"0":"1";b.innerHTML=on?'<svg viewBox="0 0 24 24"><use href="#i-eye"/></svg>':'<svg viewBox="0 0 24 24"><use href="#i-eyeoff"/></svg>'}}
  else if(a==="upr"){var us=(S.us||[]).filter(function(x){return x.id===i})[0];if(!us||!us.email||!confirm("Envoyer un lien de réinitialisation à "+us.email+" ?"))return;act(async function(){var r=await sb.auth.resetPasswordForEmail(us.email);if(r.error)throw r.error;try{gcTrack("admin_pw_reset_sent")}catch(e){}note("Lien envoyé à "+us.email)})}
  else if(a==="upn"){if(!confirm("Supprimer le code PIN de ce client ? Il devra créer un nouveau code PIN avant d’afficher un code ou d’acheter une carte cadeau."))return;act(async function(){rq(await sb.rpc("admin_reset_gift_pin",{p_user:i}));try{gcTrack("admin_pin_reset")}catch(e){}unmodal();note("Code PIN réinitialisé")})}
+ else if(a==="udel"){var du=(S.us||[]).filter(function(x){return x.id===i})[0];if(!du)return;
+  gcAsk({title:"Supprimer ce compte ?",text:"Le compte « "+(du.name||du.email||"Client")+" »"+(du.email?" ("+du.email+")":"")+" sera supprimé définitivement : profil, code PIN, empreinte, avis, messages et accès au site. Ses commandes restent enregistrées pour la comptabilité, sans ses données personnelles. Cette action est irréversible.",ok:"Supprimer le compte",busy:"Suppression…",done:"Compte supprimé",retry:"Réessayer",danger:true,dark:!A.classList.contains("lt"),
+   run:function(){return Promise.resolve(sb.rpc("admin_delete_user",{p_user:i})).then(function(r){if(r.error){var m=String(r.error.message||"");if(/not_found/.test(m)){S.us=(S.us||[]).filter(function(x){return x.id!==i})}throw new Error(udelMsg(m))}S.us=(S.us||[]).filter(function(x){return x.id!==i});try{gcTrack("admin_user_deleted")}catch(e){}})},
+   after:function(){unmodal();if(g("ub"))udraw();note("Compte supprimé")}})}
  else if(a==="uf"){S.uf=i;udraw()}
  else if(a==="thm"){var nx=thGet()==="light"?"dark":"light";try{localStorage.setItem("gc_adm_theme",JSON.stringify(nx))}catch(x){}S.th=nx;thApply()}
  else if(a==="dgo"){if(i==="accepted"||i==="check"){S.f=i;S.qs="";ago("orders")}else ago(i)}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!A.hidden&&g("xm")&&!g("xm").hidden)unmodal()});
+function udelMsg(m){m=String(m||"");return /owner_protected/.test(m)?"Le compte du propriétaire ne peut pas être supprimé.":/self_delete/.test(m)?"Vous ne pouvez pas supprimer votre propre compte.":/only_owner/.test(m)?"Seul le propriétaire peut supprimer un compte de l’équipe.":/forbidden/.test(m)?"Accès refusé : seuls le propriétaire et les administrateurs peuvent supprimer un compte.":/not_found/.test(m)?"Ce compte n’existe plus.":"Suppression impossible. Réessayez."}
 VW.users=async function(el){
   S.us=rq(await sb.rpc("admin_users"));await matrLoad();S.uq="";S.uf="all";
   el.innerHTML='<div class="xr"><input id="uq" placeholder="Rechercher : nom, e-mail, téléphone…" style="max-width:420px"><span class="up" id="uc"></span></div><div class="xr" id="ufl"></div><div id="ub"></div>';udraw()};
