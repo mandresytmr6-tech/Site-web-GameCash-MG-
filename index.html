@@ -4903,7 +4903,7 @@ function card(p){if(p.k==="g"||p.cats)return gcard(p);
   var pr=p.k==="c"?'<small>à partir de '+eur(10)+'</small>':'<div class="pr"><b>'+eur(p.p)+'</b>'+(p.o?'<s>'+eur(p.o)+'</s>':'')+'</div>';
   return '<article class="card"'+(p.k==="c"?' data-add="'+p.id+'" style="cursor:pointer"':'')+'>'+(p.k==="c"?'<span class="kd kdg"><svg><use href="#i-gift"/></svg>Carte cadeau</span>':"")+d+cov(p)+'<h4>'+esc(p.n)+'</h4>'+pr+'<div class="bt"><span class="chip">'+p.pl+'</span><button class="add" data-add="'+p.id+'" aria-label="Ajouter '+esc(p.n)+' au panier"><svg><use href="#i-plus"/></svg></button></div></article>';
 }
-function isCardCat(n){return /\bcards?\b|voucher/i.test(n)&&!/direct/i.test(n)&&flag(n)==="GL"}
+function isCardCat(n){n=String(n);return /\bcards?\b|\bvouchers?\b|\bgift\b|carte\s*cadeau/i.test(n)&&!/direct\s*top\s*-?up/i.test(n)}
 function giftIdx(p){var cs=gcats(p);for(var i=0;i<cs.length;i++){if(isCardCat(cs[i][0]))return i}return -1}
 function giftGames(){return P.filter(function(p){return p.k==="g"&&p.cats&&giftIdx(p)>-1}).map(function(p){return {vg:1,p:p,gi:giftIdx(p)}})}
 function vcard(p,gi){return gcard(p,1).replace('data-game="'+p.id+'"','data-game="'+p.id+'" data-gc="'+gi+'"').replace('<h4>'+esc(p.n)+'</h4>','<h4>Carte '+esc(p.n)+'</h4>')}
@@ -4929,15 +4929,20 @@ function renderCats(){
   else{C.className="chips ct";C.innerHTML=[].concat(CATM.map(function(c){return [c[0],c[1],c[2],cntK(c[0])]})).map(function(c){return '<button data-chip="'+c[0]+'" class="'+(c[0]===filter?"on":"")+'"><svg><use href="#i-'+c[2]+'"/></svg>'+c[1]+'<em>'+c[3]+'</em></button>'}).join("")}
   if(!q&&filter==="g"){var hh=list.filter(function(p){return p.hot}).sort(alpha),rr=list.filter(function(p){return !p.hot}).sort(alpha);list=hh.length&&rr.length?hh.concat([{sep:1}],rr):hh.concat(rr)}
   else if(filter!=="a")list=list.slice().sort(alpha);
-  HOTON=(!q&&filter==="g");fill("#g-cats",list);HOTON=false;revealCards();
+  HOTON=(!q&&filter==="g");
+  var sig=filter+"|"+list.length+"|"+(list[0]?(list[0].id||(list[0].p&&list[0].p.id)||""):""),anim=!q&&!catLoading&&(renderCats.force||renderCats.sig!==sig);
+  if(!catLoading)renderCats.sig=sig;renderCats.force=false;
+  fill("#g-cats",list);HOTON=false;if(anim)gridIn();
 }
 function revealCards(){var gc=document.getElementById("g-cats");if(!gc||!("IntersectionObserver" in window))return;if(revealCards.o)revealCards.o.disconnect();var n=0,o=revealCards.o=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var c=e.target;o.unobserve(c);c.style.setProperty("--d",(n++%4)*.07+"s");c.classList.add("in");setTimeout(function(){c.classList.remove("rv","in");c.style.removeProperty("--d")},950)})},{threshold:.1,rootMargin:"0px 0px -5% 0px"});[].forEach.call(gc.querySelectorAll(".card:not(.sk)"),function(c){c.classList.add("rv");o.observe(c)})}
+/* apparition de la grille : un seul fondu doux, sans trou vide ni décalage */
+function gridIn(){var g=document.getElementById("g-cats");if(!g||!g.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  try{if(g.__a)g.__a.cancel();g.__a=g.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.2,.8,.2,1)"})}catch(e){}}
 function catSwap(){
-  var g=$("#g-cats"),C=$("#chips");if(!g)return;
+  var C=$("#chips");if(!C)return;
   $$("button",C).forEach(function(b){b.classList.toggle("on",b.dataset.chip===filter)});
   var t=$("#catT");if(t)t.textContent=names[filter]||"Catégories";
-  g.dataset.f="";g.classList.remove("na");g.setAttribute("aria-busy","true");g.innerHTML=skel(8);
-  clearTimeout(catSwap.t);catSwap.t=setTimeout(function(){if(current==="cats")renderCats()},420)}
+  renderCats.force=true;renderCats()}
 function renderCatsOld(){
   var q=$("#q").value.trim().toLowerCase();
   $("#catT").textContent=q?"Résultats pour “"+$("#q").value.trim()+"”":names[filter];
@@ -4951,7 +4956,7 @@ function renderCatsOld(){
   function apply(v,anim){
     g.classList.toggle("lv",v==="l");
     bar.setAttribute("data-v",v);$$("button",bar).forEach(function(b){var on=b.dataset.view===v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
-    if(anim&&g.animate)g.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:280,easing:"ease-out"});
+    if(anim&&g.animate)g.animate([{opacity:0},{opacity:1}],{duration:200,easing:"ease-out"});
   }
   apply(store.get("gc_view","g"),false);
   bar.addEventListener("click",function(e){
@@ -4983,10 +4988,10 @@ function go(v,noScroll){
   prevV=current;current=v;gcPres(v);document.body.setAttribute("data-gcv",v);if(window.__gcLastPv!==v){window.__gcLastPv=v;gcTrack("$pageview",{"$current_url":location.origin+location.pathname+"#"+v,view:v,from_view:prevV||null})}closeSd(true);
   $$(".view").forEach(function(x){x.classList.toggle("on",x.id==="v-"+v)});
   $$(".bn button").forEach(function(b){b.classList.toggle("on",b.dataset.n===(v==="game"?"cats":v==="order"?"history":v))});
-  if(v==="cats"){if(prevV!=="cats"&&!catLoading&&!$("#q").value.trim())catSwap();else renderCats()}
+  if(v==="cats"){if(prevV!=="cats")renderCats.force=true;renderCats()}
   if(v==="history")renderHist();
   if(v==="order")renderOrder();
-  if(v==="game"){gFresh=true;renderGame()}
+  if(v==="game"){gFresh=true;renderGame();if(prevV!=="game")gSkel()}
   
   if(v==="cart"){renderCart();loadStock()}
   if(v==="account")renderAcc();
@@ -5886,17 +5891,16 @@ function gDefSrv(p){var g=gview(p),gs=g.srv;if(!gs.length)return -1;for(var i=0;
 function srvCount(p,i){var c=gcats(p)[i];return c?c[1].filter(function(it,ii){return !OUT[p.id+"-"+i+"-"+ii]}).length:0}
 function sdRow(p,x,i,ci,fl){var o=catOut(p,i),d=(!o&&/\bmena\b/i.test(String(x[0])+" "+String(srvLb(x[0]))));return '<button type="button" role="option" aria-selected="'+(i===ci)+'" '+(o&&i!==ci?'disabled aria-disabled="true"':'data-gcat="'+i+'"')+' class="sdi'+(i===ci?' on':'')+(o?' so':'')+'"><span class="fl2" aria-hidden="true">'+flagIc(x[0])+'</span><span class="nm"><b>'+esc(srvLb(x[0]))+'</b>'+(o?'<small class="sdt so">Indisponible</small>':d?'<small class="sdt df">Recommandé</small>':'')+'</span><span class="rdo" aria-hidden="true"></span></button>'}
 var gFresh=false;
-function gReveal(pg){if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;var cs=[].slice.call(pg.querySelectorAll(".pt"));if(!cs.length)return;
-  if(!("IntersectionObserver" in window)){return}
-  if(gReveal.o)gReveal.o.disconnect();var n=0,o=gReveal.o=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var c=e.target;o.unobserve(c);c.style.setProperty("--d",(n++%4)*.07+"s");c.classList.add("in");setTimeout(function(){c.classList.remove("rv","in");c.style.removeProperty("--d")},950)})},{threshold:.1,rootMargin:"0px 0px -5% 0px"});
-  cs.forEach(function(c){c.classList.add("rv");o.observe(c)})}
+function gReveal(pg){/* apparition calme : toute la grille de produits en un seul fondu */
+  if(!pg||!pg.animate||(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches))return;
+  try{if(pg.__a)pg.__a.cancel();pg.__a=pg.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:300,easing:"cubic-bezier(.2,.8,.2,1)"})}catch(e){}}
 /* même effet que le changement de catégorie : cartes de chargement avec reflet, puis les produits apparaissent un à un */
 function gSkel(){var b=$("#gBox"),pg=b&&b.querySelector(".pg");if(!b||!pg)return;
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   /* même chargement que le menu Catégories : cartes de chargement, puis les produits apparaissent en fondu */
-  var real=pg.innerHTML,n=Math.max(4,Math.min(8,pg.children.length||4));
+  var real=pg.innerHTML,n=Math.max(2,Math.min(6,pg.children.length||4));
   pg.classList.remove("gxsw");pg.innerHTML=pskel(n);pg.setAttribute("aria-busy","true");clearTimeout(gSkel.t);
-  gSkel.t=setTimeout(function(){if(current!=="game"||!b.contains(pg)||!pg.isConnected)return;pg.innerHTML=real;pg.removeAttribute("aria-busy");gReveal(pg)},420)}
+  gSkel.t=setTimeout(function(){if(current!=="game"||!b.contains(pg)||!pg.isConnected)return;pg.innerHTML=real;pg.removeAttribute("aria-busy");gReveal(pg)},480)}
 function gKeep(fn){var y=window.pageYOffset||document.documentElement.scrollTop||0;fn();try{window.scrollTo(0,y)}catch(e){}}
 function gLoad(fn){var b=$("#gBox"),pg=b&&b.querySelector(".pg");
   if(!b||!pg||(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)){fn();return}
@@ -12685,5 +12689,70 @@ html body #v-game.view.on:not(#v-home){animation:gcGameIn .42s cubic-bezier(.2,.
  },true);
 })();
 </script>
+<style id="gc-final-clean">
+/* ===== GameCash MG · animations simples et propres (dernière couche, remplace les anciennes) ===== */
+/* 1) Changement de page : un seul fondu doux, identique partout (Accueil, Catégories, Produit…) */
+@keyframes gcFinV{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+html body .view.on,html body .view.on:not(#v-home),html body #v-game.view.on:not(#v-home){animation:gcFinV .24s ease-out both}
+
+/* 2) Accueil : cartes stables (plus de ré-animation à chaque rafraîchissement), pas de saut du bandeau */
+html body #v-home .row .card,html body #v-home .row .card.sk{animation:none!important}
+html body .hx .hxs{aspect-ratio:var(--arn,16/9)}
+html body .hx .hxi img{object-fit:cover}
+html body .row{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+
+/* 3) Catégories : fondu de la grille au changement, puis apparition douce des produits (sans zoom) */
+html body #g-cats{transition:opacity .15s ease}
+html body #g-cats.sw{opacity:0;pointer-events:none}
+html body #g-cats .card{animation:none!important}
+html body #g-cats .card.rv{opacity:0;transform:translateY(10px);will-change:opacity,transform}
+html body #g-cats .card.rv.in{opacity:1;transform:none;transition:opacity .38s ease,transform .38s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+/* squelette de chargement réel (données pas encore reçues) : reflet calme */
+html body #g-cats .card.sk{animation:none!important;opacity:1;transform:none}
+
+/* 4) Chargement des produits (page jeu) : même reflet, apparition douce */
+html body #gBox .pg .pt.rv{opacity:0;transform:translateY(10px)}
+html body #gBox .pg .pt.rv.in{opacity:1;transform:none;transition:opacity .38s ease,transform .38s cubic-bezier(.2,.8,.2,1)!important;transition-delay:var(--d,0s)!important}
+html body #gBox .pg .pt.psk{opacity:1;border-radius:20px;background:var(--card);border:1px solid var(--bd);box-shadow:none}
+html body #gBox .pg .pt.psk i{background:var(--pri2)!important;background-image:none!important;animation:none!important;position:relative;overflow:hidden}
+html body #gBox .pg .pt.psk i::after{animation-duration:1.4s;animation-timing-function:ease-in-out}
+html body .gsk0 i{background:var(--pri2)!important;background-image:none!important;animation:none!important;position:relative;overflow:hidden}
+html body .gsk0 i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,color-mix(in srgb,var(--card) 65%,transparent) 50%,transparent 80%);transform:translateX(-100%);animation:gcsh 1.4s ease-in-out infinite}
+
+/* 5) Tactile : pas de « survol » collant sur téléphone */
+@media(hover:none){html body .card:hover{transform:none;box-shadow:var(--sh)}html body .card:hover .cov::after{transform:none}}
+
+@media(prefers-reduced-motion:reduce){
+ html body .view.on,html body #v-game.view.on:not(#v-home){animation:none!important}
+ html body #g-cats,html body #g-cats .card.rv,html body #gBox .pg .pt.rv{transition:none!important;opacity:1!important;transform:none!important}
+ html body #g-cats .card.sk .cov::after,html body #g-cats .card.sk>i::after,html body #gBox .pg .pt.psk i::after,html body .gsk0 i::after{animation:none!important}
+}
+</style>
+<style id="gc-final-clean2">
+/* Chargement Produit : cartes fantômes de mêmes dimensions, reflet doux et visible */
+@keyframes gcSkIn{from{opacity:0}to{opacity:1}}
+html body #gBox .pg .pt.psk{animation:gcSkIn .18s ease both!important;background:var(--card);border:1px solid var(--bd);border-radius:20px;overflow:hidden}
+html body #gBox .pg .pt.psk i{background:color-mix(in srgb,var(--pri) 9%,var(--card))!important;border-radius:8px}
+html body #gBox .pg .pt.psk .pim2{border-radius:0}
+html body #gBox .pg .pt.psk i::after{background:linear-gradient(100deg,transparent 15%,color-mix(in srgb,var(--card) 80%,transparent) 50%,transparent 85%);animation:gcsh 1.3s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){html body #gBox .pg .pt.psk{animation:none!important}}
+</style>
+<style id="gc-final-clean3">
+html body #g-cats{align-content:start;align-items:start;min-height:0!important}
+html body #g-cats.sw{opacity:1;pointer-events:auto}
+</style>
+<style id="gc-final-clean4">
+/* ===== Chargement Produit : cartes fantômes simples, respiration douce (plus de reflet qui balaye) ===== */
+@keyframes gcBreath{0%,100%{opacity:1}50%{opacity:.55}}
+html body #gBox .pg .pt.psk{background:var(--card);border:1px solid var(--bd);border-radius:20px;box-shadow:none;overflow:hidden;animation:gcBreath 1.5s ease-in-out infinite!important}
+html body #gBox .pg .pt.psk:nth-child(2n){animation-delay:.12s!important}
+html body #gBox .pg .pt.psk i{background:color-mix(in srgb,var(--pri) 8%,var(--card))!important;background-image:none!important;animation:none!important;border-radius:8px}
+html body #gBox .pg .pt.psk i::after{display:none!important}
+html body #gBox .pg .pt.psk .pim2{border-radius:0;border-bottom:0}
+html body .gsk0 i{background:color-mix(in srgb,var(--pri) 8%,var(--card))!important;background-image:none!important;animation:gcBreath 1.5s ease-in-out infinite!important}
+html body .gsk0 i::after{display:none!important}
+html body #gBox .pg .pt.rv,html body #gBox .pg .pt.rv.in{opacity:1;transform:none;transition:none!important}
+@media(prefers-reduced-motion:reduce){html body #gBox .pg .pt.psk,html body .gsk0 i{animation:none!important}}
+</style>
 </body>
 </html>
