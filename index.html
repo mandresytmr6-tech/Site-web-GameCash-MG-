@@ -5372,19 +5372,22 @@ function updNext(){var ok=stepOk();[$("#wNext")].forEach(function(b){if(!b)retur
 document.addEventListener("input",function(){setTimeout(updNext,0)});
 (function(){var box=$("#cartBox"),t=0;if(!box||!window.MutationObserver)return;new MutationObserver(function(){clearTimeout(t);t=setTimeout(updNext,30)}).observe(box,{childList:true,subtree:true})})();
 function mergeDv(o,d){if(!d||!d.delivery)return false;var n=JSON.stringify(d.delivery);if(JSON.stringify(o.dv||null)===n)return false;o.dv=d.delivery;return true}
+var DVT={};
 function syncPay(){
  if(document.hidden)return;
- orders.filter(function(o){var k=o.st||"pending";return o.tk&&(k==="pending"||k==="accepted")}).forEach(function(o){
-  var pend=(o.st||"pending")==="pending";
+ orders.filter(function(o){var k=o.st||"pending";return o.tk&&(k==="pending"||k==="accepted"||(k==="delivered"&&!DVT[o.id]&&!(o.dv&&o.dv.lines&&o.dv.lines.length)))}).forEach(function(o){
+  var pend=(o.st||"pending")==="pending";if((o.st||"pending")==="delivered")DVT[o.id]=1;
   fetch((pend?FN+"/status":FD)+"?order="+encodeURIComponent(o.id)+"&t="+encodeURIComponent(o.tk),{headers:{apikey:SB_KEY}}).then(function(r){return r.json()}).then(function(d){
    if(!d||!d.status)return;
    var ch=false;
    if(d.status!=="pending"&&d.status!==(o.st||"pending")){gcTrack("order_status",{order_id:o.id,status:d.status});gcSetStatus(o.id,d.status);ch=true}
    var t=orders.filter(function(x){return x.id===o.id})[0];
-   if(t){if(pend){t.pu=d.paymentUrl||""}if(d.payStatus&&t.pst!==d.payStatus){gcTrack("payment_status",{order_id:o.id,status:d.payStatus});t.pst=d.payStatus;ch=true}if(d.acceptedAt)t.va=Date.parse(d.acceptedAt)||t.va;if(d.deliveredAt)t.dl=Date.parse(d.deliveredAt)||t.dl;if(mergeDv(t,d))ch=true;store.set("gc_orders",orders);
+   if(t){if(pend){t.pu=d.paymentUrl||""}if(d.payStatus&&t.pst!==d.payStatus){gcTrack("payment_status",{order_id:o.id,status:d.payStatus});t.pst=d.payStatus;ch=true}if(d.acceptedAt){var va2=Date.parse(d.acceptedAt)||t.va;if(va2!==t.va){t.va=va2;ch=true}}if(d.deliveredAt){var dl2=Date.parse(d.deliveredAt)||t.dl;if(dl2!==t.dl){t.dl=dl2;ch=true}}if(mergeDv(t,d))ch=true;store.set("gc_orders",orders);
     if(ch){if(current==="history")renderHist(false);else if(current==="order")renderOrder(true)}}
   }).catch(function(){})})}
 gcLive("gc-pay",["orders"],syncPay);setTimeout(syncPay,1500);
+/* filet de sécurité : si le temps réel est coupé, le suivi se remet à jour tout seul tant que l’Historique ou la commande est ouvert */
+setInterval(function(){if(!document.hidden&&(current==="order"||current==="history")){syncPay();try{if(sess)syncSb()}catch(e){}}},15000);
 document.addEventListener("click",function(e){var t=e.target.closest("#wNext,#wBack,[data-vf]");if(!t)return;
  if(t.id==="wBack"){cs--;kAnim=true;renderCart();scrollTo({top:0,behavior:"smooth"});return}
  if(t.dataset.vf){verifyId(t.dataset.vf,t);return}
@@ -5728,8 +5731,8 @@ function renderOrder(quiet){
     else if(PQ==="check")L.push(["Paiement à vérifier","on","À vérifier","Le montant reçu diffère de votre commande."]);
     else L.push(["Paiement en attente","on","","Finalisez le paiement pour lancer la livraison."]);
     if(bad)L.push(["Livraison rejetée","rj","",paid?"Commande refusée. Contactez le Support avec votre numéro de commande.":"Aucune recharge n’a été envoyée. Vous pouvez repasser commande."]);
-    else if(done)L.push(["Recharge effectuée","ok",o.dl?hm(o.dl):"","La recharge a été envoyée sur votre compte."]);
-    else if(pOk)L.push(["Recharge en cours","on","En cours","Votre recharge est en cours d’envoi."]);
+    else if(done){var dn=DVL.filter(function(l){return l.state==="done"}).length;L.push(["Recharge effectuée","ok",o.dl?hm(o.dl):"",(DVL.length>1&&dn?dn+"/"+DVL.length+" articles livrés. ":"")+"La recharge a été envoyée sur votre compte."])}
+    else if(pOk){var dm={held:["Livraison en attente de traitement","À traiter",dvSafe(DV&&DV.note)||"Votre recharge est en attente de traitement. Elle sera envoyée automatiquement."],manual:["Livraison par l’admin","En cours","L’admin finalise votre livraison. Vous serez prévenu dans vos notifications."],waiting:["Recharge en cours de traitement","En cours","Le fournisseur traite votre recharge, cela peut prendre quelques minutes."],queued:["Recharge en file d’attente","En file","Votre recharge va être envoyée dans quelques instants."],processing:["Recharge en cours d’envoi","En cours","Votre recharge est en train d’être envoyée sur votre compte de jeu."],delivered:["Recharge envoyée","Finalisation","La recharge est envoyée. La confirmation arrive dans un instant."]}[DVs]||["Recharge en cours","En cours","Votre recharge est en cours d’envoi."];L.push([dm[0],"on",dm[1],dm[2]+(dvLate(o)&&DVs!=="delivered"?" Si cela dépasse "+DLY_MIN+" minutes, contactez l’admin avec votre numéro de commande.":"")])}
     else L.push(["Livraison","off","","Démarre dès que le paiement est confirmé."]);
     L.push(["Livré",done?"ok":"off",done&&o.dl?hm(o.dl):"",done?"Votre commande est livrée. Merci !":"Terminé une fois la recharge livrée."]);
     return L.map(function(x,i){var nx=L[i+1];return '<li class="sti '+x[1]+(nx?' n'+nx[1]:'')+'"><span class="std">'+(x[1]==="ok"?'<svg><use href="#i-check"/></svg>':x[1]==="rj"?'<svg><use href="#i-x"/></svg>':x[1]==="on"?'<i></i>':'<em></em>')+'</span><div class="stc"><div class="sth"><b>'+x[0]+'</b>'+(x[2]?'<time>'+x[2]+'</time>':'')+'</div><small>'+x[3]+'</small></div></li>'}).join("")})();
@@ -8329,7 +8332,7 @@ function renderAcctView(u){
   if(was&&acct.__uid===u.id&&acct.__v===v&&$("#aBody")&&acct.firstChild){acRefresh();return}
   var reuse=!was&&!!acct.firstChild&&acct.__uid===u.id&&acct.__v===v&&dataReady();
   if(reuse){acct.setAttribute("data-v",v);acct.classList.add("on");document.body.style.overflow="hidden";acct.scrollTop=acct.__y||0;acRefresh();return}
-  if(!was||acct.__h!==h||!acct.firstChild){var y=acct.scrollTop;acct.innerHTML=h;acct.__h=h;afterBody(u);acct.scrollTop=(was&&acct.__v===v)?y:0}
+  if(!was||acct.__h!==h||!acct.firstChild){var y=acct.scrollTop;if(was&&acct.__v){acct.__ys=acct.__ys||{};acct.__ys[acct.__v]=y}var y2=(was&&acct.__v===v)?y:(v==="menu"&&acct.__ys&&acct.__ys.menu)||0;acct.innerHTML=h;acct.__h=h;afterBody(u);acct.scrollTop=y2;if(y2)requestAnimationFrame(function(){if(acct.scrollTop!==y2)acct.scrollTop=y2})}
   acct.__uid=u.id;acct.__v=v;acct.setAttribute("data-v",v);acct.classList.toggle("ldg",!dataReady()&&!AP.err);acct.classList.add("on");document.body.style.overflow="hidden";try{if(sb&&curUid)rvMount()}catch(e){}}
 var SWL={axSave:"Enregistrement…",axPw:"Mise à jour…",axMail:"Envoi du lien…",axOth:"Déconnexion…"};
 function swr(b,p){if(!b)return;busyOn(b,SWL[b.id]||p||"Veuillez patienter…");return function(){if(b.isConnected)busyOff(b)}}
@@ -12634,5 +12637,36 @@ button.cpi.done svg.ck path{animation:cpDraw .36s .04s ease-out both}
 .o3dl svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .o3dl.busy{opacity:.55;pointer-events:none}.o3dl.busy svg{animation:gcSpin .8s linear infinite}
 </style>
+<style id="gc-fx">
+/* ===== Effets : appui sur un jeu + ouverture de la page du jeu ===== */
+html body .card.gm[data-game]{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .2s}
+html body .card.gm[data-game] .cov{overflow:hidden}
+html body .card.gm[data-game] .cov img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+html body .card.gm[data-game] .go{transition:transform .25s,background .25s,color .25s}
+@media (hover:hover){
+ html body .card.gm[data-game]:hover{transform:translateY(-3px);border-color:var(--pri);box-shadow:0 10px 24px rgba(11,60,160,.16)}
+ html body .card.gm[data-game]:hover .cov img{transform:scale(1.06)}
+ html body .card.gm[data-game]:hover .go{background:var(--pri);color:#fff;transform:translateX(3px)}
+}
+html body .card.gm[data-game]:active{transform:scale(.95);border-color:var(--pri);box-shadow:0 2px 8px rgba(11,60,160,.2);transition-duration:.08s}
+html body .card.gm[data-game]:active .go{background:var(--pri);color:#fff;transform:translateX(4px)}
+html body .card.gm[data-game].gcTap{animation:gcTap .4s cubic-bezier(.2,.8,.2,1)}
+html body .card.gm[data-game].gcTap .go{background:var(--pri);color:#fff;transform:translateX(4px)}
+@keyframes gcTap{0%{transform:scale(.95);box-shadow:0 0 0 0 rgba(37,99,235,.45)}55%{transform:scale(1.03);box-shadow:0 0 0 10px rgba(37,99,235,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(37,99,235,0)}}
+html body #v-game.view.on:not(#v-home){animation:gcGameIn .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gcGameIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html body .card.gm[data-game].gcTap,html body #v-game.view.on:not(#v-home){animation:none!important}}
+</style>
+<script id="gc-fx-js">
+(function(){
+ document.addEventListener("click",function(e){
+  var c=e.target&&e.target.closest?e.target.closest(".card.gm[data-game]"):null;
+  if(!c||c.classList.contains("so"))return;
+  c.classList.remove("gcTap");void c.offsetWidth;c.classList.add("gcTap");
+  try{if(navigator.vibrate)navigator.vibrate(8)}catch(x){}
+  setTimeout(function(){c.classList.remove("gcTap")},500);
+ },true);
+})();
+</script>
 </body>
 </html>
