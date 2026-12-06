@@ -314,31 +314,29 @@ nav.bn{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in
 .dm{background:var(--pri2);color:var(--pri);border-radius:14px;padding:12px;font-size:.82rem;margin-top:14px;text-align:center}.dm b{letter-spacing:.2em;font-size:1.05rem}
 .rc h2,.rc .sub,.rc .fg,.rc .dm,.rc .btn,.rc .hint{animation:fup .45s both}.rc .btn.full{box-shadow:0 8px 18px rgba(11,99,246,.32)}
 /* ===== Code de vérification : 6 cases (inscription + mot de passe oublié) ===== */
-.otp{display:flex;gap:8px;justify-content:center;margin:6px 0 4px;animation:fup .45s both}
-.otp .oc{width:46px;height:58px;border-radius:14px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font:800 1.65rem/1 inherit;font-family:inherit;text-align:center;padding:0;outline:0;caret-color:var(--pri);-webkit-appearance:none;appearance:none;transition:border-color .18s,box-shadow .18s,transform .18s,background .18s,color .18s}
-.otp .oc:focus{border-color:var(--pri);box-shadow:0 0 0 4px var(--pri2);transform:translateY(-2px)}
+.otp{display:flex;gap:8px;justify-content:center;margin:8px 0 6px;animation:fup .45s both}
+.otp .oc{flex:1 1 0;min-width:0;max-width:56px;height:62px;border-radius:14px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font-family:inherit;font-size:1.7rem;font-weight:800;line-height:1;text-align:center;padding:0;margin:0;outline:0;caret-color:var(--pri);-webkit-appearance:none;appearance:none;box-sizing:border-box;transition:border-color .18s,box-shadow .18s,background .18s,color .18s}
+.otp .oc:focus{border-color:var(--pri);box-shadow:0 0 0 4px var(--pri2)}
 .otp .oc.f{border-color:var(--pri);background:var(--pri2)}
 .otp .oc:disabled{opacity:.45}
 .otp.bz .oc{border-color:var(--pri);animation:otpb .9s ease-in-out infinite}
 .otp.bz .oc:nth-child(2){animation-delay:.07s}.otp.bz .oc:nth-child(3){animation-delay:.14s}.otp.bz .oc:nth-child(4){animation-delay:.21s}.otp.bz .oc:nth-child(5){animation-delay:.28s}.otp.bz .oc:nth-child(6){animation-delay:.35s}
-.otp.ok .oc{border-color:#16b364;background:#16b3641a;color:#16b364;transform:none}
+.otp.ok .oc{border-color:#16b364;background:#16b3641a;color:#16b364}
 .otp.er .oc{border-color:#ff3b5c;background:#ff3b5c14;color:#ff3b5c}
 .otp.er{animation:otps .4s}
 @keyframes otpb{50%{transform:translateY(-5px)}}
 @keyframes otps{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 .otm{display:block;text-align:center;min-height:1.4em;margin:8px 0 2px;font-size:.86rem;font-weight:600;color:var(--mut)}
 .otm.er{color:#ff3b5c}.otm.ok{color:#16b364}
-.otx{margin:12px 0 4px;padding:10px 14px;border-radius:14px;background:var(--pri2);color:var(--pri);font-size:.84rem;font-weight:600;text-align:center;line-height:1.45}
-.otx b{font-variant-numeric:tabular-nums;font-size:.98rem}
-.otx.ex{background:#ff3b5c14;color:#ff3b5c}
-.vhow{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:.85rem;color:var(--mut);counter-reset:v}
-.vhow li{counter-increment:v;display:flex;gap:10px;align-items:flex-start;line-height:1.45}
-.vhow li::before{content:counter(v);flex:none;width:22px;height:22px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font-size:.72rem;font-weight:800;margin-top:1px}
-.vhow b{color:var(--tx)}
-.ors{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px;font-size:.84rem;color:var(--mut);text-align:center}
+.otx{margin:6px 0 2px;text-align:center;color:var(--mut);font-size:.84rem;font-weight:600}
+.otx b{font-variant-numeric:tabular-nums;color:var(--tx)}
+.otx.ex{color:#ff3b5c}
+.ors{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:16px;font-size:.84rem;color:var(--mut);text-align:center}
 .ors .lk[disabled]{opacity:.5;pointer-events:none}
-.rc .otp,.rc .otx,.rc .vhow,.rc .ors{animation:fup .45s both}
-@media(max-width:380px){.otp{gap:6px}.otp .oc{width:41px;height:52px;font-size:1.45rem;border-radius:12px}}
+.rc .btn:disabled:not(.ld){opacity:.5;box-shadow:none}
+.rc .btn.ld{pointer-events:none;opacity:1}
+.rc .otp,.rc .otx,.rc .ors{animation:fup .45s both}
+@media(max-width:380px){.otp{gap:6px}.otp .oc{height:54px;font-size:1.5rem;border-radius:12px}}
 @media(prefers-reduced-motion:reduce){.otp.bz .oc,.otp.er{animation:none}}
 
 
@@ -6200,10 +6198,10 @@ function otpHtml(id){
   for(var i=0;i<6;i++)h+='<input class="oc" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="'+(i?"off":"one-time-code")+'" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Chiffre '+(i+1)+' sur 6" data-i="'+i+'">';
   return h+'</div><small class="otm" id="'+id+'M" role="status" aria-live="polite"></small>'
 }
-function otpBind(root,done){
+function otpBind(root,done,btn){
   var ins=Array.prototype.slice.call(root.querySelectorAll(".oc"));
   function val(){return ins.map(function(x){return x.value}).join("")}
-  function sync(){ins.forEach(function(x){x.classList.toggle("f",!!x.value);x.dataset.p=x.value})}
+  function sync(){ins.forEach(function(x){x.classList.toggle("f",!!x.value);x.dataset.p=x.value});if(btn&&!btn.classList.contains("ld"))btn.disabled=val().length<6||!!root.dataset.dead}
   function busyNow(){return root.classList.contains("bz")||root.classList.contains("ok")||root.classList.contains("er")}
   function chk(){sync();var v=val();if(v.length===6&&!busyNow())done(v)}
   function fill(from,str){var d=String(str).replace(/\D/g,""),k=0;for(;k<d.length&&from+k<6;k++)ins[from+k].value=d.charAt(k);return k}
@@ -6238,10 +6236,10 @@ function otpBind(root,done){
     focus:function(){var f=ins.filter(function(x){return !x.value})[0]||ins[5];f.focus()},
     clear:function(){ins.forEach(function(x){x.value="";x.disabled=false});sync();ins[0].focus()},
     reset:function(){root.className="otp";delete root.dataset.dead;ins.forEach(function(x){x.value="";x.disabled=false});sync();ins[0].focus()},
-    lock:function(){ins.forEach(function(x){x.disabled=true})}
+    lock:function(){ins.forEach(function(x){x.disabled=true});if(btn)btn.disabled=true}
   }
 }
-/* ----- compte à rebours : « expire dans 1 h » + délai avant de pouvoir renvoyer le code ----- */
+/* ----- compte à rebours : le code expire au bout de 15 minutes + délai avant de pouvoir renvoyer le code ----- */
 var otpS={r:{exp:0,re:0},v:{exp:0,re:0}};
 function mmss(ms){var t=Math.max(0,Math.ceil(ms/1000)),m=Math.floor(t/60);return (m<10?"0":"")+m+":"+("0"+t%60).slice(-2)}
 function hhmm(t){try{return new Date(t).toLocaleTimeString("fr-FR",{timeZone:"Indian/Antananarivo",hour:"2-digit",minute:"2-digit"}).replace(":","h")}catch(e){return ""}}
@@ -6251,24 +6249,25 @@ function otpTick(){
     var left=st.exp-Date.now();
     if(t){
       var ex=left<=0;t.classList.toggle("ex",ex);
-      t.innerHTML=ex?"Ce code a expiré. Demandez-en un nouveau avec « Renvoyer le code ».":"Ce code expire dans 1 heure · il reste <b>"+mmss(left)+"</b> (jusqu’à "+hhmm(st.exp)+", heure de Madagascar)";
+      t.innerHTML=ex?"Code expiré. Touchez « Renvoyer le code ».":"Code valable 15 min · <b>"+mmss(left)+"</b>";
       if(ex){var o=$("#"+k+"O");if(o&&!o.dataset.dead){o.dataset.dead="1";(k==="r"?rOT:vOT)&&(k==="r"?rOT:vOT).lock()}}
     }
     if(b&&!b.dataset.wait){var w=Math.ceil((st.re-Date.now())/1000);b.disabled=w>0;b.textContent=w>0?"Renvoyer le code ("+w+" s)":"Renvoyer le code"}
   })
 }
+function setLd(sel,on){var b=$(sel);if(!b)return;b.classList.toggle("ld",on);if(on)b.disabled=true}
 function otpStart(){clearInterval(rTm);rTm=setInterval(otpTick,1000);otpTick()}
 function otpStop(){if(!rec.classList.contains("on")&&!vfy.classList.contains("on"))clearInterval(rTm)}
 /* ================= MOT DE PASSE OUBLIÉ ================= */
 function recRender(){
   var s=rstep,h="",ic=s===2?"mail":s===4?"check":"lock",st="";
   [1,2,3].forEach(function(k){st+='<i class="'+(k<=Math.min(s,3)?"on":"")+'"></i>'});
-  if(s===1)h='<h2>Mot de passe oublié ?</h2><p class="sub">Pas d’inquiétude. Indiquez l’e-mail de votre compte : nous vous envoyons un code à 6 chiffres pour choisir un nouveau mot de passe.</p>'+fld("rE","E-mail du compte","email","vous@exemple.com","email")+'<small class="otm er" id="rErr" role="alert"></small><button class="btn full" id="recGo"><span>Envoyer le code</span></button><ol class="vhow"><li>Vous recevez un e-mail de <b>GameCash MG</b> avec un code à 6 chiffres.</li><li>Vous saisissez le code : il se vérifie tout seul, sans bouton.</li><li>Vous choisissez votre nouveau mot de passe.</li></ol>';
-  else if(s===2)h='<h2>Entrez le code</h2><p class="sub">Si un compte existe avec <b>'+esc(rMask||rsM)+'</b>, un code à 6 chiffres vient d’y être envoyé. Saisissez-le dans les cases : la vérification est automatique.</p>'+otpHtml("rO")+'<div class="otx" id="rT"></div><div class="ors"><span>Rien reçu ? Regardez aussi dans vos courriers indésirables (spam).</span><button type="button" class="lk" id="rR">Renvoyer le code</button><button type="button" class="lk" id="rChg">Changer d’adresse e-mail</button></div>';
-  else if(s===3)h='<h2>Nouveau mot de passe</h2><p class="sub">Code vérifié ✓ Choisissez un mot de passe d’au moins 8 caractères. Vos anciens appareils seront déconnectés.</p>'+fld("rP","Nouveau mot de passe","password","8 caractères minimum","new-password",'<div class="str"><i></i></div><small class="sl2" id="rStr"></small>')+fld("rP2","Confirmer le mot de passe","password","Saisissez-le à nouveau","new-password")+'<button class="btn full" id="recGo"><span>Enregistrer le mot de passe</span></button>';
-  else h='<h2>Mot de passe mis à jour</h2><p class="sub">Votre compte est de nouveau protégé. Connectez-vous dès maintenant avec votre nouveau mot de passe.</p><button class="btn full" id="recDone"><span>Se connecter</span></button>';
-  rec.innerHTML='<div class="rc'+(s===4?" ok":"")+'"><div class="rt"><button id="recBack" aria-label="Retour"><svg><use href="#i-back"/></svg></button><b>Récupération du compte</b></div>'+(s<4?'<div class="rs">'+st+'</div>':"")+'<div class="ri"><svg><use href="#i-'+ic+'"/></svg></div>'+h+'</div>';
-  if(s===2){rOT=otpBind($("#rO"),recVerify);otpStart();setTimeout(function(){if(rOT)rOT.focus()},350)}
+  if(s===1)h='<h2>Mot de passe oublié ?</h2><p class="sub">Entrez votre e-mail pour recevoir un code.</p>'+fld("rE","E-mail du compte","email","vous@exemple.com","email")+'<small class="otm er" id="rErr" role="alert"></small><button class="btn full" id="recGo"><span>Envoyer le code</span></button>';
+  else if(s===2)h='<h2>Entrez le code</h2><p class="sub">Code à 6 chiffres envoyé à <b>'+esc(rMask||rsM)+'</b></p>'+otpHtml("rO")+'<div class="otx" id="rT"></div><button class="btn full" id="rVer" disabled><span>Vérifier le code</span></button><div class="ors"><button type="button" class="lk" id="rR">Renvoyer le code</button><button type="button" class="lk" id="rChg">Changer d’adresse e-mail</button></div>';
+  else if(s===3)h='<h2>Nouveau mot de passe</h2><p class="sub">8 caractères minimum.</p>'+fld("rP","Nouveau mot de passe","password","Nouveau mot de passe","new-password",'<div class="str"><i></i></div><small class="sl2" id="rStr"></small>')+fld("rP2","Confirmer le mot de passe","password","Confirmer le mot de passe","new-password")+'<button class="btn full" id="recGo"><span>Enregistrer</span></button>';
+  else h='<h2>Mot de passe mis à jour</h2><p class="sub">Vous pouvez maintenant vous connecter.</p><button class="btn full" id="recDone"><span>Se connecter</span></button>';
+  rec.innerHTML='<div class="rc'+(s===4?" ok":"")+'"><div class="rt"><button id="recBack" aria-label="Retour"><svg><use href="#i-back"/></svg></button><b>Mot de passe oublié</b></div>'+(s<4?'<div class="rs">'+st+'</div>':"")+'<div class="ri"><svg><use href="#i-'+ic+'"/></svg></div>'+h+'</div>';
+  if(s===2){rOT=otpBind($("#rO"),recVerify,$("#rVer"));otpStart();setTimeout(function(){if(rOT)rOT.focus()},350)}
 }
 function openRec(){
   var pe=$("#aM")?$("#aM").value.trim():"";
@@ -6284,7 +6283,7 @@ function recSend(btn){
   btn.classList.add("ld");btn.disabled=true;
   acc("recovery_send",{email:m}).then(function(d){
     rsM=m;rMask=d.to||"";rsb=false;
-    otpS.r.exp=Date.now()+(d.expires_in||3600)*1000;otpS.r.re=Date.now()+(d.resend_in||60)*1000;
+    otpS.r.exp=Date.now()+(d.expires_in||900)*1000;otpS.r.re=Date.now()+(d.resend_in||60)*1000;
     rstep=2;recRender()
   },function(x){
     btn.classList.remove("ld");btn.disabled=false;
@@ -6292,14 +6291,14 @@ function recSend(btn){
   })
 }
 function recVerify(v){
-  var o=$("#rO"),m=$("#rOM");if(!o)return;
-  o.classList.add("bz");m.className="otm";m.textContent="Vérification du code…";
+  var o=$("#rO"),m=$("#rOM");if(!o||o.classList.contains("bz")||o.classList.contains("ok")||o.classList.contains("er"))return;
+  o.classList.add("bz");setLd("#rVer",true);m.className="otm";m.textContent="Vérification du code…";
   acc("recovery_check",{email:rsM,code:v}).then(function(){
     o.classList.remove("bz");o.classList.add("ok");m.className="otm ok";m.textContent="Code correct ✓";rCodeOk=v;
     setTimeout(function(){if(rstep===2){rstep=3;recRender();setTimeout(function(){var x=$("#rP");if(x)x.focus()},300)}},650)
   },function(x){
-    o.classList.remove("bz");
-    if(x&&x.error==="network"){m.className="otm er";m.textContent=x.message+" Modifiez un chiffre ou appuyez sur Entrée pour réessayer.";return}
+    o.classList.remove("bz");setLd("#rVer",false);
+    if(x&&x.error==="network"){var nb=$("#rVer");if(nb)nb.disabled=false;m.className="otm er";m.textContent=x.message+" Touchez « Vérifier le code » pour réessayer.";return}
     o.classList.add("er");m.className="otm er";m.textContent=(x&&x.message)||"Code incorrect.";
     var dead=x&&x.reason&&x.reason!=="wrong"&&x.reason!=="format";
     setTimeout(function(){o.classList.remove("er");if(dead){o.dataset.dead="1";rOT.lock()}else{rOT.clear()}},750)
@@ -6310,8 +6309,8 @@ function recResend(b){
   b.dataset.wait="1";b.disabled=true;var m=$("#rOM");
   acc("recovery_send",{email:rsM}).then(function(d){
     delete b.dataset.wait;
-    otpS.r.exp=Date.now()+(d.expires_in||3600)*1000;otpS.r.re=Date.now()+(d.resend_in||60)*1000;
-    rOT.reset();m.className="otm ok";m.textContent="Nouveau code envoyé ✓ L’ancien code ne fonctionne plus.";otpTick();toast("Nouveau code envoyé")
+    otpS.r.exp=Date.now()+(d.expires_in||900)*1000;otpS.r.re=Date.now()+(d.resend_in||60)*1000;
+    rOT.reset();m.className="otm ok";m.textContent="Nouveau code envoyé ✓";otpTick();toast("Nouveau code envoyé")
   },function(x){
     delete b.dataset.wait;
     if(x&&x.retry_after)otpS.r.re=Date.now()+x.retry_after*1000;
@@ -6339,6 +6338,7 @@ rec.addEventListener("click",function(e){
   }
   else if(t.id==="rChg"){rstep=1;recRender();var x=$("#rE");if(x){x.value=rsM;x.focus()}}
   else if(t.id==="rR"){recResend(t)}
+  else if(t.id==="rVer"){if(rOT&&rOT.val().length===6)recVerify(rOT.val())}
   else if(t.id==="recDone"){closeRec();tab="in";go("account");renderAcc();var a=$("#aM");if(a)a.value=rsM}
   else if(t.id==="recGo"){if(rstep===1)recSend(t);else if(rstep===3)recReset(t)}
 });
@@ -6353,8 +6353,8 @@ rec.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName=
 /* ================= INSCRIPTION : vérification de l'e-mail par code ================= */
 function vfyRender(){
   if(!vf)return;
-  vfy.innerHTML='<div class="rc"><div class="rt"><button id="vBack" aria-label="Retour"><svg><use href="#i-back"/></svg></button><b>Vérification de votre e-mail</b></div><div class="rs"><i class="on"></i><i class="on"></i><i></i></div><div class="ri"><svg><use href="#i-mail"/></svg></div><h2>Un code vous a été envoyé</h2><p class="sub">Nous venons d’envoyer un code à 6 chiffres à <b>'+esc(vf.to||vf.email)+'</b>. Saisissez-le ci-dessous pour terminer la création de votre compte.</p>'+otpHtml("vO")+'<div class="otx" id="vT"></div><ol class="vhow"><li>Ouvrez votre messagerie (Gmail, Yahoo, Outlook…).</li><li>Cherchez l’e-mail de <b>GameCash MG</b> (regardez aussi dans les courriers indésirables).</li><li>Saisissez le code ici : la vérification est automatique et votre compte est créé tout de suite.</li></ol><div class="ors"><button type="button" class="lk" id="vR">Renvoyer le code</button><button type="button" class="lk" id="vChg">Modifier mon adresse e-mail</button></div></div>';
-  vOT=otpBind($("#vO"),vfyDo);otpS.v.exp=vf.exp;otpS.v.re=vf.re;otpStart();
+  vfy.innerHTML='<div class="rc"><div class="rt"><button id="vBack" aria-label="Retour"><svg><use href="#i-back"/></svg></button><b>Vérification de l’e-mail</b></div><div class="rs"><i class="on"></i><i class="on"></i><i></i></div><div class="ri"><svg><use href="#i-mail"/></svg></div><h2>Entrez le code</h2><p class="sub">Code à 6 chiffres envoyé à <b>'+esc(vf.to||vf.email)+'</b></p>'+otpHtml("vO")+'<div class="otx" id="vT"></div><button class="btn full" id="vVer" disabled><span>Vérifier le code</span></button><div class="ors"><button type="button" class="lk" id="vR">Renvoyer le code</button><button type="button" class="lk" id="vChg">Modifier mon adresse e-mail</button></div></div>';
+  vOT=otpBind($("#vO"),vfyDo,$("#vVer"));otpS.v.exp=vf.exp;otpS.v.re=vf.re;otpStart();
   setTimeout(function(){if(vOT)vOT.focus()},400)
 }
 function openVfy(o){
@@ -6367,8 +6367,8 @@ function closeVfy(done){
 }
 function vfyDo(v){
   if(!vf)return;
-  var o=$("#vO"),m=$("#vOM"),d=vf;if(!o)return;
-  o.classList.add("bz");m.className="otm";m.textContent="Vérification du code…";
+  var o=$("#vO"),m=$("#vOM"),d=vf;if(!o||o.classList.contains("bz")||o.classList.contains("ok")||o.classList.contains("er"))return;
+  o.classList.add("bz");setLd("#vVer",true);m.className="otm";m.textContent="Vérification du code…";
   acc("signup_create",{name:d.name,phone:d.phone,email:d.email,password:d.password,code:v}).then(function(){
     o.classList.remove("bz");o.classList.add("ok");m.className="otm ok";m.textContent="Code correct ✓ Création de votre compte…";
     return sb.auth.signInWithPassword({email:d.email,password:d.password}).then(function(r){
@@ -6383,8 +6383,8 @@ function vfyDo(v){
       setTimeout(function(){closeVfy(true);swapMode("in")},1800)
     })
   },function(x){
-    o.classList.remove("bz");
-    if(x&&x.error==="network"){m.className="otm er";m.textContent=x.message+" Modifiez un chiffre ou appuyez sur Entrée pour réessayer.";return}
+    o.classList.remove("bz");setLd("#vVer",false);
+    if(x&&x.error==="network"){var nb=$("#vVer");if(nb)nb.disabled=false;m.className="otm er";m.textContent=x.message+" Touchez « Vérifier le code » pour réessayer.";return}
     if(x&&x.error==="exists"){closeVfy(true);swapMode("in");setTimeout(function(){var a=$("#aM");if(a)a.value=d.email;fe("aP","")},260);toast("Un compte existe déjà avec cet e-mail. Connectez-vous.","red");return}
     if(x&&SU_FIELD[x.error]&&x.error!=="exists"){closeVfy();var f=$("#"+SU_FIELD[x.error]);if(f){fe(SU_FIELD[x.error],x.message);try{f.focus()}catch(_){}}else toast(x.message,"red");return}
     o.classList.add("er");m.className="otm er";m.textContent=(x&&x.message)||"Code incorrect.";
@@ -6397,8 +6397,8 @@ function vfyResend(b){
   b.dataset.wait="1";b.disabled=true;var m=$("#vOM");
   acc("signup_resend",{email:vf.email}).then(function(d){
     delete b.dataset.wait;
-    vf.exp=Date.now()+(d.expires_in||3600)*1000;vf.re=Date.now()+(d.resend_in||60)*1000;otpS.v.exp=vf.exp;otpS.v.re=vf.re;
-    vOT.reset();m.className="otm ok";m.textContent="Nouveau code envoyé ✓ L’ancien code ne fonctionne plus.";otpTick();toast("Nouveau code envoyé")
+    vf.exp=Date.now()+(d.expires_in||900)*1000;vf.re=Date.now()+(d.resend_in||60)*1000;otpS.v.exp=vf.exp;otpS.v.re=vf.re;
+    vOT.reset();m.className="otm ok";m.textContent="Nouveau code envoyé ✓";otpTick();toast("Nouveau code envoyé")
   },function(x){
     delete b.dataset.wait;
     if(x&&x.retry_after){vf.re=Date.now()+x.retry_after*1000;otpS.v.re=vf.re}
@@ -6409,7 +6409,8 @@ vfy.addEventListener("click",function(e){
   var t=e.target.closest("button");if(!t||t.disabled)return;
   if(t.id==="vBack")closeVfy();
   else if(t.id==="vChg"){vfKeep=null;closeVfy();var a=$("#aM");if(a){a.focus();try{a.select()}catch(_){}}}
-  else if(t.id==="vR")vfyResend(t)
+  else if(t.id==="vR")vfyResend(t);
+  else if(t.id==="vVer"){if(vOT&&vOT.val().length===6)vfyDo(vOT.val())}
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(vfy.classList.contains("on"))closeVfy();else closeRec()}});
 var gcThBusy=0;
@@ -6586,7 +6587,7 @@ function doAuth(){
   bad=vchk([["aN",n.length>=2,"Entrez votre nom complet."],["aPh",/^(?:\+?261|0)3[2-478]\d{7}$/.test(ph),"Numéro invalide (ex. 034 12 345 67)."],["aM",em,"Entrez une adresse e-mail valide."],["aP",p.length>=8,"8 caractères minimum."],["aP2",$("#aP2").value===p,"Les mots de passe ne correspondent pas."]]);
   $("#aTe").textContent=t?"":"Vous devez accepter les conditions.";if(!t)bad++;if(bad)return shk();if(suLock>Date.now()){suTick();return shk()}suMsg("");if(!cap&&!tsPc())return tsDefer();
   if(vfKeep&&vfKeep.email===m&&vfKeep.exp>Date.now()){vfKeep.name=n;vfKeep.phone=ph;vfKeep.password=p;return openVfy(vfKeep)}
-  return run(function(){return acc("signup_send",{name:n,phone:ph,email:m,password:p,captcha:cap,pc:tsPc()&&!cap?1:0}).then(function(d){openVfy({name:n,phone:ph,email:m,password:p,to:d.to,exp:Date.now()+(d.expires_in||3600)*1000,re:Date.now()+(d.resend_in||60)*1000})},function(x){
+  return run(function(){return acc("signup_send",{name:n,phone:ph,email:m,password:p,captcha:cap,pc:tsPc()&&!cap?1:0}).then(function(d){openVfy({name:n,phone:ph,email:m,password:p,to:d.to,exp:Date.now()+(d.expires_in||900)*1000,re:Date.now()+(d.resend_in||60)*1000})},function(x){
     x=x||{};
     if(x.error==="captcha")throw {ts:1,fr:x.message||"Vérification de sécurité échouée. Réessayez."};
     if(x.error==="rate_limited")throw {fr:String(x.message||"Trop de tentatives.").split(" Réessayez")[0],wait:Number(x.retry_after)||600};
