@@ -7,8 +7,12 @@
 function gcNote(){return'<div class="gcnote" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 3.2-2M10.7 5.1A15 15 0 0 1 22 9M2 9a15 15 0 0 1 3-2.2M12 20h.01"/></svg><div><b>Vous êtes hors ligne</b><span>Vérifiez votre connexion. Les commandes sont indisponibles pour le moment.</span></div><button type="button" data-gcretry>Réessayer</button></div>'}
 function gcDay(t){try{var d=new Date(t),y=Date.now()-d.getTime()>=365*864e5,s=d.toLocaleDateString("fr-FR",{timeZone:"Indian/Antananarivo",day:"numeric",month:"long",year:y?"numeric":undefined});return s.replace(/(\d+\s)(\p{L})/u,function(m,a,b){return a+b.toUpperCase()})}catch(e){return""}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script id="gc-oauth-early">/* capture du retour Google (#access_token=…) avant tout autre script : sinon le routeur le remplace par #home et la session est perdue */
-(function(){try{var h=location.hash||"",q=location.search||"";if(/(^|[#&?])(access_token|refresh_token|error_description|error)=/.test(h)||/[?&](code|error_description)=/.test(q)){window.__gcOA={h:h,q:q}}}catch(e){}})();
+<script id="gc-oauth-early">/* capture du retour Google (#access_token=…, ou erreur si annulé / refusé) avant tout autre script : sinon le routeur le remplace par #home et la session est perdue. En cas d'annulation, l'adresse est nettoyée AVANT l'initialisation de Supabase (sinon il déconnecterait la session en cours). */
+(function(){try{var h=location.hash||"",q=location.search||"";
+var tok=/(^|[#&?])(access_token|refresh_token)=/.test(h),err=/(^|[#&?])(error|error_code|error_description)=/.test(h)||/[?&](error|error_code|error_description)=/.test(q),code=/[?&]code=/.test(q);
+if(tok||err||code){window.__gcOA={h:h,q:q}}
+if(err&&!tok){history.replaceState(null,"",location.pathname+"#account")}
+}catch(e){}})();
 </script>
 <script>
 /* « Version pour ordinateur » sur téléphone (Chrome/Samsung) : on fige la largeur à 1280 px pour que le mode PC reste stable après chaque clic de menu et ne retombe plus en mode téléphone. */
@@ -4191,7 +4195,7 @@ body.sc-open .scfab.gc-drag.dragging{box-shadow:0 14px 30px rgba(15,23,42,.45)}
 #g-cats .disc.ou{color:var(--mut)!important}
 #g-cats .kd,#g-cats .card.gm .kd.kdg{background:var(--card)!important;color:var(--tx)!important;border:1px solid var(--bd);box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-transform:none;letter-spacing:0;font-size:.62rem;font-weight:700;padding:4px 8px;border-radius:999px}
 #g-cats .hotb{background:var(--card)!important;color:var(--pri)!important;border:1px solid var(--bd);box-shadow:none!important;font-size:.62rem;font-weight:800;padding:3px 9px;border-radius:999px}
-#g-cats .hotsep{display:none}
+#g-cats .hotsep{display:block}
 /* vue liste */
 #g-cats.lv{gap:10px!important}
 #g-cats.lv .card{padding:10px 12px;border-radius:14px}
@@ -4786,16 +4790,34 @@ window.gcImgErr=function(im){
   window.__gcImg=window.__gcImg||{};if(!__gcImg[u]){__gcImg[u]=1;gcTrack("img_failed",{src:String(u||"").slice(0,140)})}var c=im.closest(".cov");if(c)c.classList.add("nl");im.remove()
 };
 </script>
+<script id="gc-reveal">/* Apparition douce des cartes au défilement (page Catégories + page d'un jeu) : chaque carte se dévoile quand elle entre à l'écran */
+window.gcReveal=function(root,sel){try{if(!root)return;
+ if(root.__rvo){root.__rvo.disconnect();root.__rvo=null}
+ var items=[].slice.call(root.querySelectorAll(sel));items.forEach(function(i){i.classList.remove("rv","in");i.style.removeProperty("--d")});
+ if(!items.length||!("IntersectionObserver" in window)||(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches))return;
+ var io=new IntersectionObserver(function(es){var v=es.filter(function(e){return e.isIntersecting}).sort(function(a,b){var A=a.boundingClientRect,B=b.boundingClientRect;return (A.top-B.top)||(A.left-B.left)});
+  v.forEach(function(e,k){var c=e.target;io.unobserve(c);c.style.setProperty("--d",Math.min(k,7)*.06+"s");c.classList.add("in");setTimeout(function(){c.classList.remove("rv","in");c.style.removeProperty("--d")},1100)})},{threshold:.06,rootMargin:"0px 0px -4% 0px"});
+ root.__rvo=io;items.forEach(function(c){c.classList.add("rv");io.observe(c)});
+ /* filet de sécurité : aucune carte visible ne reste cachée */
+ setTimeout(function(){items.forEach(function(c){if(c.classList.contains("rv")&&!c.classList.contains("in")&&c.isConnected){var r=c.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){try{io.unobserve(c)}catch(e){}c.classList.add("in");setTimeout(function(){c.classList.remove("rv","in")},900)}}})},2200)
+}catch(e){}};
+/* retour arrière depuis la page Google : le bouton ne reste pas bloqué */
+window.addEventListener("pageshow",function(e){try{if(e.persisted){var b=document.getElementById("gBtn");if(b){b.disabled=false;b.classList.remove("ld")}}}catch(x){}});
+</script>
 <script>/*GC-AI:PUBLIC-START*/
 
 (function(){
 "use strict";
 var SB_URL="https://zstfejffovkcqcrjxada.supabase.co",SB_KEY="sb_publishable_kU8f3001OpW46fKyt7kbCw_v-MbwPa9",sb=null;try{sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){gcErr("supabase.init",e)}
-/* retour Google : on pose la session nous-mêmes, sans dépendre de la course avec le routeur */
-if(sb&&window.__gcOA){(function(oa){var hp=new URLSearchParams(String(oa.h||"").replace(/^#/,"")),qp=new URLSearchParams(String(oa.q||"")),at=hp.get("access_token"),rt=hp.get("refresh_token"),er=hp.get("error_description")||qp.get("error_description");window.__gcOA=null;
- var fin=function(){try{go("account")}catch(e){}};
- if(at&&rt){sb.auth.setSession({access_token:at,refresh_token:rt}).then(function(r){if(r&&r.error)throw r.error;setTimeout(function(){fin();try{toast("Connecté avec Google")}catch(e){}},0)}).catch(function(x){gcErr("oauth.return",x);setTimeout(function(){try{toast("Connexion Google impossible. Réessayez.","red")}catch(e){}},400)})}
- else if(er){setTimeout(function(){try{toast("Connexion Google annulée ou refusée.","red")}catch(e){}},600)}})(window.__gcOA)}
+/* retour Google : succès -> session posée ; annulation / refus -> message clair, retour sur l'écran de connexion, adresse propre */
+if(window.__gcOA){(function(oa){var hp=new URLSearchParams(String(oa.h||"").replace(/^#/,"")),qp=new URLSearchParams(String(oa.q||"")),at=hp.get("access_token"),rt=hp.get("refresh_token"),
+ ec=String(hp.get("error")||qp.get("error")||""),ed=String(hp.get("error_description")||qp.get("error_description")||""),cd=qp.get("code");window.__gcOA=null;
+ var fin=function(){try{history.replaceState(null,"","#account")}catch(e){}try{go("account")}catch(e){}};
+ if(at&&rt&&sb){sb.auth.setSession({access_token:at,refresh_token:rt}).then(function(r){if(r&&r.error)throw r.error;setTimeout(function(){fin();try{toast("Connecté avec Google")}catch(e){}},0)}).catch(function(x){gcErr("oauth.return",x);setTimeout(function(){fin();try{toast("Connexion Google impossible. Réessayez.","red")}catch(e){}},400)})}
+ else if(ec||ed){try{sessionStorage.removeItem("gc_pinreset")}catch(e){}
+  var den=/access_denied|denied|cancel|annul/i.test(ec+" "+ed);
+  setTimeout(function(){fin();try{toast(den?"Connexion Google annulée.":"Connexion Google impossible. Réessayez.",den?undefined:"red")}catch(e){}},500)}
+ else if(cd){setTimeout(function(){try{history.replaceState(null,"","#account")}catch(e){}try{go("account")}catch(e){}},1200)}})(window.__gcOA)}
 var FN=SB_URL+"/functions/v1/fiveone-pay",FD=SB_URL+"/functions/v1/order-delivery";
 /* ===== Interrupteur « Service » (Admin > Paramètres) : 1 = actif, 0 = désactivé ===== */
 var SVC_MSG="Le service est momentanément indisponible. Merci de réessayer dans quelques instants.",SVC_ON=true;try{SVC_ON=localStorage.getItem("gc_svc")!=="0"}catch(e){}
@@ -4938,8 +4960,7 @@ function renderCats(){
 }
 function revealCards(){var gc=document.getElementById("g-cats");if(!gc||!("IntersectionObserver" in window))return;if(revealCards.o)revealCards.o.disconnect();var n=0,o=revealCards.o=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var c=e.target;o.unobserve(c);c.style.setProperty("--d",(n++%4)*.07+"s");c.classList.add("in");setTimeout(function(){c.classList.remove("rv","in");c.style.removeProperty("--d")},950)})},{threshold:.1,rootMargin:"0px 0px -5% 0px"});[].forEach.call(gc.querySelectorAll(".card:not(.sk)"),function(c){c.classList.add("rv");o.observe(c)})}
 /* apparition de la grille : un seul fondu doux, sans trou vide ni décalage */
-function gridIn(){var g=document.getElementById("g-cats");if(!g||!g.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  try{if(g.__a)g.__a.cancel();g.__a=g.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.2,.8,.2,1)"})}catch(e){}}
+function gridIn(){var g=document.getElementById("g-cats");if(g&&window.gcReveal)gcReveal(g,".card:not(.sk)")}
 function catSwap(){
   var C=$("#chips");if(!C)return;
   $$("button",C).forEach(function(b){b.classList.toggle("on",b.dataset.chip===filter)});
@@ -5893,9 +5914,7 @@ function gDefSrv(p){var g=gview(p),gs=g.srv;if(!gs.length)return -1;for(var i=0;
 function srvCount(p,i){var c=gcats(p)[i];return c?c[1].filter(function(it,ii){return !OUT[p.id+"-"+i+"-"+ii]}).length:0}
 function sdRow(p,x,i,ci,fl){var o=catOut(p,i),d=(!o&&/\bmena\b/i.test(String(x[0])+" "+String(srvLb(x[0]))));return '<button type="button" role="option" aria-selected="'+(i===ci)+'" '+(o&&i!==ci?'disabled aria-disabled="true"':'data-gcat="'+i+'"')+' class="sdi'+(i===ci?' on':'')+(o?' so':'')+'"><span class="fl2" aria-hidden="true">'+flagIc(x[0])+'</span><span class="nm"><b>'+esc(srvLb(x[0]))+'</b>'+(o?'<small class="sdt so">Indisponible</small>':d?'<small class="sdt df">Recommandé</small>':'')+'</span><span class="rdo" aria-hidden="true"></span></button>'}
 var gFresh=false;
-function gReveal(pg){/* apparition calme : toute la grille de produits en un seul fondu */
-  if(!pg||!pg.animate||(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches))return;
-  try{if(pg.__a)pg.__a.cancel();pg.__a=pg.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:300,easing:"cubic-bezier(.2,.8,.2,1)"})}catch(e){}}
+function gReveal(pg){if(pg&&window.gcReveal)gcReveal(pg,".pt:not(.psk)")}
 /* même effet que le changement de catégorie : cartes de chargement avec reflet, puis les produits apparaissent un à un */
 function gSkel(){var b=$("#gBox"),pg=b&&b.querySelector(".pg");if(!b||!pg)return;
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
@@ -12755,7 +12774,6 @@ html body #gBox .pg .pt.psk i::after{display:none!important}
 html body #gBox .pg .pt.psk .pim2{border-radius:0;border-bottom:0}
 html body .gsk0 i{background:color-mix(in srgb,var(--pri) 8%,var(--card))!important;background-image:none!important;animation:gcBreath 1.5s ease-in-out infinite!important}
 html body .gsk0 i::after{display:none!important}
-html body #gBox .pg .pt.rv,html body #gBox .pg .pt.rv.in{opacity:1;transform:none;transition:none!important}
 @media(prefers-reduced-motion:reduce){html body #gBox .pg .pt.psk,html body .gsk0 i{animation:none!important}}
 </style>
 <style id="gc-mail">
@@ -12773,6 +12791,26 @@ html body #gBox .pg .pt.rv,html body #gBox .pg .pt.rv.in{opacity:1;transform:non
 .dr aside .dctc a:nth-of-type(2) svg{color:#1877f2!important}
 .dr aside .dctc a.dml{grid-column:1/-1}
 .dr aside .dctc a.dml svg{fill:initial!important;stroke:none!important}
+</style>
+<style id="gc-final-v13">
+/* ===== GameCash MG · v13 : séparateur populaire, apparition au défilement, mise en page ordinateur ===== */
+/* Séparateur « populaires / autres jeux » : un fin trait discret */
+html body #g-cats .hotsep{display:block;grid-column:1/-1;height:1px;margin:6px 2px;padding:0;border:0;border-radius:0;background:color-mix(in srgb,var(--tx) 16%,transparent);opacity:1;pointer-events:none}
+/* Apparition douce au défilement : catégories + page d'un jeu (même effet partout) */
+html body #g-cats .card.rv,html body #gBox .pg .pt.rv{opacity:0;transform:translateY(18px);will-change:opacity,transform}
+html body #g-cats .card.rv.in,html body #gBox .pg .pt.rv.in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)!important;transition-delay:var(--d,0s)!important}
+@media(prefers-reduced-motion:reduce){html body #g-cats .card.rv,html body #gBox .pg .pt.rv{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* ===== Ordinateur (≥ 960 px) : une seule largeur de contenu pour toutes les pages ===== */
+@media(min-width:960px){
+ html body header>.wrap,html body main.wrap{max-width:1400px;margin-left:auto;margin-right:auto;padding-left:44px;padding-right:44px;box-sizing:border-box}
+ html body .gcf-in{max-width:1312px;margin-left:auto;margin-right:auto}
+ /* Catégories : onglets compacts + bascule grille/liste sur la même ligne */
+ html body #v-cats .cbar{flex-direction:row;align-items:center;justify-content:space-between;gap:16px;margin:10px 0 18px}
+ html body #v-cats .chips.ct{display:flex!important;flex:1;gap:10px;padding:0!important;overflow:visible!important}
+ html body #v-cats .chips.ct button{flex:0 0 auto;width:auto;min-width:200px;padding:11px 22px!important}
+}
+ @media(min-width:960px) and (max-width:1439px){html body header .search{flex:0 1 300px;max-width:300px}}
 </style>
 </body>
 </html>
