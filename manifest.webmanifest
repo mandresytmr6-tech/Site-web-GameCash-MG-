@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "GameCash MG",
+  "short_name": "GameCash",
+  "description": "Recharge officielle de jeux vidéo et cartes cadeaux avec livraison instantanée à Madagascar.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f8ff",
+  "theme_color": "#f5f8ff",
+  "categories": ["games", "shopping"],
+  "icons": [
+    { "src": "https://i.postimg.cc/MHxzfcYf/1000002078-removebg-preview.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "https://i.postimg.cc/MHxzfcYf/1000002078-removebg-preview.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
