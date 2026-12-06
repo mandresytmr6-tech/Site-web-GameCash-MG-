@@ -8332,7 +8332,7 @@ function renderAcctView(u){
   if(was&&acct.__uid===u.id&&acct.__v===v&&$("#aBody")&&acct.firstChild){acRefresh();return}
   var reuse=!was&&!!acct.firstChild&&acct.__uid===u.id&&acct.__v===v&&dataReady();
   if(reuse){acct.setAttribute("data-v",v);acct.classList.add("on");document.body.style.overflow="hidden";acct.scrollTop=acct.__y||0;acRefresh();return}
-  if(!was||acct.__h!==h||!acct.firstChild){var y=acct.scrollTop;if(was&&acct.__v){acct.__ys=acct.__ys||{};acct.__ys[acct.__v]=y}var y2=(was&&acct.__v===v)?y:(v==="menu"&&acct.__ys&&acct.__ys.menu)||0;acct.innerHTML=h;acct.__h=h;afterBody(u);acct.scrollTop=y2;if(y2)requestAnimationFrame(function(){if(acct.scrollTop!==y2)acct.scrollTop=y2})}
+  if(!was||acct.__h!==h||!acct.firstChild){var y=acct.scrollTop;if(was&&acct.__v){acct.__ys=acct.__ys||{};acct.__ys[acct.__v]=y}var y2=(was&&acct.__v===v)?y:(v==="menu"&&acct.__ys&&acct.__ys.menu)||0;var fromRep=was&&acct.__v==="rep";acct.innerHTML=h;acct.__h=h;if(fromRep){var ab=document.getElementById("aBody");if(ab)ab.classList.add("axna")}afterBody(u);acct.scrollTop=y2;if(y2)requestAnimationFrame(function(){if(acct.scrollTop!==y2)acct.scrollTop=y2})}
   acct.__uid=u.id;acct.__v=v;acct.setAttribute("data-v",v);acct.classList.toggle("ldg",!dataReady()&&!AP.err);acct.classList.add("on");document.body.style.overflow="hidden";try{if(sb&&curUid)rvMount()}catch(e){}}
 var SWL={axSave:"Enregistrement…",axPw:"Mise à jour…",axMail:"Envoi du lien…",axOth:"Déconnexion…"};
 function swr(b,p){if(!b)return;busyOn(b,SWL[b.id]||p||"Veuillez patienter…");return function(){if(b.isConnected)busyOff(b)}}
@@ -8340,7 +8340,7 @@ document.addEventListener("click",function(e){var t=e.target.closest?e.target.cl
  if(t.id==="dtheme"){var th=$("#theme");if(th)th.click();return}
  if(t.dataset.ax){atab=t.dataset.ax;go("account");return}
  if(!acct.contains(t))return;var u=curU();if(!u)return;
- if(t.dataset.nv){var nv=t.dataset.nv;if(nv===atab&&acView()===nv)return;axRipple(t,e);clearTimeout(axNavT);axNavT=setTimeout(function(){var u2=curU();if(!u2)return;if(atab==="gift"&&nv!=="gift"){try{window.gcLibLock()}catch(x){}}atab=nv;renderAcctView(u2);axSwap()},110);return}
+ if(t.dataset.nv){var nv=t.dataset.nv;if(nv===atab&&acView()===nv)return;var noFx=(nv==="rep"||atab==="rep");if(!noFx)axRipple(t,e);clearTimeout(axNavT);axNavT=setTimeout(function(){var u2=curU();if(!u2)return;if(atab==="gift"&&nv!=="gift"){try{window.gcLibLock()}catch(x){}}atab=nv;renderAcctView(u2);if(!noFx)axSwap()},noFx?0:110);return}
  if(!sb)return;
  if(t.id==="axSave"){var n=$("#aN").value.trim(),ps=$("#aPs").value.trim(),ph=$("#aPh").value.replace(/[\s.-]/g,""),av="a1";
   if(vchk([["aN",n.length>=2,"Entrez votre nom complet."],["aPs",/^[A-Za-z0-9_. -]{0,24}$/.test(ps),"Lettres, chiffres, _ . - (24 max)."],["aPh",PHRE.test(ph),"Numéro invalide (ex. 034 12 345 67)."]]))return;
@@ -12636,6 +12636,12 @@ button.cpi.done svg.ck path{animation:cpDraw .36s .04s ease-out both}
 .o3dl{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px}
 .o3dl svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .o3dl.busy{opacity:.55;pointer-events:none}.o3dl.busy svg{animation:gcSpin .8s linear infinite}
+</style>
+<style id="gc-rep-nofx">
+/* Signaler un problème : aucune animation à l'entrée ni à la sortie */
+#acct[data-v="rep"] #aBody,#acct[data-v="rep"] #aBody *,#acct #aBody.axswp.axrepoff>*{animation:none!important;transition:none!important}
+#acct #aBody.axna *{animation:none!important}
+#acct[data-v="rep"] .at,#acct[data-v="rep"] .axside *{animation:none!important}
 </style>
 <style id="gc-fx">
 /* ===== Effets : appui sur un jeu + ouverture de la page du jeu ===== */
