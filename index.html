@@ -6570,8 +6570,8 @@ window.gcToggleTheme=function(){
 $("#theme").onclick=window.gcToggleTheme;
 function swap(el,fn){if(!el)return;clearTimeout(el._st);el.classList.remove("in");el.classList.add("out");el._st=setTimeout(function(){try{fn()}catch(e){console.warn(e)}el.classList.remove("out");void el.offsetWidth;el.classList.add("in")},170)}
 function authBody(){var up=tab==="up";
-  return up?'<div class="ah"><h3>Créer un compte</h3><p>Quelques secondes suffisent pour commencer.</p></div>'+fld("aN","Nom complet","text","Ex. : Rakoto Jean","name")+fld("aM","E-mail","email","vous@exemple.com","email")+fld("aP","Mot de passe","password","8 caractères minimum","new-password",'<div class="str"><i></i></div><small class="sl2" id="strT"></small>')+fld("aP2","Confirmer le mot de passe","password","Saisissez-le à nouveau","new-password")+'<label class="ck"><input type="checkbox" id="aT"><span>J’accepte les <a href="#" class="gcl-a" data-legal="cgu">conditions d’utilisation</a> et la <a href="#" class="gcl-a" data-legal="privacy">politique de confidentialité</a>.</span></label><small class="em" id="aTe" style="display:block;color:#ff3b5c;font-size:.76rem;font-weight:600"></small><button class="btn full" id="aGo"><span>Créer mon compte</span></button><p class="hint">Déjà inscrit ? <button class="lk" data-mode="in">Se connecter</button></p>'
-  :'<div class="ah"><h3>Content de vous revoir</h3><p>Connectez-vous pour commander et suivre vos achats.</p></div>'+fld("aM","E-mail","email","vous@exemple.com","email")+fld("aP","Mot de passe","password","Votre mot de passe","current-password")+'<div class="rr"><label class="ck"><input type="checkbox" id="aR" checked><span>Se souvenir de moi</span></label><button class="lk" id="forgot" style="margin-top:14px">Mot de passe oublié ?</button></div><button class="btn full" id="aGo"><span>Se connecter</span></button><p class="hint">Nouveau ici ? <button class="lk" data-mode="up">Créer un compte</button></p>'}
+  return up?'<div class="ah"><h3>Créer un compte</h3><p>Quelques secondes suffisent pour commencer.</p></div>'+fld("aN","Nom complet","text","Ex. : Rakoto Jean","name")+fld("aM","E-mail","email","vous@exemple.com","email")+fld("aP","Mot de passe","password","8 caractères minimum","new-password",'<div class="str"><i></i></div><small class="sl2" id="strT"></small>')+fld("aP2","Confirmer le mot de passe","password","Saisissez-le à nouveau","new-password")+'<label class="ck"><input type="checkbox" id="aT"><i class="ckb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>J’accepte les <a href="#" class="gcl-a" data-legal="cgu">conditions d’utilisation</a> et la <a href="#" class="gcl-a" data-legal="privacy">politique de confidentialité</a>.</span></label><small class="em" id="aTe" style="display:block;color:#ff3b5c;font-size:.76rem;font-weight:600"></small><button class="btn full" id="aGo"><span>Créer mon compte</span></button><p class="hint">Déjà inscrit ? <button class="lk" data-mode="in">Se connecter</button></p>'
+  :'<div class="ah"><h3>Content de vous revoir</h3><p>Connectez-vous pour commander et suivre vos achats.</p></div>'+fld("aM","E-mail","email","vous@exemple.com","email")+fld("aP","Mot de passe","password","Votre mot de passe","current-password")+'<div class="rr"><label class="ck"><input type="checkbox" id="aR" checked><i class="ckb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Se souvenir de moi</span></label><button class="lk" id="forgot" style="margin-top:14px">Mot de passe oublié ?</button></div><button class="btn full" id="aGo"><span>Se connecter</span></button><p class="hint">Nouveau ici ? <button class="lk" data-mode="up">Créer un compte</button></p>'}
 function renderAcc(){
   var u=sess&&curU();
   if(u){LGK=null;return openAcct(u)}
@@ -6627,7 +6627,7 @@ function authBody(){var up=tab==="up";
   if(gm)return '<button type="button" class="gback lk" id="gBack">← Retour</button><div class="gbig">'+GLOGO+'</div><h3 style="margin:0;text-align:center;font-size:1.2rem">Continuer avec Google</h3>'+gf("aM","Votre adresse Gmail","email","prenom@gmail.com","email","ml")+'<button class="btn full" id="aGo"><span>Continuer</span></button><p class="gnote">Mode démo : aucune connexion réelle à Google n’est établie.</p>';
   var top='<button type="button" class="gb" id="gBtn">'+GLOGO+'Continuer avec Google</button><div class="or">ou</div>';
   var sec='<div class="sec2"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.500 3 7.500 7 9 4-1.500 7-4.500 7-9V6z"/></svg>Vos données sont protégées</div>';
-  return up?top+'<div class="sgf">'+gf("aN","Nom complet","text","Rakoto Jean","name","us")+gf("aPh","Numéro de téléphone","tel","034 12 345 67","tel","ph")+gf("aM","Adresse e-mail","email","vous@email.com","email","ml")+gf("aP","Mot de passe","password","8 caractères minimum","new-password","lk",'<div class="str"><i></i></div><small class="sl2" id="strT"></small>')+gf("aP2","Confirmer le mot de passe","password","Retapez-le ici","new-password","lk")+'</div>'+'<label class="ck"><input type="checkbox" id="aT"><span>J’accepte les <a href="#" class="gcl-a" data-legal="cgu">conditions d’utilisation</a> et la <a href="#" class="gcl-a" data-legal="privacy">politique de confidentialité</a>.</span></label><small class="em" id="aTe" style="display:block;color:#ff3b5c;font-size:.76rem;font-weight:600"></small><div class="tswb"><div class="tsw" id="tsW"></div><small class="tse" id="tsE" role="alert"></small></div><small class="aerr" id="aErr" role="status"></small><button class="btn full" id="aGo"><span>Créer mon compte</span></button><p class="hint">Déjà inscrit ? <button class="lk" data-mode="in">Se connecter</button></p>'+sec
+  return up?top+'<div class="sgf">'+gf("aN","Nom complet","text","Rakoto Jean","name","us")+gf("aPh","Numéro de téléphone","tel","034 12 345 67","tel","ph")+gf("aM","Adresse e-mail","email","vous@email.com","email","ml")+gf("aP","Mot de passe","password","8 caractères minimum","new-password","lk",'<div class="str"><i></i></div><small class="sl2" id="strT"></small>')+gf("aP2","Confirmer le mot de passe","password","Retapez-le ici","new-password","lk")+'</div>'+'<label class="ck"><input type="checkbox" id="aT"><i class="ckb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>J’accepte les <a href="#" class="gcl-a" data-legal="cgu">conditions d’utilisation</a> et la <a href="#" class="gcl-a" data-legal="privacy">politique de confidentialité</a>.</span></label><small class="em" id="aTe" style="display:block;color:#ff3b5c;font-size:.76rem;font-weight:600"></small><div class="tswb"><div class="tsw" id="tsW"></div><small class="tse" id="tsE" role="alert"></small></div><small class="aerr" id="aErr" role="status"></small><button class="btn full" id="aGo"><span>Créer mon compte</span></button><p class="hint">Déjà inscrit ? <button class="lk" data-mode="in">Se connecter</button></p>'+sec
   :top+gf("aM","Adresse e-mail","email","vous@email.com","email","ml")+gf("aP","Mot de passe","password","Votre mot de passe","current-password","lk")+'<div class="fl"><button class="lk" id="forgot">Mot de passe oublié ?</button></div><div class="tswb"><div class="tsw" id="tsW"></div><small class="tse" id="tsE" role="alert"></small></div><button class="btn full" id="aGo"><span>Se connecter</span></button><p class="hint">Nouveau ici ? <button class="lk" data-mode="up">Créer un compte</button></p>'+sec}
 function renderAcc(){
   var u=sess&&curU();
@@ -8624,22 +8624,22 @@ var AXV={menu:["grid","Aperçu"],avis:["star","Donner mon avis"],vc:["shield","V
 var LGK=null,
  IXD='<svg class="ix" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9h2"/></svg>',
  IXP='<svg class="ix" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/><circle cx="12" cy="11" r="1.6"/><path d="M12 12.6V15"/></svg>',
- LGT={terms:{src:"cgu",t:"Conditions d’utilisation",sub:"GameCash MG — Recharges de jeux et cartes cadeaux",ic:IXD,o:"privacy"},privacy:{src:"privacy",t:"Politique de confidentialité",sub:"GameCash MG — Vos données et votre vie privée",ic:IXP,o:"terms"}};
-function lgParse(src){var o={intro:"",secs:[]},sc=document.querySelector('#gcl section[data-p="'+src+'"]');if(!sc)return o;var cur=null;
+ LGT={terms:{src:"cgu",t:"Conditions d’utilisation",sub:"GameCash MG — Recharges de jeux et cartes cadeaux",ic:IXD,o:"privacy"},privacy:{src:"privacy",t:"Politique de confidentialité",sub:"GameCash MG — Vos données et votre vie privée",ic:IXP,o:"terms"},pay:{src:"pay",t:"Paiement & livraison",sub:"GameCash MG — Payer, être livré, être remboursé",ic:'<svg class="ix" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>',o:"terms",nost:1}};
+function lgParse(src){var o={intro:"",secs:[]},sc=(window.gcLgSrc&&window.gcLgSrc[src])||document.querySelector('#gcl section[data-p="'+src+'"]');if(!sc)return o;var cur=null;
  [].forEach.call(sc.children,function(n){if(n.tagName==="H3"){cur={t:n.textContent.replace(/^\s*(?:Article\s+)?\d+\s*[·.:\-]\s*/i,"").trim(),h:""};o.secs.push(cur)}
   else if(!cur){var sm=n.querySelector&&n.querySelector("small");if(sm)o.intro=sm.textContent.trim()}else cur.h+=n.outerHTML});return o}
-function lgDate(){var e=document.querySelector("#gclB > p > small"),t=e?e.textContent.replace(/^\s*Dernière mise à jour\s*:\s*/i,"").replace(/\.\s*$/,"").trim():"";return t||"7 novembre 2026"}
+function lgDate(){var e=document.querySelector("#gclB > p > small"),t=e?e.textContent.replace(/^\s*Dernière mise à jour\s*:\s*/i,"").replace(/\.\s*$/,"").trim():"";return t||"18 décembre 2026"}
 function lgFmt(t){try{return new Date(t).toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit",year:"numeric"})}catch(e){return""}}
 function lgBadge(ok){return ok?'<em class="lgb ok"><svg><use href="#i-check"/></svg>'+Tt("Accepté")+'</em>':'<em class="lgb">'+Tt("À accepter")+'</em>'}
 function lgRow(k,ok){var m=LGT[k];return '<button type="button" class="axrow axval lgrow" '+(ok?'data-nv="'+k+'"':'data-lg="'+k+'"')+'><span class="axi">'+m.ic+'</span><span class="axt"><b>'+Tt(m.t)+'</b></span>'+lgBadge(ok)+'<svg class="axc"><use href="#i-arrow"/></svg></button>'}
 function lgGuestList(){return '<div class="lgg">'+axSec(Tt("Informations légales"),lgRow("terms",false)+lgRow("privacy",false))+'</div>'}
 function lgPage(k,u){var m=LGT[k],d=lgParse(m.src),dt=lgFmt(u&&u.c),
- st=u?'<div class="lgst ok"><span class="lgsi"><svg><use href="#i-check"/></svg></span><div><b>'+Tt("Accepté")+'</b><p>'+Tt("Vous avez accepté ce document lors de votre inscription")+(dt?', '+Tt("le")+' '+dt:'')+'.</p></div></div>'
-  :'<div class="lgst"><span class="lgsi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg></span><div><b>'+Tt("Pas encore accepté")+'</b><p>'+Tt("Vous acceptez ce document en créant votre compte.")+'</p><button type="button" class="lgjoin" data-lgjoin="1">'+Tt("Créer mon compte")+'</button></div></div>',
- body=d.secs.map(function(x,i){return '<section class="lgsc"><h4><i>'+String(i+1).padStart(2,"0")+'</i><span>'+esc(x.t)+'</span></h4><div class="lgx">'+x.h+'</div></section>'}).join("");
- if(!body)body='<section class="lgsc"><div class="lgx"><p>'+Tt("Document momentanément indisponible. Contactez le Support sur WhatsApp.")+'</p></div></section>';
- return '<article class="lgp"><div class="lgh"><span class="lgi">'+m.ic+'</span><h3>'+Tt(m.t)+'</h3><p>'+Tt(m.sub)+'</p><small>'+Tt("Dernière mise à jour")+' : '+esc(lgDate())+'</small></div>'+st+(d.intro?'<p class="lgin">'+esc(d.intro)+'</p>':'')+body+
- ''+'</article>'}
+ st=m.nost?'':(u?'<div class="lg2-st ok"><span class="lg2-si"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.8 12.4l3 3 5.6-6"/></svg></span><div><b>'+Tt("Accepté")+'</b><p>'+Tt("Vous avez accepté ce document lors de votre inscription")+(dt?', '+Tt("le")+' '+dt:'')+'.</p></div></div>'
+  :'<div class="lg2-st"><span class="lg2-si"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.8v5M12 16.4h.01"/></svg></span><div><b>'+Tt("Pas encore accepté")+'</b><p>'+Tt("Vous acceptez ce document en créant votre compte.")+'</p><button type="button" class="lgjoin" data-lgjoin="1">'+Tt("Créer mon compte")+'</button></div></div>'),
+ body=d.secs.map(function(x,i){return '<section class="lg2-s"><h3 class="lg2-t"><i>'+String(i+1).padStart(2,"0")+'</i><span>'+esc(x.t)+'</span></h3><div class="lg2-x">'+x.h+'</div></section>'}).join("");
+ if(!body)body='<section class="lg2-s"><div class="lg2-x"><p>'+Tt("Document momentanément indisponible. Contactez le Support sur WhatsApp.")+'</p></div></section>';
+ return '<article class="lg2"><div class="lg2-h"><span class="lg2-i">'+m.ic+'</span><h2>'+Tt(m.t)+'</h2><p>'+Tt(m.sub)+'</p><small>'+Tt("Dernière mise à jour")+' : '+esc(lgDate())+'</small></div>'+st+(d.intro?'<p class="lg2-in">'+esc(d.intro)+'</p>':'')+body+'</article>'}
+window.lgPage=lgPage;
 function lgGuest(k){var b=$("#accBox");if(!b)return;if(!LGT[k]){LGK=null;return renderAcc()}LGK=k;
  b.innerHTML='<div class="lgg lgpg"><div class="lgtop"><button type="button" class="lgbk" data-lgback="1" aria-label="Retour"><svg><use href="#i-back"/></svg></button><h1>'+Tt(LGT[k].t)+'</h1></div>'+lgPage(k,null)+'</div>';
  try{window.scrollTo(0,0)}catch(e){}}
@@ -8746,46 +8746,42 @@ function hsHtml(){return '<div class="panel axp hsp"><div class="hzh"><h3>Nous c
  '</div><p class="hzn">Indiquez votre numéro de commande pour une réponse plus rapide.</p></div>'}
 function axAbout(){
  var T=[
- ["Qui sommes-nous ?",[
-  "<b>GameCash MG</b> est la boutique en ligne des gamers de Madagascar. Nous vendons des <b>recharges de jeux</b> et des <b>cartes cadeaux</b>, payables en Ariary par Mobile Money, avec une <b>livraison automatique</b>.",
-  "Notre idée est simple : acheter ses diamants, ses UC ou sa carte cadeau à n’importe quelle heure, depuis son téléphone, sans se déplacer et sans attendre qu’une personne réponde. Vous choisissez, vous payez, et la recharge arrive sur votre compte de jeu.",
-  "Le site est conçu pour être clair et sûr : l’ID de jeu est vérifié avant le paiement, chaque commande se suit en temps réel et une assistance est disponible à tout moment."]],
- ["Ce que vous trouvez sur le site",[
-  "Vous y trouvez des recharges de jeux (diamants, UC et autres monnaies de jeu, envoyés directement sur votre ID joueur) et des cartes cadeaux dont le code vous est livré dans votre commande. Tous les prix sont en Ariary et affichés clairement avant de payer.",
-  "Vos commandes se suivent en temps réel, de « En attente » jusqu’à « Livrée ». Une Assistance IA disponible 24h/7j et un Support humain, sur WhatsApp et Facebook, sont là pour vous aider."]],
- ["Comment passer une commande",[
-  "Choisissez votre jeu, puis le pack ou le montant voulu, et ajoutez-le au panier. Un message « Ajouté » confirme l’ajout et indique la quantité de cet article dans votre panier.",
-  "Dans le panier, saisissez votre ID de jeu (et le Zone ID ou le serveur si le jeu le demande), puis touchez « Vérifier ». Contrôlez le nom du joueur affiché : si c’est bien le vôtre, vous pouvez continuer.",
-  "Confirmez ensuite la commande, puis payez sur la page sécurisée de Five One Pay avec MVola, Orange Money ou Airtel Money. Dès que le paiement est confirmé, la livraison démarre toute seule."]],
- ["Paiement sécurisé",[
-  "Les paiements passent par <b>Five One Pay</b>, avec <b>MVola</b>, <b>Orange Money</b> et <b>Airtel Money</b>. Vous êtes redirigé vers la page de paiement sécurisée, puis vous revenez sur GameCash MG.",
-  "Une commande passe par trois états : <b>En attente</b> de paiement, <b>Payée</b>, puis <b>Livrée</b>. Si vous quittez la page de paiement sans payer, rien n’est débité : vous pouvez reprendre la commande tant que le délai n’est pas dépassé, ou simplement recommander.",
-  "Payez uniquement via le site. Ne payez jamais en dehors de la page Five One Pay, même si quelqu’un vous le demande en se disant du Support."]],
- ["Livraison automatique",[
-  "La vérification du paiement et la livraison sont entièrement automatiques, sans intervention de notre part. Une recharge est envoyée directement sur votre ID de jeu ; pour une carte cadeau, le code s’affiche dans la commande.",
-  "Dans la plupart des cas, la livraison prend quelques minutes. Si votre commande reste « En attente » après un paiement réussi, patientez un instant puis ouvrez-la depuis « Mes commandes ». Si rien ne change, écrivez au Support avec votre numéro de commande."]],
- ["Vérification de l’ID de jeu",[
-  "Avant de payer, le site vérifie votre ID auprès du jeu et affiche le <b>nom du joueur</b>. C’est la protection la plus importante contre les erreurs : une recharge est livrée exactement sur l’ID que vous avez saisi.",
-  "<b>Contrôlez toujours le nom affiché.</b> Une recharge déjà livrée correctement sur l’ID indiqué, même saisi par erreur, ne peut pas toujours être annulée ni remboursée. En cas de doute, contactez immédiatement le Support avec votre numéro de commande."]],
- ["Cartes cadeaux et code PIN",[
-  "Pour acheter une carte cadeau, vous devez être connecté et avoir créé votre <b>code PIN</b>. Il se compose de 5 chiffres et se crée une seule fois : vous le saisissez, puis vous le confirmez en le retapant.",
-  "Le code PIN est <b>définitif</b> : il ne peut plus être modifié après sa création. Il n’est <b>jamais enregistré en clair</b> (seule une empreinte chiffrée est conservée), alors retenez-le bien. Une fois créé, il est <b>ACTIVÉ</b> et vous est demandé pour afficher un code cadeau.",
-  "Chaque code livré est rangé automatiquement dans votre commande. Il reste masqué : touchez l’œil pour l’afficher et l’icône de copie pour l’utiliser. Code PIN oublié ? Contactez le Support depuis votre compte."]],
- ["Votre compte",[
-  "Vous vous connectez par e-mail et mot de passe, ou avec Google. Un mot de passe oublié se récupère par e-mail. Vos informations personnelles (nom, pseudo, téléphone, photo de profil) sont modifiables à tout moment.",
-  "Vos ID de jeu sont retenus automatiquement après vos commandes pour recharger plus vite. Dans la section Sécurité, vous pouvez changer votre mot de passe ou votre e-mail et déconnecter tous les autres appareils.",
-  "Si vous supprimez votre compte, votre profil, vos ID de jeu et votre panier sont supprimés ; les commandes sont conservées sans aucune donnée personnelle."]],
- ["Vos données et votre vie privée",[
-  "Vos données sont protégées : elles ne sont <b>jamais partagées ni revendues</b> à des tiers. Nous conservons uniquement ce qui sert à votre compte et à vos commandes (profil, commandes, ID de jeu enregistrés).",
-  "Chaque client ne voit que ses propres données. L’accès de notre équipe est limité aux personnes autorisées, et un contrôle anti-robot protège certaines actions sensibles. Les détails se trouvent dans les pages « Conditions » et « Confidentialité », en bas du site."]],
- ["Remboursements et litiges",[
-  "Si une livraison n’a pas eu lieu ou est défectueuse, contactez le Support avec votre numéro de commande : nous examinons chaque cas. Les commandes déjà livrées correctement ne sont pas remboursables.",
-  "Les règles complètes de remboursement et de litige figurent dans la page « Paiement &amp; livraison », en bas du site."]],
- ["Conseils pour acheter en sécurité",[
-  "Vérifiez toujours le nom du joueur avant de payer. Ne partagez jamais votre mot de passe ni votre code PIN, même avec le Support. Vérifiez l’adresse du site avant de payer : le paiement se fait uniquement via Five One Pay.",
-  "Gardez votre numéro de commande, il accélère toute demande d’aide, et pensez à vous déconnecter sur les appareils partagés."]]];
- var doc='<article class="axdoc"><p class="axdl">GameCash MG · Madagascar</p>'+T.map(function(s){return '<h4>'+s[0]+'</h4>'+s[1].map(function(p){return '<p>'+p+'</p>'}).join("")}).join("")+'</article>';
- var btn='style="display:flex;align-items:center;justify-content:center;text-decoration:none"';
+  ["Qui sommes-nous ?",[
+   "<b>GameCash MG</b> est la boutique en ligne des gamers de Madagascar. Nous vendons des <b>recharges de jeux</b> et des <b>cartes cadeaux</b>, payables en Ariary par Mobile Money, avec une <b>livraison automatique</b>.",
+   "Notre idée est simple : acheter ses diamants, ses UC ou sa carte cadeau à n’importe quelle heure, depuis son téléphone, sans se déplacer et sans attendre qu’une personne réponde. Vous choisissez, vous payez, et la recharge arrive sur votre compte de jeu."]],
+  ["Ce que vous trouvez sur le site",[
+   "Des recharges de jeux (diamants, UC et autres monnaies de jeu, envoyés directement sur votre ID joueur) et des cartes cadeaux dont le code vous est livré dans votre commande. Tous les prix sont en Ariary et affichés clairement avant de payer.",
+   "Le site est conçu pour être clair et sûr : l’ID de jeu est vérifié avant le paiement, chaque commande se suit en temps réel, de « En attente » jusqu’à « Livrée », et une assistance est disponible à tout moment."]],
+  ["Comment passer une commande",[
+   "<b>1.</b> Choisissez votre jeu, puis le pack ou le montant voulu, et ajoutez-le au panier. <b>2.</b> Dans le panier, saisissez votre ID de jeu (et le Zone ID ou le serveur si le jeu le demande), puis touchez « Vérifier ». <b>3.</b> Contrôlez le nom du joueur affiché : si c’est bien le vôtre, vous pouvez continuer.",
+   "<b>4.</b> Confirmez la commande, puis payez sur la page sécurisée de Five One Pay avec MVola, Orange Money ou Airtel Money. <b>5.</b> Dès que le paiement est confirmé, la livraison démarre toute seule."]],
+  ["Paiement sécurisé",[
+   "Les paiements passent par <b>Five One Pay</b>, avec <b>MVola</b>, <b>Orange Money</b> et <b>Airtel Money</b>. Vous êtes redirigé vers la page de paiement sécurisée, puis vous revenez sur GameCash MG.",
+   "Une commande passe par trois états : <b>En attente</b> de paiement, <b>Payée</b>, puis <b>Livrée</b>. Si vous quittez la page de paiement sans payer, rien n’est débité : vous pouvez reprendre la commande tant que le délai n’est pas dépassé, ou simplement recommander.",
+   "Payez uniquement via le site. Ne payez jamais en dehors de la page Five One Pay, même si quelqu’un vous le demande en se disant du Support."]],
+  ["Livraison automatique",[
+   "La vérification du paiement et la livraison sont entièrement automatiques. Une recharge est envoyée directement sur votre ID de jeu ; pour une carte cadeau, le code s’affiche dans la commande.",
+   "Dans la plupart des cas, la livraison prend quelques minutes. Si votre commande reste « En attente » après un paiement réussi, patientez un instant puis ouvrez-la depuis « Mes commandes ». Si rien ne change, écrivez au Support avec votre numéro de commande."]],
+  ["Vérification de l’ID de jeu",[
+   "Avant de payer, le site vérifie votre ID auprès du jeu et affiche le <b>nom du joueur</b>. C’est la protection la plus importante contre les erreurs : une recharge est livrée exactement sur l’ID que vous avez saisi.",
+   "<b>Contrôlez toujours le nom affiché.</b> Une recharge déjà livrée correctement sur l’ID indiqué, même saisi par erreur, ne peut pas toujours être annulée ni remboursée. En cas de doute, contactez immédiatement le Support avec votre numéro de commande."]],
+  ["Cartes cadeaux et code PIN",[
+   "Pour acheter une carte cadeau, vous devez être connecté et avoir créé votre <b>code PIN</b> (5 chiffres, créé une seule fois puis confirmé). Il est <b>définitif</b> et <b>jamais enregistré en clair</b> : seule une empreinte chiffrée est conservée, alors retenez-le bien.",
+   "Chaque code livré est rangé dans votre commande et reste masqué : touchez l’œil pour l’afficher et l’icône de copie pour l’utiliser. Vous pouvez aussi activer le <b>déverrouillage biométrique</b> (empreinte, visage ou verrouillage d’écran) pour l’afficher sans saisir le code PIN. Code PIN oublié ? Contactez le Support depuis votre compte."]],
+  ["Votre compte",[
+   "Vous vous connectez par e-mail et mot de passe, ou avec Google. Un mot de passe oublié se récupère par e-mail. Vos informations personnelles (nom, pseudo, téléphone, photo de profil) sont modifiables à tout moment.",
+   "Vos ID de jeu sont retenus après vos commandes pour recharger plus vite. Dans « Sécurité du compte », vous pouvez changer votre mot de passe et déconnecter tous les autres appareils. Si vous supprimez votre compte, votre profil, vos ID de jeu et votre panier sont supprimés ; les commandes sont conservées sans aucune donnée personnelle."]],
+  ["Vos données et votre vie privée",[
+   "Vos données ne sont <b>jamais partagées ni revendues</b>. Nous conservons uniquement ce qui sert à votre compte et à vos commandes. Chaque client ne voit que ses propres données ; l’accès de notre équipe est limité aux personnes autorisées, et un contrôle anti-robot protège certaines actions sensibles.",
+   "Les détails se trouvent dans « Conditions d’utilisation » et « Politique de confidentialité », dans le menu Mon compte."]],
+  ["Remboursements et litiges",[
+   "Si une livraison n’a pas eu lieu ou est défectueuse, contactez le Support avec votre numéro de commande : nous examinons chaque cas. Les commandes déjà livrées correctement ne sont pas remboursables. Les règles complètes figurent dans la page « Paiement &amp; livraison »."]],
+  ["Acheter en sécurité",[
+   "Vérifiez toujours le nom du joueur avant de payer. Ne partagez jamais votre mot de passe ni votre code PIN, même avec le Support. Vérifiez l’adresse du site avant de payer : le paiement se fait uniquement via Five One Pay.",
+   "Un doute sur une page Facebook ou un numéro WhatsApp ? Utilisez « Vérifier les contacts GameCash MG » dans Mon compte : seuls nos contacts officiels sont reconnus. Gardez votre numéro de commande et déconnectez-vous sur les appareils partagés."]]];
+ var doc='<article class="axdoc"><div class="abh"><p class="axdl">GameCash MG · Madagascar</p><h3>La boutique des gamers de Madagascar</h3><p class="abs">Recharges de jeux et cartes cadeaux, payées en Ariary par Mobile Money et livrées automatiquement.</p><div class="abc"><span>24h/7j</span><span>MVola · Orange Money · Airtel Money</span><span>Livraison automatique</span></div></div>'+
+  T.map(function(x,i){return '<section class="abx"><h4><i>'+String(i+1).padStart(2,"0")+'</i><span>'+x[0]+'</span></h4>'+x[1].map(function(q){return '<p>'+q+'</p>'}).join("")+'</section>'}).join("")+
+  '<section class="abx"><h4><i>'+String(T.length+1).padStart(2,"0")+'</i><span>Nous contacter</span></h4><p>Nos seuls contacts officiels :</p><div class="abk"><a href="https://wa.me/261385795039" target="_blank" rel="noopener"><b>WhatsApp</b><small>+261 38 57 950 39</small></a><a href="https://www.facebook.com/profile.php?id=61594020151511" target="_blank" rel="noopener"><b>Facebook</b><small>GameCash MG</small></a><a href="mailto:gamecashmgofficiel@gmail.com"><b>Mail</b><small>gamecashmgofficiel@gmail.com</small></a></div></section></article>';
  return doc+'<p class="axnote" style="text-align:center">Merci de votre confiance.</p>'}
 /* mise à jour « en place » : on ne remplace plus tout le HTML, seulement ce qui a changé (plus de clignotement) */
 function gcMorphKids(a,b){var ac=a.childNodes,bc=b.childNodes,k=0,x,y,i,at,n;
@@ -8920,7 +8916,7 @@ function bioLoad(f){if(!sb||!sess||!bioSupported()||BIO.busy||(!f&&Date.now()-BI
 function bioK(D){if(!bioSupported())return"na";if(D.pin===false)return"nopin";if(D.pin!==true||BIO.devs===null)return BIO.err?"err":"load";return bioHere()?"on":"off"}
 function pinSub(D){return D.pin===true?'<span class="axst on">Activé</span> · touchez pour le modifier':D.pin===false?'<span class="axst off">Non activé</span> · touchez pour le créer':"Vérification…"}
 function bioSub(D){var k=bioK(D);return k==="na"?"Indisponible sur cet appareil":k==="nopin"?"Créez d’abord votre code PIN":k==="err"?"Vérification impossible · touchez pour réessayer":k==="load"?"Vérification…":k==="on"?'<span class="axst on">Activé</span> · à la place du code PIN, sur cet appareil':'<span class="axst off">Désactivé</span> · à la place du code PIN, pour les cartes cadeaux'}
-function bioSwitch(D){var k=bioK(D);return '<div class="axrow axsw'+(k==="na"?" dis":"")+'" role="switch" tabindex="0" aria-label="Déverrouillage biométrique" aria-checked="'+(k==="on")+'"'+(k==="na"||k==="load"?' aria-disabled="true"':'')+' data-biosw="1"><span class="axi"><svg><use href="#i-fp"/></svg></span><span class="axt"><b>Déverrouillage biométrique</b><small>'+bioSub(D)+'</small></span><span class="sw2'+(k==="on"?" on":k==="load"?" ld":"")+'" aria-hidden="true"></span></div>'}
+function bioSwitch(D){var k=bioK(D),sm=(k==="on"||k==="off")?"":bioSub(D);return '<div class="axrow axsw nob'+(k==="na"?" dis":"")+'" role="switch" tabindex="0" aria-label="Déverrouillage biométrique" aria-checked="'+(k==="on")+'"'+(k==="na"||k==="load"?' aria-disabled="true"':'')+' data-biosw="1"><span class="axt"><b>Déverrouillage biométrique</b>'+(sm?'<small>'+sm+'</small>':'')+'</span><span class="sw2'+(k==="on"?" on":k==="load"?" ld":"")+'" aria-hidden="true"></span></div>'}
 function bioStTxt(){if(!bioSupported())return '<b>Indisponible</b>';if(BIO.devs===null)return '<b>Vérification…</b>';return bioHere()?'<b class="pnon">Activé</b>':'<b style="color:#c26a00">Désactivé</b>'}
 function bioToggle(){var k=bioK({pin:gpSt()});
  if(k==="na"){toast("Le déverrouillage biométrique n’est pas disponible sur cet appareil.","red");return}
@@ -8932,7 +8928,7 @@ function bioToggle(){var k=bioK({pin:gpSt()});
 function bioDate(t){try{return new Date(t).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}catch(e){return ""}}
 function bioView(D){var k=bioK(D),here=k==="on",n=BIO.devs?BIO.devs.length:0,
  chip=k==="na"?'<span class="pnoff"><i></i>Indisponible</span>':here?'<span class="pnon"><i></i>Activé sur cet appareil</span>':(k==="load"||k==="err")?'<span class="pnoff"><i></i>Vérification…</span>':'<span class="pnoff"><i></i>Désactivé</span>',
- hd='<div class="pnh"><span class="pnic'+(here?' ok':'')+'">'+BI_FP+'</span><div class="pnq"><h3>Déverrouillage biométrique</h3>'+chip+'</div></div>';
+ hd='<div class="pnh"><div class="pnq"><h3>Déverrouillage biométrique</h3>'+(k==="na"?chip:"")+'</div></div>';
  if(k==="na")return '<div class="panel axp pnx">'+hd+'<p class="pnt">Cet appareil ou ce navigateur ne permet pas le déverrouillage biométrique (il faut une connexion sécurisée HTTPS et un capteur d’empreinte, un visage ou un verrouillage d’écran). Utilisez votre code PIN.</p></div>';
  if(k==="nopin")return '<div class="panel axp pnx">'+hd+'<p class="pnt">Pour utiliser le déverrouillage biométrique, créez d’abord votre code PIN. Il reste votre code de secours.</p><button type="button" class="btn full" data-gpmk="1"><span>Créer mon code PIN</span></button></div>';
  if(k==="load"||k==="err")return '<div class="panel axp pnx">'+hd+'<p class="pnt">'+(BIO.err?'Impossible de lire l’état du déverrouillage biométrique pour le moment.':'Vérification en cours…')+'</p>'+(BIO.err?'<button type="button" class="btn sec full" id="bioRetry"><span>Réessayer</span></button>':'')+'</div>';
@@ -10577,46 +10573,54 @@ if(i.complete)ar();else i.addEventListener("load",ar)})}catch(e){}})();
 <div class="gcl-h"><h2 id="gclT">Informations</h2><button type="button" class="gcl-x" id="gclX" aria-label="Fermer"><svg class="xi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div class="gcl-b" id="gclB">
 <section data-p="cgu" hidden>
-<p><b>Conditions générales d’utilisation de GameCash MG</b><br><small>En créant un compte ou en passant commande, vous déclarez avoir lu et accepté les présentes conditions.</small></p>
-<h3>Article 1 · Objet</h3><p>GameCash MG est une boutique en ligne qui propose, à Madagascar, la recharge de jeux vidéo (diamants, crédits, pass, etc.) et la vente de cartes cadeaux. Les présentes conditions encadrent l’utilisation du site et de toutes les commandes passées par son intermédiaire.</p>
-<h3>Article 2 · Accès au site</h3><p>Le site est accessible 24h/7j, sauf maintenance, panne ou cas de force majeure. Nous nous efforçons d’assurer un service continu mais ne pouvons garantir l’absence totale d’interruption. L’utilisation du site est gratuite ; les frais de connexion Internet restent à votre charge.</p>
-<h3>Article 3 · Compte client</h3><ul><li>Vous devez fournir des informations exactes et à jour (e-mail, nom, téléphone).</li><li>Vous êtes responsable de la confidentialité de votre mot de passe et, le cas échéant, de votre code PIN. Ne les communiquez à personne : le Support ne vous les demandera jamais.</li><li>Toute activité effectuée depuis votre compte est présumée faite par vous.</li><li>Vous pouvez modifier vos informations ou supprimer votre compte à tout moment depuis « Mon compte ». La suppression est définitive.</li></ul>
-<h3>Article 4 · Produits</h3><p>Les produits sont des biens numériques : recharges créditées directement sur votre compte de jeu, ou codes de cartes cadeaux. Les descriptions, quantités et disponibilités affichées sont celles du moment ; un produit épuisé peut être temporairement indisponible à la commande.</p>
-<h3>Article 5 · Passer commande</h3><ul><li>Choisissez le produit, renseignez correctement l’ID joueur, la zone ou le serveur si le jeu l’exige, puis validez.</li><li><b>Vérifiez ces informations avant de payer</b> : elles déterminent le compte qui sera crédité. Nous ne sommes pas responsables d’une recharge livrée sur un identifiant que vous avez saisi par erreur ; contactez toutefois le Support sans attendre, nous ferons notre possible pour vous aider.</li><li>La commande est confirmée à la réception du paiement.</li></ul>
-<h3>Article 6 · Prix</h3><p>Les prix sont indiqués en Ariary (MGA), frais éventuels inclus au moment de la commande. Ils peuvent changer à tout moment, mais le montant affiché au moment où vous validez votre commande est celui qui vous est facturé. Le prix et le total sont revérifiés par nos serveurs ; en cas d’erreur manifeste d’affichage, nous pouvons refuser ou corriger la commande.</p>
-<h3>Article 7 · Codes promotionnels</h3><p>Un code promo est personnel, soumis à ses conditions (période, nombre d’utilisations, pourcentage) et non cumulable sauf indication contraire. Nous pouvons le refuser en cas d’usage abusif.</p>
-<h3>Article 8 · Paiement et livraison</h3><p>Les modalités de paiement, de délai, de livraison, de remboursement et de litige sont détaillées dans la page « Paiement &amp; livraison » (lien en bas du site), qui fait partie des présentes conditions.</p>
-<h3>Article 9 · Droit de rétractation</h3><p>S’agissant de contenus numériques livrés immédiatement après le paiement, une commande livrée ne peut en principe être annulée ni reprise. Si la livraison n’a pas eu lieu ou est défectueuse, voir la page « Paiement &amp; livraison » (lien en bas du site).</p>
-<h3>Article 10 · Comportements interdits</h3><ul><li>Fraude, usurpation d’identité, utilisation de moyens de paiement qui ne vous appartiennent pas.</li><li>Tentative d’accès non autorisé, d’attaque, d’automatisation abusive ou de contournement des protections du site.</li><li>Propos injurieux ou menaçants envers l’équipe, notamment dans le chat.</li></ul><p>En cas de manquement, nous pouvons refuser des commandes, suspendre ou supprimer le compte, sans préjudice d’éventuelles poursuites.</p>
-<h3>Article 11 · Propriété intellectuelle</h3><p>Les noms, logos et visuels des jeux et des marques cités appartiennent à leurs propriétaires respectifs. GameCash MG est un revendeur indépendant et n’est pas affilié aux éditeurs de ces jeux, sauf mention contraire. Le design et le contenu du site ne peuvent être copiés sans autorisation.</p>
-<h3>Article 12 · Responsabilité</h3><p>Nous sommes responsables de la bonne exécution de la commande dans la limite du montant payé. Nous ne répondons pas des dommages indirects, ni des problèmes liés à l’éditeur du jeu (maintenance, bannissement, modification des règles) ou à votre opérateur Mobile Money ou Internet.</p>
-<h3>Article 13 · Modification des conditions</h3><p>Nous pouvons mettre à jour ces conditions ; la version en ligne fait foi et la date de dernière mise à jour figure en bas de page. Continuer à utiliser le site après une mise à jour vaut acceptation.</p>
-<h3>Article 14 · Droit applicable et contact</h3><p>Les présentes conditions sont régies par le droit malgache. En cas de différend, nous cherchons d’abord une solution amiable avec vous via le Support : WhatsApp +261 38 57 950 39 ou Facebook « GameCash MG ».</p>
+<p><b>Conditions d’utilisation de GameCash MG</b><br><small>Les règles qui encadrent l’utilisation du site et de vos commandes. Lisez-les avant de créer un compte ou de payer.</small></p>
+<h3>1. Objet et acceptation</h3><p>Les présentes conditions d’utilisation régissent l’utilisation du site GameCash MG, boutique en ligne de recharges de jeux vidéo et de cartes cadeaux à Madagascar, ainsi que toutes les commandes passées par son intermédiaire.</p><p>En créant un compte, en vous connectant ou en passant commande, vous acceptez sans réserve les présentes conditions, la <b>politique de confidentialité</b> et la page <b>Paiement &amp; livraison</b>. Si vous n’êtes pas d’accord, n’utilisez pas le site.</p>
+<h3>2. Services proposés</h3><p>GameCash MG propose :</p><ul><li>la recharge de jeux vidéo (diamants, crédits, pass et autres contenus) directement sur votre compte de jeu ;</li><li>la vente de cartes cadeaux sous forme de codes numériques ;</li><li>un espace client pour suivre vos commandes, enregistrer vos ID de jeu et gérer la sécurité de votre compte ;</li><li>une assistance : chat avec le Support, assistance IA et WhatsApp.</li></ul><p>Les produits sont des biens numériques : aucun envoi physique n’a lieu. Les descriptions, quantités et disponibilités affichées sont celles du moment ; un produit épuisé peut être temporairement indisponible à la commande.</p>
+<h3>3. Accès au site</h3><p>Le site est accessible 24h/7j, sauf maintenance, panne ou cas de force majeure. Nous faisons le nécessaire pour assurer un service continu, mais nous ne pouvons pas garantir l’absence totale d’interruption. L’utilisation du site est gratuite ; vos frais de connexion Internet restent à votre charge.</p>
+<h3>4. Compte client</h3><ul><li>Vous vous connectez avec votre e-mail et votre mot de passe (un code de vérification peut vous être envoyé par e-mail), ou avec votre compte Google.</li><li>Fournissez des informations exactes et à jour (nom, e-mail, téléphone). Un matricule client vous est attribué automatiquement.</li><li>Votre compte est personnel : ne le prêtez pas et ne le cédez pas.</li><li>Vous êtes responsable de la confidentialité de votre mot de passe, de votre code PIN et de votre appareil. Le Support ne vous les demandera jamais.</li><li>Toute activité effectuée depuis votre compte est présumée faite par vous.</li><li>Vous pouvez modifier vos informations ou supprimer votre compte à tout moment depuis « Mon compte ». La suppression est définitive.</li><li>Si vous êtes mineur, demandez l’accord d’un parent ou tuteur avant de créer un compte ou de payer.</li></ul>
+<h3>5. Passer une commande</h3><ul><li>Choisissez le produit, renseignez correctement l’ID joueur, la zone ou le serveur si le jeu l’exige, puis validez.</li><li><b>Vérifiez ces informations avant de payer</b> : elles déterminent le compte qui sera crédité. Lorsque le jeu le permet, le site affiche le nom du compte trouvé pour vous aider à contrôler.</li><li>Nous ne sommes pas responsables d’une recharge livrée sur un identifiant que vous avez saisi par erreur. Contactez toutefois le Support sans attendre : nous ferons notre possible pour vous aider.</li><li>La commande est confirmée à la réception du paiement.</li></ul>
+<h3>6. Prix et codes promo</h3><p>Les prix sont indiqués en Ariary (MGA). Ils peuvent changer à tout moment, mais le montant affiché au moment où vous validez votre commande est celui qui vous est facturé. Le prix et le total sont revérifiés par nos serveurs ; en cas d’erreur manifeste d’affichage, nous pouvons refuser ou corriger la commande.</p><p>Un code promo est personnel, soumis à ses conditions (période, nombre d’utilisations, pourcentage) et non cumulable sauf indication contraire. Nous pouvons le refuser en cas d’usage abusif.</p>
+<h3>7. Paiement</h3><ul><li>Le paiement s’effectue via <b>Five One Pay</b>, avec MVola, Orange Money ou Airtel Money. Les frais éventuels sont indiqués avant que vous payiez.</li><li>Payez uniquement avec un numéro à votre nom, ou dont le titulaire vous a autorisé l’usage.</li><li>Après validation, vous disposez de <b>15 minutes</b> pour payer. Passé ce délai, la commande expire sans aucun débit.</li><li>Le détail (suivi, paiement différent du montant, réclamation) se trouve dans la page « Paiement &amp; livraison ».</li></ul>
+<h3>8. Livraison</h3><p>La livraison est automatique dans la plupart des cas, dès que le paiement est confirmé. Si le jeu est en maintenance, si le stock du fournisseur est épuisé ou si une vérification est nécessaire, la commande est traitée par le Support et peut prendre plus de temps. Le statut de chaque commande est visible à tout moment dans « Mes commandes ».</p>
+<h3>9. Annulation et remboursement</h3><p>S’agissant de contenus numériques livrés immédiatement après le paiement, une commande correctement livrée ne peut en principe être ni annulée, ni remboursée, y compris en cas d’ID joueur saisi par erreur.</p><p>Si une commande payée n’a pas pu être livrée (livraison échouée, produit indisponible), le Support la livre manuellement ou la rembourse. Les modalités sont détaillées dans « Paiement &amp; livraison ».</p>
+<h3>10. Cartes cadeaux et code PIN</h3><ul><li>Le code d’une carte cadeau est remis dans l’application et protégé par votre code PIN personnel.</li><li>Un code livré est utilisable par toute personne qui le détient : ne le partagez pas, ne le photographiez pas et ne l’envoyez à personne, pas même au Support.</li><li>Votre code PIN est stocké de façon sécurisée (haché) et bloqué après plusieurs essais échoués. Choisissez-en un que vous seul connaissez.</li></ul>
+<h3>11. Comportements interdits</h3><ul><li>Fraude, usurpation d’identité, utilisation de moyens de paiement qui ne vous appartiennent pas.</li><li>Tentative d’accès non autorisé, d’attaque, d’automatisation abusive ou de contournement des protections du site.</li><li>Utilisation du nom, du logo ou des visuels de GameCash MG pour tromper des tiers.</li><li>Propos injurieux, menaçants ou diffamatoires envers l’équipe ou d’autres clients, notamment dans le chat et les avis.</li></ul><p>En cas de manquement, nous pouvons refuser des commandes, suspendre ou supprimer le compte, sans préjudice d’éventuelles poursuites.</p>
+<h3>12. Avis, signalements et assistance</h3><ul><li>Les avis doivent être sincères et respectueux. Nous pouvons retirer un avis injurieux, frauduleux ou sans rapport avec le service.</li><li>Pour tout souci (paiement, recharge non reçue, compte, affichage), utilisez « Signaler un problème » ou écrivez au Support avec votre numéro de commande.</li><li>L’assistance IA vous guide à titre indicatif et peut se tromper. Pour une commande ou un paiement, seul le Support peut confirmer la situation. N’y partagez jamais de mot de passe, de code PIN ou de code de carte cadeau.</li></ul>
+<h3>13. Contacts officiels et vigilance</h3><p>Nos seuls canaux officiels sont ceux affichés dans « Aide &amp; Support » : WhatsApp +261 38 57 950 39, Facebook « GameCash MG » et e-mail gamecashmgofficiel@gmail.com.</p><p>Avant de payer ou d’envoyer une information, contrôlez un lien ou un numéro avec « Vérifier les contacts GameCash MG » dans « Mon compte ». Nous ne vous demanderons jamais votre mot de passe, votre code PIN ou un code de vérification, et le paiement se fait uniquement via Five One Pay sur le site.</p>
+<h3>14. Propriété intellectuelle</h3><p>Les noms, logos et visuels des jeux et des marques cités appartiennent à leurs propriétaires respectifs. GameCash MG est un revendeur indépendant et n’est pas affilié aux éditeurs de ces jeux, sauf mention contraire. Le design et le contenu du site ne peuvent pas être copiés sans autorisation.</p>
+<h3>15. Responsabilité</h3><p>Nous sommes responsables de la bonne exécution de la commande dans la limite du montant payé. Nous ne répondons pas des dommages indirects, ni des problèmes liés à l’éditeur du jeu (maintenance, bannissement, modification des règles), à votre opérateur Mobile Money ou Internet, ni des cas de force majeure.</p>
+<h3>16. Suspension et suppression du compte</h3><p>Nous pouvons suspendre ou supprimer un compte en cas de fraude, d’usage abusif ou de non-respect des présentes conditions. Vous pouvez supprimer le vôtre à tout moment depuis « Mon compte ». Les commandes passées sont alors conservées sans données personnelles, pour nos obligations et la gestion d’éventuels litiges.</p>
+<h3>17. Modification des conditions</h3><p>Nous pouvons mettre à jour ces conditions. La version en ligne fait foi et sa date de dernière mise à jour figure en haut de cette page. Continuer à utiliser le site après une mise à jour vaut acceptation.</p>
+<h3>18. Droit applicable et contact</h3><p>Les présentes conditions sont régies par le droit malgache. En cas de différend, nous cherchons d’abord une solution amiable avec vous via le Support : WhatsApp +261 38 57 950 39, Facebook « GameCash MG » ou e-mail gamecashmgofficiel@gmail.com.</p>
 </section>
 <section data-p="privacy" hidden>
-<p><b>Politique de confidentialité</b><br><small>Elle explique quelles données nous traitons, pourquoi, avec qui, et comment vous gardez la main dessus.</small></p>
-<h3>1. Données que nous traitons</h3><ul><li><b>Compte :</b> adresse e-mail, mot de passe (jamais lisible par nous), nom, téléphone, pseudo, avatar et préférences.</li><li><b>Commandes :</b> articles, montants, ID joueur et zone, numéro Mobile Money utilisé pour payer, opérateur, statuts et dates.</li><li><b>Panier et enregistrements de jeu :</b> enregistrés dans votre profil pour les retrouver sur vos appareils.</li><li><b>Chat Support :</b> vos messages et images envoyés au Support.</li><li><b>Assistance IA :</b> les messages et images que vous envoyez à l’assistant sont transmis à un prestataire d’intelligence artificielle uniquement pour générer la réponse ; ils ne sont pas enregistrés dans notre base. L’historique de la conversation reste sur votre appareil et peut être effacé à tout moment. N’envoyez jamais de mot de passe, de code PIN ou de code de carte cadeau.</li><li><b>Sécurité :</b> adresse IP et horodatage pour limiter les abus (essais de connexion, inscriptions, commandes, codes promo).</li><li><b>Statistiques d’usage :</b> pages vues, clics, performance et erreurs du site (voir section 4).</li></ul>
-<h3>2. Pourquoi nous les utilisons</h3><ul><li>Créer et gérer votre compte, vous connecter.</li><li>Traiter, payer, livrer et suivre vos commandes ; gérer les remboursements.</li><li>Répondre à vos messages et assurer le support.</li><li>Protéger le site contre la fraude et les abus.</li><li>Améliorer la rapidité du site et corriger les anomalies techniques.</li></ul><p>Nous ne vendons pas vos données et ne les utilisons pas pour de la publicité ciblée.</p>
-<h3>3. Qui y a accès</h3><ul><li><b>Notre équipe :</b> uniquement les personnes autorisées (administrateurs et support), avec des rôles limités ; leurs actions sont journalisées.</li><li><b>Supabase :</b> hébergement de la base de données et authentification. Chaque table est protégée par des règles d’accès : un client ne voit que ses propres données.</li><li><b>Cloudflare Turnstile :</b> vérification anti-robot lors de certaines actions.</li><li><b>Prestataire d’IA :</b> traitement des messages envoyés à l’Assistance IA (voir section 1). Il ne reçoit ni vos mots de passe, ni vos codes, ni les données d’autres clients.</li><li><b>Outils techniques :</b> mesure de fréquentation, de performance et d’erreurs du site, à des fins de sécurité et d’amélioration.</li><li><b>Prestataire de paiement Mobile Money :</b> traitement du paiement et confirmation.</li></ul><p>Nous pouvons aussi communiquer des données si la loi l’exige.</p>
-<h3>4. Statistiques et stockage sur votre appareil</h3><p>Pour sécuriser le site et corriger les erreurs, nous mesurons de façon générale la fréquentation, la performance et les erreurs techniques. Il n’y a aucun enregistrement d’écran. Le site garde aussi en local sur votre appareil votre thème, votre panier, votre session de connexion, l’historique de votre conversation avec l’Assistance IA et des identifiants techniques. Vous pouvez les effacer depuis les réglages de votre navigateur.</p>
-<h3>5. Sécurité</h3><ul><li>Connexion chiffrée (HTTPS) et en-têtes de sécurité.</li><li>Votre code PIN est stocké sous forme hachée, jamais en clair, avec blocage après plusieurs échecs.</li><li>Les opérations sensibles (prix, paiement, livraison) sont revalidées côté serveur.</li><li>Aucun système n’étant infaillible, choisissez un mot de passe unique et ne le partagez pas.</li></ul>
-<h3>6. Durée de conservation</h3><p>Nous conservons vos données tant que votre compte est actif et le temps nécessaire pour les commandes, les litiges et nos obligations. Les données de sécurité (IP) sont conservées pour une durée limitée. Si vous supprimez votre compte, vos données de profil sont supprimées.</p>
-<h3>7. Vos droits</h3><p>Vous pouvez consulter et modifier vos informations dans « Mon compte », supprimer votre compte depuis cette même page, ou nous écrire pour demander l’accès, la correction ou la suppression de vos données.</p>
-<h3>8. Mineurs</h3><p>Si vous êtes mineur, demandez l’accord d’un parent ou tuteur avant d’utiliser le site, de créer un compte ou de payer.</p>
-<h3>9. Contact</h3><p>Pour toute question sur vos données : WhatsApp +261 38 57 950 39.</p>
+<p><b>Politique de confidentialité</b><br><small>Quelles données nous traitons, pourquoi, avec qui, et comment vous gardez la main dessus.</small></p>
+<h3>1. Qui sommes-nous</h3><p>GameCash MG est une boutique en ligne de recharges de jeux et de cartes cadeaux à Madagascar. Nous décidons des données collectées et de leur usage, comme décrit ici. Contact : WhatsApp +261 38 57 950 39 ou e-mail gamecashmgofficiel@gmail.com.</p>
+<h3>2. Données que nous traitons</h3><ul><li><b>Compte :</b> adresse e-mail, mot de passe (jamais lisible par nous), nom, téléphone, pseudo, photo de profil, matricule client et préférences. Avec Google, nous recevons votre nom, votre e-mail et votre photo de profil Google.</li><li><b>Commandes :</b> articles, montants, ID joueur et zone, numéro Mobile Money utilisé pour payer, opérateur, statuts et dates.</li><li><b>Panier et ID de jeu enregistrés :</b> gardés dans votre profil pour les retrouver sur vos appareils.</li><li><b>Chat Support et signalements :</b> vos messages, images et signalements envoyés au Support.</li><li><b>Avis :</b> la note et le commentaire que vous publiez.</li><li><b>Assistance IA :</b> les messages et images que vous envoyez à l’assistant sont transmis à un prestataire d’intelligence artificielle uniquement pour générer la réponse ; ils ne sont pas enregistrés dans notre base. L’historique reste sur votre appareil et peut être effacé à tout moment.</li><li><b>Sécurité :</b> adresse IP, appareil actuel, dernière connexion et horodatage, pour limiter les abus (essais de connexion, inscriptions, commandes, codes promo).</li><li><b>Statistiques d’usage :</b> pages vues, clics, performance et erreurs du site (voir section 5).</li></ul>
+<h3>3. Pourquoi nous les utilisons</h3><ul><li>Créer et gérer votre compte, vous connecter et protéger votre accès.</li><li>Traiter, payer, livrer et suivre vos commandes ; gérer les remboursements.</li><li>Répondre à vos messages et assurer le support.</li><li>Protéger le site et les clients contre la fraude et les abus.</li><li>Améliorer la rapidité du site et corriger les anomalies techniques.</li></ul><p>Nous ne vendons pas vos données et ne les utilisons pas pour de la publicité ciblée.</p>
+<h3>4. Qui y a accès</h3><ul><li><b>Notre équipe :</b> uniquement les personnes autorisées (administrateurs et Support), avec des rôles limités ; leurs actions sont journalisées.</li><li><b>Supabase :</b> hébergement de la base de données et authentification. Chaque table est protégée par des règles d’accès : un client ne voit que ses propres données.</li><li><b>Five One Pay et opérateurs Mobile Money (MVola, Orange Money, Airtel Money) :</b> traitement du paiement et confirmation.</li><li><b>Google :</b> uniquement si vous choisissez « Continuer avec Google ».</li><li><b>Cloudflare Turnstile :</b> vérification anti-robot lors de certaines actions.</li><li><b>PostHog :</b> mesure de la fréquentation, de la performance et des erreurs du site.</li><li><b>Prestataire d’IA :</b> traitement des messages envoyés à l’assistance IA. Il ne reçoit ni vos mots de passe, ni vos codes, ni les données d’autres clients.</li></ul><p>Nous pouvons aussi communiquer des données si la loi l’exige.</p>
+<h3>5. Statistiques et stockage sur votre appareil</h3><p>Pour sécuriser le site et corriger les erreurs, nous mesurons de façon générale la fréquentation, la performance et les erreurs techniques. Il n’y a aucun enregistrement d’écran.</p><p>Le site garde aussi sur votre appareil votre thème, votre langue, votre panier, votre session de connexion, l’historique de l’assistance IA et des identifiants techniques. Vous pouvez les effacer depuis les réglages de votre navigateur.</p>
+<h3>6. Déverrouillage biométrique</h3><p>Si vous l’activez, la vérification (empreinte ou visage) est réalisée par votre appareil. GameCash MG ne reçoit, ne voit et ne conserve ni votre empreinte, ni l’image de votre visage. Vous pouvez le désactiver à tout moment dans « Mon compte ».</p>
+<h3>7. Hébergement et transferts</h3><p>Nos prestataires techniques (hébergement, authentification, statistiques) peuvent stocker les données sur des serveurs situés hors de Madagascar. Nous ne leur confions que ce qui est nécessaire au service.</p>
+<h3>8. Sécurité</h3><ul><li>Connexion chiffrée (HTTPS) et en-têtes de sécurité.</li><li>Votre code PIN est stocké sous forme hachée, jamais en clair, avec blocage après plusieurs échecs.</li><li>Les opérations sensibles (prix, paiement, livraison) sont revalidées côté serveur.</li><li>Aucun système n’étant infaillible, choisissez un mot de passe unique et ne le partagez pas.</li></ul>
+<h3>9. Durée de conservation</h3><p>Nous conservons vos données tant que votre compte est actif, puis le temps nécessaire pour les commandes, les litiges et nos obligations. Les données de sécurité (adresse IP) sont conservées pour une durée limitée. Si vous supprimez votre compte, vos données de profil, vos ID de jeu et votre panier sont supprimés ; les commandes sont conservées sans données personnelles.</p>
+<h3>10. Vos droits</h3><p>Vous pouvez consulter et modifier vos informations dans « Mon compte », supprimer votre compte depuis cette même page, ou nous écrire pour demander l’accès, la correction ou la suppression de vos données. Nous répondons via le Support.</p>
+<h3>11. Mineurs</h3><p>Si vous êtes mineur, demandez l’accord d’un parent ou tuteur avant d’utiliser le site, de créer un compte ou de payer.</p>
+<h3>12. Modification de cette politique</h3><p>Nous pouvons la mettre à jour pour suivre l’évolution du site. La version en ligne fait foi et sa date de dernière mise à jour figure en haut de cette page.</p>
+<h3>13. Contact</h3><p>Pour toute question sur vos données : WhatsApp +261 38 57 950 39, Facebook « GameCash MG » ou e-mail gamecashmgofficiel@gmail.com.</p>
 </section>
 <section data-p="pay" hidden>
-<p><b>Paiement, livraison et remboursement</b></p>
-<h3>1. Moyens de paiement</h3><p>MVola, Orange Money et Airtel Money. Le paiement est confirmé automatiquement à la réception ; ne payez qu’avec un numéro à votre nom ou dont vous avez l’autorisation.</p>
+<p><b>Paiement, livraison et remboursement</b><br><small>Comment payer, suivre votre commande, être livré et, si besoin, être remboursé.</small></p>
+<h3>1. Moyens de paiement</h3><p>Le paiement s’effectue via Five One Pay avec MVola, Orange Money ou Airtel Money. Il est confirmé automatiquement à la réception. Les frais éventuels sont indiqués avant que vous payiez. Payez uniquement avec un numéro à votre nom ou dont vous avez l’autorisation.</p>
 <h3>2. Délai de paiement</h3><p>Après validation de la commande, vous disposez de <b>15 minutes</b> pour payer. Passé ce délai, la commande expire : aucun montant n’est débité et vous pouvez recommander. Tant que le délai n’est pas dépassé, vous pouvez reprendre le paiement depuis « Historique » avec « Payer maintenant ».</p>
-<h3>3. Suivi de commande</h3><p>Dans « Historique », chaque commande affiche son statut :</p><ul><li><b>En attente :</b> paiement non encore reçu ou en cours de vérification.</li><li><b>À livrer :</b> paiement reçu, livraison en cours.</li><li><b>Livré :</b> la recharge ou le code a été remis.</li><li><b>Refusé :</b> commande non acceptée (paiement expiré, montant différent, ou autre problème).</li></ul>
+<h3>3. Suivi de commande</h3><p>Dans « Historique » et « Mes commandes », chaque commande affiche son statut :</p><ul><li><b>En attente :</b> paiement non encore reçu ou en cours de vérification.</li><li><b>À livrer :</b> paiement reçu, livraison en cours.</li><li><b>Livré :</b> la recharge ou le code a été remis.</li><li><b>Refusé :</b> commande non acceptée (paiement expiré, montant différent, ou autre problème).</li></ul>
 <h3>4. Livraison</h3><p>La livraison est automatique et instantanée dans la plupart des cas, 24h/7j. Dans certains cas (jeu en maintenance, stock fournisseur épuisé, vérification nécessaire), la commande est traitée par le Support et peut prendre plus de temps. Pour les cartes cadeaux, le code est remis dans l’application et protégé par votre code PIN personnel.</p>
 <h3>5. Si le paiement ne correspond pas</h3><p>Si le montant reçu diffère de celui de la commande, la commande est signalée. Contactez le Support avec votre numéro de commande : nous régularisons la situation (complément ou remboursement).</p>
-<h3>6. Remboursement</h3><p>Si une commande payée ne peut pas être livrée (livraison échouée, produit indisponible), le Support peut la livrer manuellement ou la rembourser ; le statut « Remboursée » apparaît alors dans vos transactions. Les commandes déjà livrées correctement ne sont pas remboursables, y compris en cas d’ID joueur saisi par erreur (voir les Conditions d’utilisation, article 5).</p>
+<h3>6. Remboursement</h3><p>Si une commande payée ne peut pas être livrée (livraison échouée, produit indisponible), le Support peut la livrer manuellement ou la rembourser ; le statut « Remboursée » apparaît alors dans vos transactions. Les commandes déjà livrées correctement ne sont pas remboursables, y compris en cas d’ID joueur saisi par erreur (voir « Conditions d’utilisation », section « Passer une commande »).</p>
 <h3>7. Réclamation</h3><p>En cas de problème, écrivez au Support avec votre numéro de commande, l’ID joueur utilisé et, si possible, une capture d’écran. Nous répondons sur WhatsApp ou via le chat du site.</p>
 <p><a class="gcl-a" href="https://wa.me/261385795039" target="_blank" rel="noopener">Contacter le Support sur WhatsApp</a></p>
 </section>
-<p><small>Dernière mise à jour : 7 novembre 2026.</small></p>
+<p><small>Dernière mise à jour : 18 décembre 2026.</small></p>
 </div></div></div>
 <script id="gc-legal">
 (function(){try{
@@ -13296,5 +13300,187 @@ window.gcLbOut=function(el,rm,cb){if(!el||el.__out)return;
  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches){fin();return}
  el.__out=1;el.classList.add("out");setTimeout(fin,200)};
 </script>
+<style id="gc-v15">
+/* ===== v15 : interrupteur biométrique · case ronde animée · Conditions/Confidentialité repliables · À propos ===== */
+/* 1) Déverrouillage biométrique : seulement le titre + l'interrupteur (vert quand activé) */
+html body #acct .axrow.axsw.nob{display:flex;align-items:center;gap:12px;padding-left:18px}
+html body #acct .axrow.axsw.nob .axt{flex:1;min-width:0}
+html body .axsw .sw2{background:#cbd2e1}
+html body .axsw .sw2.on,html body :root[data-theme="dark"] .axsw .sw2.on,html:root[data-theme="dark"] body .axsw .sw2.on{background:#22c55e}
+html:root[data-theme="dark"] body .axsw .sw2{background:#3a4668}
+html body .axsw .sw2::after{transition:transform .28s cubic-bezier(.3,1.2,.4,1)}
+/* 2) Case à cocher : petit rond + coche dessinée (animation) */
+html body .ck{position:relative;gap:12px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html body .ck input[type=checkbox]{-webkit-appearance:none;appearance:none;position:absolute;left:0;top:0;width:22px;height:22px;margin:0;opacity:0;cursor:pointer;z-index:2}
+html body .ck .ckb{flex:none;position:relative;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;border:2px solid color-mix(in srgb,var(--mut) 60%,transparent);background:var(--card);transition:background .25s,border-color .25s,transform .18s}
+html body .ck .ckb svg{display:block;width:14px;height:14px;margin:0;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .32s .08s ease}
+html body .ck input:checked+.ckb{background:var(--pri);border-color:var(--pri);animation:ckPop .4s cubic-bezier(.3,1.6,.5,1),ckRing .6s ease-out}
+html body .ck input:checked+.ckb svg{stroke-dashoffset:0}
+html body .ck:active .ckb{transform:scale(.86)}
+html body .ck input:focus-visible+.ckb{box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 30%,transparent)}
+html body .ck:has(+ .em:not(:empty)) input:not(:checked)+.ckb{border-color:#ff3b5c;animation:ckShake .4s}
+html body .ck span{line-height:1.5}
+@keyframes ckPop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes ckRing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pri) 45%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+@keyframes ckShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+/* FAQ + sections repliables : signe « + » qui devient « × » à l'ouverture (plus de flèche) */
+html body .fqi summary>svg,html body .lgq .lgcv{display:none!important}
+html body .fqi summary::after,html body .lgq::after{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(var(--pri),var(--pri)) center/12px 2.4px no-repeat,linear-gradient(var(--pri),var(--pri)) center/2.4px 12px no-repeat,color-mix(in srgb,var(--pri) 12%,transparent);transition:transform .32s cubic-bezier(.3,1.5,.5,1)}
+html body .fqi[open]>summary::after,html body .lgsc.open>.lgq::after{transform:rotate(45deg)}
+html body .fqi[open] summary{color:var(--pri)}
+html body .fqi summary{-webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:reduce){html body .ck .ckb,html body .ck .ckb svg,html body .fqi summary::after,html body .lgq::after{transition:none!important;animation:none!important}}
+/* 3) Conditions / Confidentialité : sans traits, fond bleu clair, sections qui s'ouvrent */
+html body .lgtip{margin:14px 2px 2px;color:var(--mut);font-size:.84rem;text-align:center}
+html body .lgsc{margin-top:10px;border:0}
+html body .lgq{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:16px;padding:14px 14px 14px 12px;background:color-mix(in srgb,var(--pri) 9%,var(--card));color:var(--tx);font:inherit;font-weight:800;font-size:.98rem;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s,transform .15s}
+html body .lgq:active{transform:scale(.985)}
+html body .lgq:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+html body .lgq i{flex:none;min-width:30px;height:30px;padding:0 6px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:.76rem;font-weight:800;background:var(--card);color:var(--pri)}
+html body .lgq span{flex:1;min-width:0;line-height:1.3}
+html body .lgcv{width:20px;height:20px;flex:none;fill:none;stroke:var(--pri);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+html body .lgsc.open>.lgq{background:color-mix(in srgb,var(--pri) 15%,var(--card))}
+html body .lgsc.open .lgcv{transform:rotate(180deg)}
+html body .lgw{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .36s cubic-bezier(.2,.8,.2,1),opacity .28s ease}
+html body .lgsc.open>.lgw{grid-template-rows:1fr;opacity:1}
+html body .lgw>.lgx{min-height:0;overflow:hidden;padding:0 8px;border:0}
+html body .lgw>.lgx>:first-child{margin-top:14px}
+html body .lgw>.lgx>:last-child{margin-bottom:6px}
+html body .lgx p,html body .lgx li{color:var(--mut)}
+html body .lgst,html body .lgst.ok{border:0;background:color-mix(in srgb,var(--pri) 8%,var(--card))}
+html body .lgst .lgsi{background:var(--card);border-color:transparent}
+html body .lgst.ok .lgsi{color:var(--pri)}
+html body .lgi{border:0}
+html body .lgf{border-top:0}
+html body .gcl-b .lgsc{margin-top:10px}
+html body .gcl-b .lgq{font-size:.92rem}
+html body .gcl-b .lgx{font-size:.9rem;line-height:1.65}
+html body .gcl-b .lgx p,html body .gcl-b .lgx ul{margin:0 0 10px}
+html body .gcl-b .lgx ul{padding-left:18px}
+html body .gcl-b section>p:first-child{margin:6px 0 6px;font-size:.95rem}
+html body .gcl-b section>p:first-child small{display:block;margin-top:4px;color:var(--mut);font-size:.84rem;font-weight:400}
+html body .gcl-ok{display:block;width:100%;margin:18px 0 4px;border:0;border-radius:14px;padding:13px;background:var(--pri);color:#fff;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
+@media(prefers-reduced-motion:reduce){html body .lgw,html body .lgcv,html body .lgq,html body .ck .ckb{transition:none!important}}
+/* 4) À propos */
+html body .axdoc .abh{text-align:center;padding:8px 6px 4px}
+html body .axdoc .axdl{display:inline-block;margin:0 auto 12px;padding:7px 16px;border-radius:999px;background:var(--pri2);color:var(--pri);font-size:.8rem;font-weight:800;letter-spacing:.02em;text-transform:none;text-align:center}
+html body .axdoc .abh h3{margin:4px 0 8px;font-size:1.4rem;font-weight:800;letter-spacing:-.02em;line-height:1.25;text-align:center}
+html body .axdoc .abh .abs{max-width:46ch;margin:0 auto;text-align:center;color:var(--mut);opacity:1}
+html body .axdoc .abc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 4px}
+html body .axdoc .abc span{padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--pri) 9%,var(--card));color:var(--tx);font-size:.76rem;font-weight:700}
+html body .axdoc .abx{margin-top:14px;padding:16px 16px 6px;border-radius:18px;background:color-mix(in srgb,var(--pri) 6%,var(--card))}
+html body .axdoc .abx h4{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:1.04rem;font-weight:800;line-height:1.3}
+html body .axdoc .abx h4 i{flex:none;min-width:30px;height:30px;padding:0 6px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:.76rem;font-weight:800;background:var(--card);color:var(--pri)}
+html body .axdoc .abx p{margin:0 0 12px}
+html body .axdoc .abk{display:grid;gap:8px;margin:0 0 12px}
+html body .axdoc .abk a{display:block;padding:12px 14px;border-radius:14px;background:var(--card);color:var(--tx);text-decoration:none}
+html body .axdoc .abk a b{display:block;font-size:.92rem}
+html body .axdoc .abk a small{display:block;margin-top:2px;color:var(--mut);font-size:.82rem;overflow-wrap:anywhere}
+@media(min-width:700px){html body .axdoc .abk{grid-template-columns:1fr 1fr 1fr}}
+html body .gcl-b .lgst{display:none}
+html body .gcl-b .lgp{padding:0 0 6px}
+html body .gcl-b .lgh h3{font-size:1.3rem}
+</style>
+<script id="gc-v15-js">
+(function(){try{
+var pad=function(n){return(n<10?"0":"")+n};
+document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest(".lgq"):null;if(!b)return;
+ var sc=b.parentNode,on=!sc.classList.contains("open");sc.classList.toggle("open",on);b.setAttribute("aria-expanded",on?"true":"false")});
+/* Fenêtre « Conditions / Confidentialité / Paiement » : sections repliables au toucher */
+function build(){var o=document.getElementById("gcl");if(!o||o.__acc)return;o.__acc=1;window.gcLgSrc=window.gcLgSrc||{};
+ [].forEach.call(o.querySelectorAll("section[data-p]"),function(s){window.gcLgSrc[s.dataset.p]=s.cloneNode(true);
+  var mk={cgu:"terms",privacy:"privacy",pay:"pay"}[s.dataset.p];
+  if(mk&&window.lgPage){try{s.innerHTML=window.lgPage(mk,null)}catch(x){mk=null}
+   if(mk){var ok0=document.createElement("button");ok0.type="button";ok0.className="gcl-ok";ok0.textContent="Fermer";ok0.addEventListener("click",function(){var z=document.getElementById("gclX");if(z)z.click()});s.appendChild(ok0);return}}
+  var kids=[].slice.call(s.children),cur=null,n=0;s.innerHTML="";
+  kids.forEach(function(el){
+   if(el.tagName==="H3"){n++;cur=document.createElement("div");cur.className="lgsc";
+    var b=document.createElement("button");b.type="button";b.className="lgq";b.setAttribute("aria-expanded","false");
+    b.innerHTML='<i>'+pad(n)+'</i><span></span><svg class="lgcv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    b.querySelector("span").textContent=el.textContent.replace(/^\s*(?:Article\s+)?\d+\s*[·.:\-]\s*/i,"").trim();
+    var w=document.createElement("div");w.className="lgw";var x=document.createElement("div");x.className="lgx";w.appendChild(x);
+    cur.appendChild(b);cur.appendChild(w);s.appendChild(cur);cur.__x=x}
+   else if(cur)cur.__x.appendChild(el);else s.appendChild(el)});
+  var ok=document.createElement("button");ok.type="button";ok.className="gcl-ok";ok.textContent="Fermer";
+  ok.addEventListener("click",function(){var x=document.getElementById("gclX");if(x)x.click()});s.appendChild(ok)})}
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-legal]"))build()},true);
+}catch(e){}})();
+</script>
+<style id="gc-v16">
+/* Conditions / Confidentialité : texte complet toujours visible (comme dans le compte connecté), sans + ni questions repliables */
+html body .lgtip{display:none}
+html body .lgsc{margin-top:12px;padding:16px 16px 10px;border:0;border-radius:18px;background:color-mix(in srgb,var(--pri) 7%,var(--card))}
+html body .lgq{pointer-events:none;cursor:default;width:auto;padding:0 0 4px;border-radius:0;background:none!important;font-size:1.02rem;transform:none!important}
+html body .lgq::after,html body .lgq .lgcv{display:none!important}
+html body .lgw{display:block;opacity:1;transition:none}
+html body .lgw>.lgx{overflow:visible;min-height:0;padding:0}
+html body .lgw>.lgx>:first-child{margin-top:8px}
+html body .lgw>.lgx>:last-child{margin-bottom:6px}
+html body .lgx{font-size:.96rem;line-height:1.75}
+html body .gcl-b .lgx{font-size:.92rem}
+</style>
+<style id="gc-v17">
+/* Conditions / Confidentialité : présentation identique à l'exemple (laisser « 01 » gris + titre gras + trait fin, texte complet) */
+html body .lgp{max-width:720px}
+html body .lgi{background:var(--card);border:1px solid var(--bd);color:var(--tx);width:76px;height:76px;border-radius:24px}
+html body .lgi svg{stroke-width:1.7}
+html body .lgst,html body .lgst.ok{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px}
+html body .lgst .lgsi,html body .lgst.ok .lgsi{background:none;border:0;color:var(--tx)}
+html body .lgst b{font-size:1.05rem}
+html body .lgsc{margin-top:28px;padding:0;border:0;border-radius:0;background:none}
+html body .lgq{display:flex;align-items:baseline;gap:12px;width:100%;padding:0 0 12px;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:none!important;color:var(--tx);font-size:1.3rem;font-weight:800;line-height:1.3;text-align:left}
+html body .lgq i{display:inline;min-width:0;height:auto;padding:0;border-radius:0;background:none;color:var(--mut);opacity:.85;font-size:.95rem;font-weight:800}
+html body .lgq span{flex:1;min-width:0}
+html body .lgw>.lgx>:first-child{margin-top:16px}
+html body .lgx{font-size:1.02rem;line-height:1.75;color:var(--mut)}
+html body .lgx p{margin:0 0 14px}
+html body .lgx li{margin:0 0 10px}
+html body .gcl-b .lgq{font-size:1.1rem}
+html body .gcl-b .lgx{font-size:.95rem}
+</style>
+<style id="gc-v18">
+html body .gcl-ok{display:block;width:auto;margin:26px auto 6px;padding:11px 34px;border:0;border-radius:999px;background:var(--pri2);color:var(--pri);font:inherit;font-weight:700;font-size:.95rem;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .15s}
+html body .gcl-ok:active{transform:scale(.97)}
+html body .lgi{background:var(--pri2);border:1.5px solid color-mix(in srgb,var(--pri) 55%,transparent);color:var(--pri)}
+</style>
+<style id="gc-v19">
+/* ===== Conditions / Confidentialité / Paiement : même présentation connecté, non connecté et en fenêtre ===== */
+html body .lg2{max-width:720px;margin:0 auto;padding:6px 2px 34px;color:var(--tx)}
+html body .lg2-h{text-align:center;padding:14px 8px 4px}
+html body .lg2-i{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 18px;border-radius:24px;background:var(--pri2);color:var(--pri);border:1.5px solid color-mix(in srgb,var(--pri) 45%,transparent)}
+html body .lg2-i svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html body .lg2-h h2{margin:0;font-size:1.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--tx)}
+html body .lg2-h p{margin:8px auto 0;max-width:34ch;color:var(--mut);font-size:.98rem;line-height:1.5}
+html body .lg2-h small{display:block;margin-top:12px;color:var(--mut);font-size:.82rem;opacity:.85}
+html body .lg2-st{display:flex;gap:14px;align-items:flex-start;margin:24px 0 4px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--bd)}
+html body .lg2-si{flex:none;display:grid;place-items:center;width:28px;height:28px;color:var(--mut)}
+html body .lg2-st.ok .lg2-si{color:var(--tx)}
+html body .lg2-si svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body .lg2-st b{display:block;font-size:1.05rem;color:var(--tx)}
+html body .lg2-st p{margin:4px 0 0;color:var(--mut);font-size:.95rem;line-height:1.5}
+html body .lg2-st .lgjoin{margin-top:12px}
+html body .lg2-in{margin:18px 2px 0;color:var(--mut);font-size:.95rem;line-height:1.65;text-align:center}
+html body .lg2-s{margin-top:34px}
+html body .lg2-t{display:flex;align-items:baseline;gap:12px;margin:0;padding:0 0 12px;border-bottom:1px solid var(--bd);font-size:1.3rem;font-weight:800;line-height:1.3;color:var(--tx);letter-spacing:-.01em}
+html body .lg2-t i{flex:none;font-style:normal;font-size:.95rem;font-weight:800;color:var(--mut);opacity:.8}
+html body .lg2-t span{flex:1;min-width:0}
+html body .lg2-x{padding-top:16px;color:var(--mut);font-size:1.02rem;line-height:1.75}
+html body .lg2-x p{margin:0 0 14px;color:var(--mut)}
+html body .lg2-x b{color:var(--tx);font-weight:700}
+html body .lg2-x ul{margin:0 0 14px;padding:0;list-style:none}
+html body .lg2-x li{position:relative;padding-left:24px;margin:0 0 11px;color:var(--mut)}
+html body .lg2-x li::before{content:"";position:absolute;left:5px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--mut);opacity:.6}
+html body .lg2-x a{color:var(--pri);font-weight:700;overflow-wrap:anywhere}
+html body .lg2-x>:last-child{margin-bottom:0}
+html body .gcl-b .lg2{padding:0 0 8px}
+html body .gcl-b .lg2-st{display:none}
+html body .gcl-b .lg2-i{width:60px;height:60px;border-radius:20px;margin-bottom:12px}
+html body .gcl-b .lg2-i svg{width:28px;height:28px}
+html body .gcl-b .lg2-h h2{font-size:1.3rem}
+html body .gcl-b .lg2-t{font-size:1.1rem}
+html body .gcl-b .lg2-x{font-size:.95rem;line-height:1.7}
+@media(min-width:960px){#acct[data-v="terms"] .lg2,#acct[data-v="privacy"] .lg2{margin:0;max-width:760px}}
+@media(max-width:480px){html body .lg2-t{font-size:1.2rem}html body .lg2-x{font-size:1rem}}
+</style>
 </body>
 </html>
