@@ -4584,6 +4584,30 @@ html body .ho.hv .hcg{position:absolute!important;right:12px;top:50%;margin:-11p
 :root[data-theme="dark"] .vcrp{border-color:rgba(255,122,146,.5)}
 :root[data-theme="dark"] .vcr.err .vct b,:root[data-theme="dark"] .vcr.err .vcx{color:#ffb54d}
 </style>
+<style id="gc-polish-css">
+/* Champs de saisie : on garde leur propre cadre, sans contour ni halo bleu en plus */
+input:not(:-webkit-autofill):focus,input:not(:-webkit-autofill):focus-visible,textarea:focus,textarea:focus-visible,select:focus,select:focus-visible{outline:0!important;outline-offset:0!important;box-shadow:none!important}
+.search:focus-within,header .search:focus-within,.pmb:focus-within,.gj .gjg:focus-within,.gjf:focus-within,.fbs-ft .fbs-in:focus-within,.vcf:focus-within{box-shadow:none!important;outline:0!important}
+/* Code promo : sortie douce du message */
+.pmx{transition:border-color .25s,background-color .25s}
+.pmx .pmm.pmo{overflow:hidden;animation:pmOut .26s ease both!important}
+.pmx.pmout .pmb{animation:none!important}
+@keyframes pmOut{from{opacity:1;max-height:70px;margin-top:10px;transform:none}to{opacity:0;max-height:0;margin-top:0;transform:translateY(-6px)}}
+/* Chat : envoi des messages */
+@keyframes scsend{from{opacity:0;transform:translate(16px,12px) scale(.86)}to{opacity:1;transform:none}}
+.scr.me.new,.scr.me.anew{transform-origin:100% 100%;animation:scsend .34s cubic-bezier(.2,.9,.3,1.1) both}
+.scr.ad.anew{transform-origin:0 100%;animation:scpop .3s ease both}
+#adm .mgr2{animation:none}
+#adm .mgr2.ad.nw{transform-origin:100% 100%;animation:scsend .34s cubic-bezier(.2,.9,.3,1.1) both}
+#adm .mgr2.cl.nw{transform-origin:0 100%;animation:scpop .3s ease both}
+/* Visionneuses d'image : fermeture animée */
+@keyframes scfadeo{to{opacity:0}}
+@keyframes scpopo{to{opacity:0;transform:scale(.9)}}
+.sclb.out,#adm .mglb.out,.anlb.out{animation:scfadeo .19s ease both!important;pointer-events:none}
+.sclb.out img,#adm .mglb.out img,.anlb.out img{animation:scpopo .19s ease both!important}
+.anlb:not([hidden]):not(.out){animation:scfade .18s ease}
+@media (prefers-reduced-motion:reduce){.pmx .pmm.pmo,.scr.me.anew,.scr.ad.anew,#adm .mgr2.nw,.sclb.out,.anlb.out,.sclb.out img,.anlb.out img,#adm .mglb.out,#adm .mglb.out img{animation:none!important}}
+</style>
 </head>
 <body data-gcv="home">
 <div id="gcSplash" role="status" aria-label="Chargement"><div class="sp-c"><span class="sp-l"><img src="https://i.postimg.cc/MHxzfcYf/1000002078-removebg-preview.png" alt="" width="78" height="78" fetchpriority="high"></span><b>GameCash <em>MG</em></b><span class="sp-t">Chargement<u>.</u><u>.</u><u>.</u></span><i></i></div></div>
@@ -5246,7 +5270,16 @@ function promoRemove(){code=null;codePct=0;PM={st:"idle",v:""};renderCart()}
 document.addEventListener("pointerdown",arm,true);document.addEventListener("focusin",arm,true);document.addEventListener("touchstart",arm,true);})();
 /* Messages d'erreur du code promo : provisoires, ils disparaissent dès qu'on touche autre chose (quantité, menu, retrait...) */
 var PM_TR={empty:1,incorrect:1,net:1,notfound:1,inactive:1,expired:1,exhausted:1,notyet:1};
-function pmClear(){if(!PM_TR[PM.st])return;PM.st="idle";PM.left=0;var x=document.getElementById("pmx");if(x){x.className="pmx";var m=x.querySelector(".pmm");if(m)m.remove()}}
+var PMG=null;
+function pmClear(){if(!PM_TR[PM.st])return;PM.st="idle";PM.left=0;var x=document.getElementById("pmx");if(!x)return;var m=x.querySelector(".pmm");
+ if(!m){x.className="pmx";return}
+ m.style.color=getComputedStyle(m).color;x.classList.remove("pbd","pwn");x.classList.add("pmout");m.classList.add("pmo");
+ PMG={h:m.outerHTML,t:Date.now()};
+ setTimeout(function(){if(m.parentNode)m.remove();x.classList.remove("pmout","pmfx")},260)}
+function pmGhost(){var g=PMG;PMG=null;if(!g||Date.now()-g.t>80)return;var x=document.getElementById("pmx");if(!x||code)return;
+ x.classList.add("pmout");x.insertAdjacentHTML("beforeend",g.h);var m=x.lastElementChild;
+ setTimeout(function(){if(m&&m.parentNode)m.remove();x.classList.remove("pmout")},260)}
+var _rcOrig=renderCart;renderCart=function(){var r=_rcOrig.apply(this,arguments);pmGhost();return r};
 function pmShow(st){PM.st=st;var x=document.getElementById("pmx"),info=PMT[st];if(!x||code||!info){renderCart();return}
  x.className="pmx "+info[0]+" pmfx";var m=x.querySelector(".pmm");if(m)m.remove();
  x.insertAdjacentHTML("beforeend",'<p class="pmm" role="status" aria-live="polite"><span class="pmi">'+(info[0]==="pbd"?PMS.bad:PMS.warn)+'</span><span>'+info[1]+'</span></p>');
@@ -5255,7 +5288,7 @@ document.addEventListener("click",function(e){if(!PM_TR[PM.st])return;if(e.targe
 window.addEventListener("hashchange",pmClear);
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="pc"){e.preventDefault();promoApply()}});
 document.addEventListener("input",function(e){var t=e.target;if(!t||t.id!=="pc"||t.readOnly)return;PM.v=t.value.toUpperCase().slice(0,30);
- if(PM.st!=="idle"&&PM.st!=="wait"){PM.st="idle";var x=document.getElementById("pmx");if(x){x.className="pmx";var m=x.querySelector(".pmm");if(m)m.remove()}}});
+ if(PM_TR[PM.st]){pmClear()}else if(PM.st!=="idle"&&PM.st!=="wait"){PM.st="idle";var x=document.getElementById("pmx");if(x){x.className="pmx";var m=x.querySelector(".pmm");if(m)m.remove()}}});
 var NXT='<button class="btn kcta" id="wNext"><span>Continuer</span><svg><use href="#i-arrow"/></svg></button>';
 var KSEC='<p class="ksec"><svg><use href="#i-lock"/></svg>Paiement par Five One Pay</p>';
 function kSteps(S,i){var h='<div class="ks2"><div class="ks2h"><b>'+S[i]+'</b><small>Étape '+(i+1)+' sur '+S.length+'</small></div><div class="ks2b">';
@@ -8326,9 +8359,9 @@ function mTog(){var b=g("mgTog");if(!b)return;b.className="mgsw "+(M.on?"on":"of
 function mDrawList(){var l=g("mgl");if(!l)return;var q=M.q.trim().toLowerCase(),r=M.th.filter(function(t){return !q||(t.client_name||"").toLowerCase().indexOf(q)>-1});
  l.innerHTML=r.length?r.map(function(t){var u=t.unread_admin>0;return '<button class="mgi'+(t.user_id===M.cur?" on":"")+(u?" un":"")+'" data-m="th" data-i="'+esc(t.user_id)+'"><span class="mga">'+xav(t.user_id,t.client_name||"C")+'</span><span class="mgx"><b>'+esc(t.client_name||"Client")+'</b><small>'+(t.last_sender==="admin"?"Vous : ":"")+esc(t.last_body)+'</small></span><span class="mgr">'+mS(t.last_at)+(u?'<em>'+t.unread_admin+'</em>':"")+'</span></button>'}).join(""):'<p class="mgph">Aucune conversation.</p>'}
 function mSign(im){var p=im.dataset.p;if(M.sig[p]){im.src=M.sig[p];return}sb.storage.from("chat").createSignedUrl(p,3600).then(function(r){if(r.data&&r.data.signedUrl){M.sig[p]=r.data.signedUrl;if(im.isConnected)im.src=r.data.signedUrl}})}
-function mDrawMsgs(stick){var m=g("mgm");if(!m)return;var h="",last="";
+function mDrawMsgs(stick){var m=g("mgm");if(!m)return;var h="",last="";if(M.sk!==M.cur){M.sk=M.cur;M.sn={};M.ms.forEach(function(x){M.sn[x.id||(x.created_at+x.body)]=1});M.s1=1}else M.s1=0;
  M.ms.forEach(function(x){var d=mD(x.created_at);if(d!==last){h+='<div class="mgdy">'+d+'</div>';last=d}
-  h+='<div class="mgr2 '+(x.sender==="admin"?"ad":"cl")+'"><div class="mgbb">'+(x.image_path?'<img class="mgim" data-p="'+esc(x.image_path)+'" alt="Photo" src="'+(M.sig[x.image_path]||MPH)+'">':"")+(x.body?'<p>'+esc(x.body)+'</p>':"")+'<small>'+mT(x.created_at)+'</small></div></div>'});
+  var _k=x.id||(x.created_at+x.body),_nw=(!M.sn[_k])&&(Date.now()-Date.parse(x.created_at)<8000);M.sn[_k]=1;h+='<div class="mgr2 '+(x.sender==="admin"?"ad":"cl")+(_nw?" nw":"")+'"><div class="mgbb">'+(x.image_path?'<img class="mgim" data-p="'+esc(x.image_path)+'" alt="Photo" src="'+(M.sig[x.image_path]||MPH)+'">':"")+(x.body?'<p>'+esc(x.body)+'</p>':"")+'<small>'+mT(x.created_at)+'</small></div></div>'});
  var near=m.scrollHeight-m.scrollTop-m.clientHeight<140;m.innerHTML=h||'<p class="mgph">Aucun message.</p>';[].forEach.call(m.querySelectorAll("img[data-p]"),mSign);if(stick||near)m.scrollTop=m.scrollHeight}
 function mFit(){var i=g("mgIn");if(i){i.style.height="auto";var h=i.scrollHeight+2;i.style.overflowY=h>122?"auto":"hidden";i.style.height=Math.min(h,122)+"px"}}
 function mPv(){var p=g("mgPv");if(!p)return;if(M.pend){g("mgPvI").src=URL.createObjectURL(M.pend);p.hidden=false}else{p.hidden=true}}
@@ -8373,8 +8406,8 @@ A.addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(!b)
  else if(a==="delok"){mDlgX();var id=M.cur;if(!id)return;
   act(async function(){var l=await sb.storage.from("chat").list(id,{limit:1000});if(l.data&&l.data.length)await sb.storage.from("chat").remove(l.data.map(function(o){return id+"/"+o.name}));
    rq(await sb.rpc("admin_chat_delete",{p_user:id}));M.cur=null;await mLoadTh();g("mg").classList.remove("in");g("mgc").innerHTML='<div class="mgph">Conversation supprimée.</div>';note("Conversation supprimée")})}});
-A.addEventListener("click",function(e){var im=e.target.closest(".mgim");if(!im||!/^https?:/.test(im.src))return;var o=document.createElement("div");o.className="mglb";o.innerHTML='<img alt=""><button aria-label="Fermer l’image"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';o.firstChild.src=im.src;o.onclick=function(){o.remove()};A.appendChild(o)});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){var lx=A.querySelector(".mglb");if(lx)lx.remove()}});
+A.addEventListener("click",function(e){var im=e.target.closest(".mgim");if(!im||!/^https?:/.test(im.src))return;var o=document.createElement("div");o.className="mglb";o.innerHTML='<img alt=""><button aria-label="Fermer l’image"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';o.firstChild.src=im.src;o.onclick=function(){gcLbOut(o,1)};A.appendChild(o)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){var lx=A.querySelector(".mglb");if(lx)gcLbOut(lx,1)}});
 A.addEventListener("change",function(e){if(e.target.id!=="mgFile")return;var f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;if(!/^image\//.test(f.type)){note("Choisissez une image.",true);return}if(f.size>25*1048576){note("Image trop lourde.",true);return}M.pend=f;mPv()});
 A.addEventListener("input",function(e){if(e.target.id==="mgQ"){M.q=e.target.value;mDrawList()}else if(e.target.id==="mgIn")mFit()});
 A.addEventListener("keydown",function(e){if(e.target.id==="mgIn"&&e.key==="Enter"&&!e.shiftKey&&!matchMedia("(pointer:coarse)").matches){e.preventDefault();act(mSend)}});
@@ -8499,10 +8532,9 @@ function vcPanel(){
  '<li><svg><use href="#i-shield"/></svg><span>GameCash MG ne vous demandera jamais d’envoyer de l’argent sur un numéro personnel.</span></li>'+
  '<li><svg><use href="#i-shield"/></svg><span>GameCash MG ne vous demandera jamais votre mot de passe, ni un code reçu par SMS ou e-mail.</span></li>'+
  '<li><svg><use href="#i-shield"/></svg><span>Le paiement se fait uniquement sur ce site, via Five One Pay.</span></li></ul></div>'}
-function vcKind(q){var t=q.toLowerCase();
- if(/facebook\.|fb\.com|fb\.me|m\.me\/|messenger\.com/.test(t))return"fb";
- if(/wa\.me|whatsapp/.test(t))return"wa";
- if(/^[+\d][\d\s.\-()]{5,}$/.test(q.trim())&&q.replace(/\D/g,"").length>=7)return"tel";
+function vcKind(q){var s=q.trim().toLowerCase();
+ if(/^[+\d][\d\s.\-()]{5,}$/.test(s)&&s.replace(/\D/g,"").length>=7)return"tel";
+ if(/^(https?:\/\/)?[a-z0-9][a-z0-9-]*(\.[a-z0-9-]+)*\.[a-z]{2,}(\/\S*)?$/.test(s))return"url";
  return""}
 function vcRpHtml(){
  if(VC.rp===2)return '<div class="vcsent"><i>'+VC_OK+'</i><div><b>Signalement envoyé</b><small>Merci ! Notre équipe va examiner ce contact. Suivez-le dans votre historique.</small></div></div><button type="button" class="btn sec full" data-nv="rep"><span>Voir mon historique</span></button>';
@@ -8513,12 +8545,13 @@ function vcPaint(){var b=document.getElementById("vcRes");if(!b)return;var r=VC.
  if(g){g.disabled=VC.busy;var sp=g.querySelector("span");if(sp&&!sp.__o)sp.__o=sp.innerHTML;if(sp)sp.innerHTML=VC.busy?"Vérification…":sp.__o}
  if(!r){b.innerHTML="";return}
  var v=esc(vcShort(r.q));
- if(r.error){b.innerHTML='<div class="vcr err" role="alert"><div class="vcrow"><span class="vcx">'+VC_WRN+'</span><div class="vct"><b>Vérification impossible</b></div></div><p>'+esc(r.error)+'</p></div>';return}
+ if(r.error){b.innerHTML='<div class="vcr err" role="alert"><div class="vcrow"><span class="vcx">'+VC_WRN+'</span><div class="vct"><b>'+esc(r.title||"Vérification impossible")+'</b></div></div><p>'+esc(r.error)+'</p></div>';return}
  if(r.status==="official"){b.innerHTML='<div class="vcr ok"><div class="vcrow"><span class="rvvs" role="img" aria-label="Compte vérifié">'+RV_SEAL+'</span><div class="vct"><b>Contact officiel</b><small>'+esc(r.label||"GameCash MG")+'</small></div></div><div class="vcval">'+v+'</div><p>Ce contact appartient bien à GameCash MG. Même avec un contact officiel, ne donnez jamais votre mot de passe ni un code reçu.</p></div>';return}
  b.innerHTML='<div class="vcr no"><div class="vcrow"><span class="vcx">'+VC_SHX+'</span><div class="vct"><b>Contact non reconnu</b><small>Ne payez pas</small></div></div><div class="vcval">'+v+'</div><p>Ce contact ne fait pas partie des contacts officiels de GameCash MG. Ne lui envoyez ni argent, ni code.</p>'+vcRpHtml()+'</div>'}
 function vcMount(){var i=document.getElementById("vcIn");if(!i)return;i.value=VC.q;vcPaint()}
 function vcRun(){if(VC.busy)return;var i=document.getElementById("vcIn");if(!i)return;var q=i.value.trim();VC.q=i.value;VC.rp=0;VC.rpt="";VC.rpErr="";
- if(!q){VC.res={q:"",error:"Entrez d’abord un numéro WhatsApp ou un lien Facebook."};vcPaint();return}
+ if(!q){VC.res={q:"",title:"Lien ou numéro requis",error:"Entrez d’abord le lien Facebook ou le numéro WhatsApp à vérifier."};vcPaint();return}
+ if(!vcKind(q)){VC.res={q:q,title:"Lien ou numéro requis",error:"« "+vcShort(q)+" » n’est ni un lien ni un numéro. Collez le lien Facebook ou le numéro WhatsApp reçu : nous vérifierons s’il est vraiment celui de GameCash MG."};vcPaint();return}
   if(!sb){VC.res={q:q,error:"Service indisponible. Réessayez dans un instant."};vcPaint();return}
  VC.busy=true;VC.res=null;vcPaint();
  sb.rpc("contact_verify",{p_input:q.slice(0,300)}).then(function(r){if(r.error)throw r.error;var d=r.data||{};VC.res={q:q,status:d.status==="official"?"official":"unknown",label:d.label||""}}).catch(function(x){var m=(x&&x.message)||"";VC.res={q:q,error:/Failed to fetch|NetworkError|Load failed/i.test(m)||!navigator.onLine?"Connexion impossible. Vérifiez votre réseau puis réessayez.":"Une erreur s’est produite. Réessayez dans un instant."}}).then(function(){VC.busy=false;vcPaint()})}
@@ -9155,8 +9188,8 @@ fi.addEventListener("change",function(){var f=fi.files&&fi.files[0];fi.value="";
  clearPv();pend=f;pvu=URL.createObjectURL(f);pvi.src=pvu;pv.hidden=false;ml.scrollTop=ml.scrollHeight});
 $("#scPrevX").addEventListener("click",clearPv);
 ml.addEventListener("click",function(e){var im=e.target.closest(".scim");if(!im||!/^https?:/.test(im.src))return;lb.firstElementChild.src=im.src;lb.hidden=false});
-lb.addEventListener("click",function(){lb.hidden=true});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(!lb.hidden)lb.hidden=true;else if(!dl.hidden)dl.hidden=true;else if(isOpen)closeW()}});
+lb.addEventListener("click",function(){gcLbOut(lb)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(!lb.hidden)gcLbOut(lb);else if(!dl.hidden)dl.hidden=true;else if(isOpen)closeW()}});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&uid){load()}});
 if(window.visualViewport){var vr=function(){place();if(isOpen)ml.scrollTop=ml.scrollHeight};visualViewport.addEventListener("resize",vr);visualViewport.addEventListener("scroll",place)}
 inp.addEventListener("focus",function(){setTimeout(function(){place();ml.scrollTop=ml.scrollHeight},250)});
@@ -9372,7 +9405,7 @@ function ordHtml(m,i){var o=m.order;if(!o||typeof o!=="object"||!Array.isArray(o
  return h+'</div>'}
 function thBox(m){var ks=m.steps.filter(function(k){return STD[k]}).slice(0,14);if(!ks.length)return "";var o=!!m.open,sd=m.seed||m.ts||0,sc=+m.dur>0?" · "+(m.dur/1000).toFixed(1).replace(".",",")+" s":"";
  return '<div class="ath'+(o?" on":"")+'"><button type="button" class="athb" data-th="1" aria-expanded="'+o+'"><span>Résumé · '+ks.length+" étape"+(ks.length>1?"s":"")+sc+'</span><svg class="atc" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="atl"><ol>'+ks.map(function(k){return '<li>'+gcStIcon(k)+'<span><b>'+esc(stDone(k,sd))+'</b><small>'+esc(stDesc(k,m))+'</small></span></li>'}).join("")+"</ol></div></div>"}
-function bub(m,i){var me=m.r==="u",h=((m.r!=="u"&&!m.err&&Array.isArray(m.steps))?'<div class="rsr">'+thBox(m)+'</div>':"")+'<div class="scr '+(me?"me":"ad")+(m.err?" er":"")+'" data-i="'+i+'">'+(me?"":AIAV)+'<div class="scbb">';
+function bub(m,i){if(!m.__t)m.__t=(m.ts&&Date.now()-m.ts<4000)?Date.now():1;var _e=Date.now()-m.__t,_nw=_e<340,me=m.r==="u",h=((m.r!=="u"&&!m.err&&Array.isArray(m.steps))?'<div class="rsr">'+thBox(m)+'</div>':"")+'<div class="scr '+(me?"me":"ad")+(m.err?" er":"")+(_nw?" anew":"")+'" data-i="'+i+'"'+(_nw&&_e>0?' style="animation-delay:-'+_e+'ms"':"")+'>'+(me?"":AIAV)+'<div class="scbb">';
  if(me){if(m.imgs&&m.imgs.length)h+='<div class="aith">'+m.imgs.map(function(u){return '<img class="scim'+(m.imgs.length>1?" s":"")+'" src="'+u+'" alt="Image envoyée">'}).join("")+'</div>';else if(m.ni)h+='<p class="aini">'+IC_IMG+(+m.ni>1?(+m.ni)+" images":"1 image")+'</p>'}
  
  if(m.t)h+=me?'<p>'+esc(m.t)+'</p>':fmt(m.t);
@@ -9788,7 +9821,7 @@ render(false);
  function lbShow(){var a=find(LB.id),L=LB.list||(a?imgs(a):[]);if(!L.length){lbClose();return}LB.k=(LB.k+L.length)%L.length;lb.querySelector("img").src=L[LB.k];lb.querySelector(".lbc").textContent=L.length>1?(LB.k+1)+" / "+L.length:"";lb.classList.toggle("one",L.length<2);
   if(L.length>1)[1,-1].forEach(function(d){var q=new Image();q.src=L[(LB.k+d+L.length)%L.length]})}
  function lbOpen(id,k){LB.list=null;LB.id=id;LB.k=k||0;lb.hidden=false;lbShow()}
- function lbClose(){lb.hidden=true;lb.querySelector("img").removeAttribute("src")}
+ function lbClose(){gcLbOut(lb,0,function(){lb.querySelector("img").removeAttribute("src")})}
  function vis(){return ST.items.filter(function(a){return ST.flt==="all"||a.category===ST.flt})}
  function chips(){var T=[["all","À la une"],["evenement","Événements"],["tuto","Tuto"]];
   return'<div class="antb" role="tablist" aria-label="Rubriques">'+T.map(function(t){var n=t[0]==="all"?ST.items.length:ST.items.filter(function(a){return a.category===t[0]}).length;
@@ -13179,5 +13212,12 @@ html body #g-cats .card.rv.in,html body #gBox .pg .pt.rv.in{opacity:1;transform:
 }
  @media(min-width:960px) and (max-width:1439px){html body header .search{flex:0 1 300px;max-width:300px}}
 </style>
+<script id="gc-polish-js">
+/* Ferme une visionneuse avec une animation (el = fenêtre, rm = la retirer du DOM, cb = après) */
+window.gcLbOut=function(el,rm,cb){if(!el||el.__out)return;
+ var fin=function(){el.__out=0;el.classList.remove("out");if(rm)el.remove();else el.hidden=true;if(cb)cb()};
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches){fin();return}
+ el.__out=1;el.classList.add("out");setTimeout(fin,200)};
+</script>
 </body>
 </html>
