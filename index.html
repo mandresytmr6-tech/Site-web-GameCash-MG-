@@ -4535,12 +4535,12 @@ html body .ho.hv .hcg{position:absolute!important;right:12px;top:50%;margin:-11p
 </style>
 <style id="gc-vc-css">
 .vcp .ah{margin-bottom:14px}
-.vcib{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--pri2);color:var(--pri)}
-.vcib svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.vcsum .rvsr b{font-size:1.05rem;color:var(--tx)}
-.vcin{display:block;width:100%;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:16px;padding:14px;font:inherit;font-size:.95rem;font-weight:600;outline:0}
+.vcf{display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid var(--bd);border-radius:16px;background:var(--bg);transition:border-color .2s}
+.vcf:focus-within{border-color:var(--pri)}
+.vcf>svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--mut);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vcin,.vcin:focus,.vcin:focus-visible{flex:1;min-width:0;height:50px;border:0;background:transparent;color:var(--tx);font:inherit;font-size:.95rem;font-weight:600;outline:0;box-shadow:none;border-radius:0}
 .vcin::placeholder{font-weight:500;color:var(--mut)}
-.vcin:focus{border-color:var(--pri)}
+.vcht{margin:8px 2px 0;font-size:.8rem;color:var(--mut)}
 .vcgo svg{width:18px;height:18px;margin-right:8px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .vcgo:disabled{opacity:.7}
 .vcr{margin-top:16px;padding:16px;border-radius:18px;border:1px solid var(--bd);animation:vcin .25s ease both}
@@ -4568,7 +4568,7 @@ html body .ho.hv .hcg{position:absolute!important;right:12px;top:50%;margin:-11p
 .vcrf{margin-top:14px;display:grid;gap:8px}
 .vcrf label{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .vcrf textarea{display:block;width:100%;min-height:92px;resize:vertical;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:16px;padding:12px 14px;font:inherit;font-size:.95rem;line-height:1.5;outline:0}
-.vcrf textarea:focus{border-color:var(--pri)}
+.vcrf textarea:focus,.vcrf textarea:focus-visible{border-color:var(--pri);outline:0;box-shadow:none}
 .vcrf .vcre{margin:0;font-size:.84rem;color:#d0213f}
 .vcrf .vcre:empty{display:none}
 .vcra{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -8490,9 +8490,9 @@ var VC_FLAG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11
 var VC_OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>';
 function vcShort(t){t=String(t||"").trim();return t.length>80?t.slice(0,77)+"…":t}
 function vcPanel(){
- return '<div class="panel axp rvc vcsum"><div class="rvsum"><span class="vcib">'+VC_SHD+'</span><div class="rvsr"><b>Contact officiel ?</b><small>Vérifiez avant de payer</small></div>'+rvVf()+'</div></div>'+
- '<div class="panel axp rvc vcp"><div class="ah"><h3>Vérifier un contact</h3><p>Collez le numéro WhatsApp ou le lien Facebook qui vous a contacté : nous vous disons s’il appartient bien à GameCash MG.</p></div>'+
- '<input id="vcIn" class="vcin" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="03X XX XXX XX ou lien Facebook" aria-label="Numéro ou lien à vérifier">'+
+ return '<div class="panel axp rvc vcp"><div class="ah"><h3>Vérifier un contact</h3><p>On vous demande de payer ou d’envoyer un code ? Contrôlez d’abord que le numéro ou la page est bien celui de GameCash MG.</p></div>'+
+ '<div class="vcf">'+VC_SRCH+'<input id="vcIn" class="vcin" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="03X XX XXX XX ou lien Facebook" aria-label="Numéro ou lien à vérifier"></div>'+
+ '<p class="vcht">Numéro WhatsApp ou lien Facebook.</p>'+
  '<button type="button" class="btn full vcgo" id="vcGo"><span>'+VC_SRCH+'Vérifier le contact</span></button>'+
  '<div id="vcRes" aria-live="polite"></div></div>'+
  '<div class="panel axp rvc vcp"><div class="ah"><h3>À retenir</h3></div><ul class="vcul">'+
@@ -8518,15 +8518,14 @@ function vcPaint(){var b=document.getElementById("vcRes");if(!b)return;var r=VC.
  b.innerHTML='<div class="vcr no"><div class="vcrow"><span class="vcx">'+VC_SHX+'</span><div class="vct"><b>Contact non reconnu</b><small>Ne payez pas</small></div></div><div class="vcval">'+v+'</div><p>Ce contact ne fait pas partie des contacts officiels de GameCash MG. Ne lui envoyez ni argent, ni code.</p>'+vcRpHtml()+'</div>'}
 function vcMount(){var i=document.getElementById("vcIn");if(!i)return;i.value=VC.q;vcPaint()}
 function vcRun(){if(VC.busy)return;var i=document.getElementById("vcIn");if(!i)return;var q=i.value.trim();VC.q=i.value;VC.rp=0;VC.rpt="";VC.rpErr="";
- if(!q){VC.res={q:"",error:"Entrez d’abord un numéro ou un lien Facebook."};vcPaint();return}
- if(!vcKind(q)){VC.res={q:q,error:"Seuls les numéros WhatsApp et les liens Facebook peuvent être vérifiés ici."};vcPaint();return}
- if(!sb){VC.res={q:q,error:"Service indisponible. Réessayez dans un instant."};vcPaint();return}
+ if(!q){VC.res={q:"",error:"Entrez d’abord un numéro WhatsApp ou un lien Facebook."};vcPaint();return}
+  if(!sb){VC.res={q:q,error:"Service indisponible. Réessayez dans un instant."};vcPaint();return}
  VC.busy=true;VC.res=null;vcPaint();
  sb.rpc("contact_verify",{p_input:q.slice(0,300)}).then(function(r){if(r.error)throw r.error;var d=r.data||{};VC.res={q:q,status:d.status==="official"?"official":"unknown",label:d.label||""}}).catch(function(x){var m=(x&&x.message)||"";VC.res={q:q,error:/Failed to fetch|NetworkError|Load failed/i.test(m)||!navigator.onLine?"Connexion impossible. Vérifiez votre réseau puis réessayez.":"Une erreur s’est produite. Réessayez dans un instant."}}).then(function(){VC.busy=false;vcPaint()})}
 /* Signalement envoyé directement d'ici : il apparaît dans Signaler un problème > Historique */
 function vcSend(){if(VC.rpBusy||!VC.res||VC.res.status!=="unknown")return;
  if(!curU()||!window.gcReportSend){VC.rpErr="Connectez-vous pour envoyer un signalement.";vcPaint();return}
- var det=(VC.rpt||"").trim(),msg="Contact suspect : "+VC.res.q.slice(0,300)+(det?"\n\n"+det:"");
+ var det=(VC.rpt||"").trim(),msg="Contact signalé : "+VC.res.q.slice(0,300)+(det?"\nMessage : "+det:"");
  VC.rpBusy=true;VC.rpErr="";vcPaint();
  window.gcReportSend("autre",msg.slice(0,1500),"Contact suspect").then(function(){VC.rp=2;VC.rpt=""}).catch(function(x){VC.rpErr=window.gcReportErr?window.gcReportErr(x):"Envoi impossible pour le moment. Réessayez."}).then(function(){VC.rpBusy=false;vcPaint()})}
 document.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("button"):null;if(!t)return;
@@ -11123,6 +11122,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
 .rqr:active{background:color-mix(in srgb,var(--tx) 5%,transparent)}
 .rqr .rqt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .rqr .rqt b{font-size:.95rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rqr .rqt .rqp{font-style:normal;font-size:.84rem;color:var(--tx);opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rqr .rqt small{color:var(--mut);font-size:.78rem}
 .rqr .rqg{width:18px;height:18px;flex:none;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rpst{display:inline-flex;align-items:center;gap:6px;flex:none;padding:4px 10px;border-radius:99px;font-size:.74rem;font-weight:700;white-space:nowrap}
@@ -11141,6 +11141,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
 .rdt .rdk{margin:6px 14px 0;padding:0}
 .rdt .rdk>div{padding:12px 0;border-top:1px solid var(--bd)}
 .rdt .rdk>div:first-child{border-top:0}
+.rdt .rdk dd{white-space:pre-wrap;overflow-wrap:anywhere}
 .rdt dt{margin:0 0 4px;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
 .rdt dd{margin:0;font-size:.95rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .rdt dd small{display:block;margin-top:4px;color:var(--mut);font-size:.82rem;line-height:1.4}
@@ -11190,7 +11191,7 @@ function when(t){try{var d=new Date(t);return d.toLocaleDateString("fr-FR",{day:
 function whenFull(t){try{var d=new Date(t);return d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" à "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
 var CHV='<svg class="rqg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 function listHtml(){if(RP.list===null)return '<p class="rpl0">Chargement…</p>';if(!RP.list.length)return '<p class="rpl0">Aucun signalement envoyé pour le moment.</p>';
- return RP.list.map(function(r){var s=stOf(r.status);return '<button type="button" class="rqr" data-rpd="'+E(r.id)+'" aria-haspopup="dialog"><span class="rqt"><b>'+E(title(r))+'</b><small>'+when(r.created_at)+'</small></span><span class="rpst '+s[1]+'">'+s[0]+'</span>'+CHV+'</button>'}).join("")}
+ return RP.list.map(function(r){var s=stOf(r.status);return '<button type="button" class="rqr" data-rpd="'+E(r.id)+'" aria-haspopup="dialog"><span class="rqt"><b>'+E(title(r))+'</b>'+(r.message?'<em class="rqp">'+E(String(r.message).split("\n")[0].slice(0,70))+'</em>':'')+'<small>'+when(r.created_at)+'</small></span><span class="rpst '+s[1]+'">'+s[0]+'</span>'+CHV+'</button>'}).join("")}
 function paint(){var e=document.getElementById("rpList");if(e)e.innerHTML=listHtml();if(openId)drawDetail()}
 function poke(){try{if(window.gcAcctOn&&window.gcAcctOn())window.gcAcRefresh()}catch(_){}}
 function load(){if(!SB()||!RP.uid)return;var me=RP.uid;
