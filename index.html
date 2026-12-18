@@ -5724,7 +5724,7 @@ function renderHist(anim){
   if(hf==="ref"&&!nRef)hf="all";if(hf==="wait"&&!nWait)hf="all";
   var keepQ=document.activeElement&&document.activeElement.id==="hQ";
   b.classList.toggle("na",anim===false);
-  var h='<div class="hh"><h3>Historique</h3><p>'+(all.length?"Toutes vos commandes, avec leur paiement et leur livraison.":"Vos commandes apparaîtront ici dès la première.")+'</p></div>';
+  var h='<div class="hh"><div class="hhr"><h3>Historique</h3><span class="hlv" role="status" aria-label="Suivi en direct"><i></i>En direct</span></div><p>'+(all.length?"Suivi en temps réel : paiement et livraison de toutes vos commandes, mis à jour tout seuls.":"Vos commandes apparaîtront ici dès la première, avec leur suivi en temps réel.")+'</p></div>';
   if(!all.length){b.innerHTML=h+'<div class="hz"><span><svg><use href="#i-clock"/></svg></span><h4>Aucune commande pour le moment</h4><p>Votre première commande apparaîtra ici, avec son suivi en temps réel.</p><button class="btn" data-go="cats">Découvrir les produits</button></div>';return}
   h+='<div class="hs hvst"><div><b>'+nDone+'</b><small>Livrées</small></div><div><b>'+nRun+'</b><small>En cours</small></div><div><b>'+ar(spent)+'</b><small>Total payé</small></div></div>';
   if(all.length>=3)h+='<div class="hq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hQ" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Rechercher : n° de commande, jeu…" aria-label="Rechercher dans l’historique" value="'+esc(hq)+'"></div>';
@@ -6592,8 +6592,7 @@ var IXL='<svg class="ix" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M5.5 5c.6 3.
  IXM='<svg class="ix" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
 function axVal(ico,t,val,at){return '<button type="button" class="axrow axval" '+at+'><span class="axi">'+ico+'</span><span class="axt"><b>'+t+'</b></span><em class="axv">'+val+'</em><svg class="axc"><use href="#i-arrow"/></svg></button>'}
 function axApp(){var dk=document.documentElement.getAttribute("data-theme")==="dark",lb=typeof window.gcThemeLabel==="function"?window.gcThemeLabel():(dk?"Sombre":"Clair"),ln=typeof window.gcLangName==="function"?window.gcLangName():"Français";
- return axSec(Tt("Application"),axVal(IXL,Tt("Langue"),esc(ln),'data-lang="1" aria-haspopup="dialog"')+axVal(dk?IXM:IXS,Tt("Thème"),esc(Tt(lb)),'data-thtg="1" role="switch" aria-checked="'+dk+'"')+lgRow("terms",true)+lgRow("privacy",true))}
-function axAboutRow(){return axSec(Tt("À propos"),axRow("info",Tt("À propos de GameCash MG"),Tt("Qui nous sommes, comment ça marche, vos données"),'data-nv="about"'))}
+ return axSec(Tt("Application"),axVal(IXL,Tt("Langue"),esc(ln),'data-lang="1" aria-haspopup="dialog"')+axVal(dk?IXM:IXS,Tt("Thème"),esc(Tt(lb)),'data-thtg="1" role="switch" aria-checked="'+dk+'"')+lgRow("terms",true)+lgRow("privacy",true)+axRow("info",Tt("À propos de GameCash MG"),Tt("Qui nous sommes, comment ça marche, vos données"),'data-nv="about"'))}
 function acView(){return atab==="sec"||atab==="about"?atab:"menu"}
 function acBody(u){
   var v=acView();
@@ -8677,9 +8676,9 @@ function acBody(u){var v=acView(),D=axData(u),ld=(AP.err?'<div class="axld er"><
 
  if(v==="menu")return h+'<div class="axm"><div class="axcard">'+axHead(u,true)+'</div>'+axAlert(D)+axStats(D)+axComplete(D)+
   axSec("Mon compte",axRow("user","Informations personnelles","Nom, pseudo, téléphone, photo de profil",'data-nv="info"')+axRow("pad","Mes ID de jeu",D.ids.length?D.ids.length+" enregistré"+(D.ids.length>1?"s":""):"Aucun ID enregistré",'data-nv="ids"')+axRow("shield","Sécurité du compte","Mot de passe, e-mail, appareils connectés",'data-nv="sec"'))+
-  axSec("Commandes & cartes cadeaux",axRow("clock","Mes commandes",D.all.length?D.all.length+" commande"+(D.all.length>1?"s":"")+" · suivi en temps réel":"Aucune commande pour le moment",'data-nv="orders"')+axRow("pinpad","Code PIN",pinSub(D),D.pin===false?'data-gpmk="1"':'data-nv="gift"')+bioSwitch(D))+
+  axSec("Commandes & cartes cadeaux",axRow("clock","Mes commandes",D.all.length?D.all.length+" commande"+(D.all.length>1?"s":"")+" · suivi en temps réel":"Aucune commande pour le moment",'data-nv="orders"')+axRow("pinpad","Code PIN",pinSub(D),D.pin===false?'data-gpmk="1"':'data-nv="gift"')+axRow("fp","Déverrouillage biométrique","À la place du code pour les Cartes Cadeaux",'data-nv="bio"'))+
   axSec("Aide & sécurité",axRow("head","Aide & Support","Assistance IA 24h/7j · WhatsApp · questions fréquentes",'data-nv="help"')+axRow("shield","Vérifier les contacts GameCash MG","Facebook ou WhatsApp : est-ce vraiment officiel ?",'data-nv="vc"')+axRow("alert","Signaler un problème",rpSub(),'data-nv="rep"')+axRow("star","Donner mon avis",rvSub(),'data-nv="avis"'))+
-  axApp()+axSec("Session",axRow("out","Se déconnecter","Fermer votre session sur cet appareil",'id="lo"',"out"))+axAboutRow()+'</div>'+
+  axApp()+axSec("Session",axRow("out","Se déconnecter","Fermer votre session sur cet appareil",'id="lo"',"out"))+'</div>'+
   '<div class="axo">'+axAlert(D)+axStats(D)+axComplete(D)+'<div class="axtwo">'+'<div class="panel axp"><div class="ah"><h3>Accès rapide</h3><p>L’essentiel de votre compte, à portée de main.</p></div>'+axQuick()+'</div><div class="panel axp"><div class="axsafe" style="margin:0;padding:0;border:0"><svg><use href="#i-shield"/></svg><p><b>Paiement et livraison automatiques.</b> Votre commande est traitée dès que le paiement est confirmé. En cas de souci, le Support vous répond sur WhatsApp.</p></div></div></div>'+axRecent(D,3)+'</div>';
  if(v==="orders"){var L=D.all.slice(0,10);return h+axAlert(D)+axStats(D)+(L.length?L.map(function(o,i){return oCard(o,i)}).join(""):'<div class="panel axp" style="text-align:center"><div class="ah"><h3>Aucune commande pour le moment</h3><p>Vos recharges et cartes cadeaux apparaîtront ici dès votre première commande, avec leur statut de paiement et de livraison mis à jour en temps réel.</p></div><button type="button" class="btn full" data-go="cats"><span>Découvrir les produits</span></button></div>')+(D.all.length?'<button type="button" class="btn sec full" data-go="history"><span>Ouvrir l’historique complet</span></button>':'')}
  if(v==="gift")return h+pinView(D);
@@ -9068,8 +9067,8 @@ function kpKey(e){if(!KP)return;if(/^\d$/.test(e.key)){kpPress(e.key);e.preventD
 function kpClose(now){document.documentElement.classList.remove("kp-lock");var d=document.getElementById("kpO");document.removeEventListener("keydown",kpKey);KP=null;if(!d)return;if(now===true){d.remove();return}d.classList.remove("on");setTimeout(function(){if(d.parentNode)d.remove()},200)}
 function kpDots(){var d=document.querySelectorAll("#kpO .kpd i");for(var i=0;i<d.length;i++)d[i].classList.toggle("f",!!KP&&i<KP.v.length)}
 function kpMsg(m){var e=document.getElementById("kpE");if(e)e.textContent=m||""}
-function kpPress(k){if(!KP||KP.busy||!KP.cb||KP.v.length>=5)return;KP.v+=k;kpVib(9);kpDots();kpMsg("");if(KP.v.length===5){kpVib(16);var p=KP.v,cb=KP.cb;KP.busy=true;setTimeout(function(){if(KP)cb(p,kpApi)},140)}}
-function kpBack(){if(!KP||KP.busy)return;kpVib(7);KP.v=KP.v.slice(0,-1);kpDots();kpMsg("")}
+function kpPress(k){if(!KP||KP.busy||!KP.cb||KP.v.length>=5)return;KP.v+=k;kpVib(25);kpDots();kpMsg("");if(KP.v.length===5){kpVib(16);var p=KP.v,cb=KP.cb;KP.busy=true;setTimeout(function(){if(KP)cb(p,kpApi)},140)}}
+function kpBack(){if(!KP||KP.busy)return;kpVib(18);KP.v=KP.v.slice(0,-1);kpDots();kpMsg("")}
 var kpApi={
  step:function(t,s,cb){if(!KP)return;KP.cb=cb;KP.v="";KP.busy=false;var a=document.getElementById("kpT"),b=document.getElementById("kpS");if(a)a.textContent=t||"";if(b)b.textContent=s||"";kpDots();kpMsg("")},
  reset:function(m){if(!KP)return;KP.v="";KP.busy=false;kpDots();kpMsg(m||"");if(m){kpVib([45,70,45]);var g=document.querySelector("#kpO .kpg");if(g)g.innerHTML=kpKeys()}var w=document.querySelector("#kpO .kpd");if(w&&m){w.classList.remove("bad");void w.offsetWidth;w.classList.add("bad")}},
