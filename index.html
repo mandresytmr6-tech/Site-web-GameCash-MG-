@@ -8638,8 +8638,8 @@ function lgPage(k,u){var m=LGT[k],d=lgParse(m.src),dt=lgFmt(u&&u.c),
   :'<div class="lgst"><span class="lgsi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg></span><div><b>'+Tt("Pas encore accepté")+'</b><p>'+Tt("Vous acceptez ce document en créant votre compte.")+'</p><button type="button" class="lgjoin" data-lgjoin="1">'+Tt("Créer mon compte")+'</button></div></div>',
  body=d.secs.map(function(x,i){return '<section class="lgsc"><h4><i>'+String(i+1).padStart(2,"0")+'</i><span>'+esc(x.t)+'</span></h4><div class="lgx">'+x.h+'</div></section>'}).join("");
  if(!body)body='<section class="lgsc"><div class="lgx"><p>'+Tt("Document momentanément indisponible. Contactez le Support sur WhatsApp.")+'</p></div></section>';
- return '<article class="lgp"><header class="lgh"><span class="lgi">'+m.ic+'</span><h3>'+Tt(m.t)+'</h3><p>'+Tt(m.sub)+'</p><small>'+Tt("Dernière mise à jour")+' : '+esc(lgDate())+'</small></header>'+st+(d.intro?'<p class="lgin">'+esc(d.intro)+'</p>':'')+body+
- '<footer class="lgf"><p>'+Tt("Une question sur ce document ?")+'</p><div class="lgfb"><a class="btn sec full" href="https://wa.me/261385795039" target="_blank" rel="noopener"><span>'+Tt("Contacter le Support")+'</span></a><button type="button" class="btn sec full" '+(u?'data-nv="'+m.o+'"':'data-lg="'+m.o+'"')+'><span>'+Tt("Lire aussi")+' : '+Tt(LGT[m.o].t)+'</span></button></div></footer></article>'}
+ return '<article class="lgp"><div class="lgh"><span class="lgi">'+m.ic+'</span><h3>'+Tt(m.t)+'</h3><p>'+Tt(m.sub)+'</p><small>'+Tt("Dernière mise à jour")+' : '+esc(lgDate())+'</small></div>'+st+(d.intro?'<p class="lgin">'+esc(d.intro)+'</p>':'')+body+
+ ''+'</article>'}
 function lgGuest(k){var b=$("#accBox");if(!b)return;if(!LGT[k]){LGK=null;return renderAcc()}LGK=k;
  b.innerHTML='<div class="lgg lgpg"><div class="lgtop"><button type="button" class="lgbk" data-lgback="1" aria-label="Retour"><svg><use href="#i-back"/></svg></button><h1>'+Tt(LGT[k].t)+'</h1></div>'+lgPage(k,null)+'</div>';
  try{window.scrollTo(0,0)}catch(e){}}
