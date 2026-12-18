@@ -2764,6 +2764,9 @@ body.sc-kb .scfab{display:none!important}
 .scbb{padding:8px 12px 6px;border-radius:16px;font-size:.93rem;line-height:1.4;min-width:0;word-break:break-word}
 .scbb p{margin:0;white-space:pre-wrap}
 .scbb small{display:block;margin-top:2px;font-size:.66rem;opacity:.7;text-align:right}
+.scr.me .scbb small.sck{display:flex;align-items:center;justify-content:flex-end;gap:4px;opacity:1}.scr.me .scbb small.sck span{opacity:.75}
+.sckv{width:16px;height:11px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.scr.me .scbb small.sck.rd .sckv{stroke:#7dd3fc;opacity:1}
 .scr.me .scbb{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border-bottom-right-radius:5px}
 .scr.ad .scbb{background:var(--card,#fff);border:1px solid var(--bd,#e5e7eb);border-bottom-left-radius:5px}
 .scim{display:block;max-width:100%;width:230px;max-height:260px;object-fit:cover;border-radius:10px;margin:0 0 5px;cursor:zoom-in;background:rgba(127,127,127,.2);min-height:90px}
@@ -6589,7 +6592,8 @@ var IXL='<svg class="ix" viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M5.5 5c.6 3.
  IXM='<svg class="ix" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
 function axVal(ico,t,val,at){return '<button type="button" class="axrow axval" '+at+'><span class="axi">'+ico+'</span><span class="axt"><b>'+t+'</b></span><em class="axv">'+val+'</em><svg class="axc"><use href="#i-arrow"/></svg></button>'}
 function axApp(){var dk=document.documentElement.getAttribute("data-theme")==="dark",lb=typeof window.gcThemeLabel==="function"?window.gcThemeLabel():(dk?"Sombre":"Clair"),ln=typeof window.gcLangName==="function"?window.gcLangName():"Français";
- return axSec(Tt("Application"),axVal(IXL,Tt("Langue"),esc(ln),'data-lang="1" aria-haspopup="dialog"')+axVal(dk?IXM:IXS,Tt("Thème"),esc(Tt(lb)),'data-thtg="1" role="switch" aria-checked="'+dk+'"')+lgRow("terms",true)+lgRow("privacy",true)+axRow("info",Tt("À propos de GameCash MG"),Tt("Qui nous sommes, comment ça marche, vos données"),'data-nv="about"'))}
+ return axSec(Tt("Application"),axVal(IXL,Tt("Langue"),esc(ln),'data-lang="1" aria-haspopup="dialog"')+axVal(dk?IXM:IXS,Tt("Thème"),esc(Tt(lb)),'data-thtg="1" role="switch" aria-checked="'+dk+'"')+lgRow("terms",true)+lgRow("privacy",true))}
+function axAboutRow(){return axSec(Tt("À propos"),axRow("info",Tt("À propos de GameCash MG"),Tt("Qui nous sommes, comment ça marche, vos données"),'data-nv="about"'))}
 function acView(){return atab==="sec"||atab==="about"?atab:"menu"}
 function acBody(u){
   var v=acView();
@@ -8618,7 +8622,7 @@ document.addEventListener("keydown",function(e){var t=e.target;if(t&&t.id==="vcI
 document.addEventListener("input",function(e){var t=e.target;if(!t)return;
  if(t.id==="vcIn"){VC.q=t.value;if(VC.res&&!VC.busy){VC.res=null;VC.rp=0;VC.rpt="";VC.rpErr="";vcPaint()}}
  else if(t.id==="vcRt"){VC.rpt=t.value}});
-var AXV={menu:["grid","Aperçu"],avis:["star","Donner mon avis"],vc:["shield","Vérifier les contacts"],orders:["clock","Mes commandes"],gift:["pinpad","Code PIN"],bio:["fp","Déverrouillage biométrique"],ids:["pad","Mes ID de jeu"],info:["user","Informations personnelles"],sec:["shield","Sécurité du compte"],help:["chat","Aide & Support"],rep:["alert","Signaler un problème"],terms:["list","Conditions d’utilisation"],privacy:["shield","Politique de confidentialité"],about:["bell","À propos"],theme:["sun","Apparence"],lang:["chat","Langue"]},AXO=["menu","orders","gift","bio","ids","info","theme","lang","sec","help","avis","vc","rep","terms","privacy","about"];
+var AXV={menu:["grid","Aperçu"],avis:["star","Donner mon avis"],vc:["shield","Vérifier les contacts"],orders:["clock","Mes commandes"],gift:["pinpad","Code PIN"],bio:["fp","Déverrouillage biométrique"],ids:["pad","Mes ID de jeu"],info:["user","Informations personnelles"],sec:["shield","Sécurité du compte"],help:["chat","Aide & Support"],rep:["alert","Signaler un problème"],terms:["list","Conditions d’utilisation"],privacy:["shield","Politique de confidentialité"],about:["bell","À propos"],theme:["sun","Apparence"],lang:["chat","Langue"]},AXO=["menu","info","ids","sec","orders","gift","bio","help","vc","rep","avis","theme","lang","terms","privacy","about"];
 
 /* ===== Conditions d’utilisation & Politique de confidentialité : pages intégrées au menu Compte (connecté ou non) ===== */
 var LGK=null,
@@ -8674,8 +8678,8 @@ function acBody(u){var v=acView(),D=axData(u),ld=(AP.err?'<div class="axld er"><
  if(v==="menu")return h+'<div class="axm"><div class="axcard">'+axHead(u,true)+'</div>'+axAlert(D)+axStats(D)+axComplete(D)+
   axSec("Mon compte",axRow("user","Informations personnelles","Nom, pseudo, téléphone, photo de profil",'data-nv="info"')+axRow("pad","Mes ID de jeu",D.ids.length?D.ids.length+" enregistré"+(D.ids.length>1?"s":""):"Aucun ID enregistré",'data-nv="ids"')+axRow("shield","Sécurité du compte","Mot de passe, e-mail, appareils connectés",'data-nv="sec"'))+
   axSec("Commandes & cartes cadeaux",axRow("clock","Mes commandes",D.all.length?D.all.length+" commande"+(D.all.length>1?"s":"")+" · suivi en temps réel":"Aucune commande pour le moment",'data-nv="orders"')+axRow("pinpad","Code PIN",pinSub(D),D.pin===false?'data-gpmk="1"':'data-nv="gift"')+bioSwitch(D))+
-   axSec("Aide",axRow("head","Aide & Support","Assistance IA 24h/7j · WhatsApp · questions fréquentes",'data-nv="help"')+axRow("star","Donner mon avis",rvSub(),'data-nv="avis"')+axRow("shield","Vérifier les contacts GameCash MG","Facebook ou WhatsApp : est-ce vraiment officiel ?",'data-nv="vc"')+axRow("alert","Signaler un problème",rpSub(),'data-nv="rep"'))+
-  axApp()+axSec("Session",axRow("out","Se déconnecter","Fermer votre session sur cet appareil",'id="lo"',"out"))+'</div>'+
+  axSec("Aide & sécurité",axRow("head","Aide & Support","Assistance IA 24h/7j · WhatsApp · questions fréquentes",'data-nv="help"')+axRow("shield","Vérifier les contacts GameCash MG","Facebook ou WhatsApp : est-ce vraiment officiel ?",'data-nv="vc"')+axRow("alert","Signaler un problème",rpSub(),'data-nv="rep"')+axRow("star","Donner mon avis",rvSub(),'data-nv="avis"'))+
+  axApp()+axSec("Session",axRow("out","Se déconnecter","Fermer votre session sur cet appareil",'id="lo"',"out"))+axAboutRow()+'</div>'+
   '<div class="axo">'+axAlert(D)+axStats(D)+axComplete(D)+'<div class="axtwo">'+'<div class="panel axp"><div class="ah"><h3>Accès rapide</h3><p>L’essentiel de votre compte, à portée de main.</p></div>'+axQuick()+'</div><div class="panel axp"><div class="axsafe" style="margin:0;padding:0;border:0"><svg><use href="#i-shield"/></svg><p><b>Paiement et livraison automatiques.</b> Votre commande est traitée dès que le paiement est confirmé. En cas de souci, le Support vous répond sur WhatsApp.</p></div></div></div>'+axRecent(D,3)+'</div>';
  if(v==="orders"){var L=D.all.slice(0,10);return h+axAlert(D)+axStats(D)+(L.length?L.map(function(o,i){return oCard(o,i)}).join(""):'<div class="panel axp" style="text-align:center"><div class="ah"><h3>Aucune commande pour le moment</h3><p>Vos recharges et cartes cadeaux apparaîtront ici dès votre première commande, avec leur statut de paiement et de livraison mis à jour en temps réel.</p></div><button type="button" class="btn full" data-go="cats"><span>Découvrir les produits</span></button></div>')+(D.all.length?'<button type="button" class="btn sec full" data-go="history"><span>Ouvrir l’historique complet</span></button>':'')}
  if(v==="gift")return h+pinView(D);
@@ -8753,8 +8757,8 @@ function axAbout(){
    "Des recharges de jeux (diamants, UC et autres monnaies de jeu, envoyés directement sur votre ID joueur) et des cartes cadeaux dont le code vous est livré dans votre commande. Tous les prix sont en Ariary et affichés clairement avant de payer.",
    "Le site est conçu pour être clair et sûr : l’ID de jeu est vérifié avant le paiement, chaque commande se suit en temps réel, de « En attente » jusqu’à « Livrée », et une assistance est disponible à tout moment."]],
   ["Comment passer une commande",[
-   "<b>1.</b> Choisissez votre jeu, puis le pack ou le montant voulu, et ajoutez-le au panier. <b>2.</b> Dans le panier, saisissez votre ID de jeu (et le Zone ID ou le serveur si le jeu le demande), puis touchez « Vérifier ». <b>3.</b> Contrôlez le nom du joueur affiché : si c’est bien le vôtre, vous pouvez continuer.",
-   "<b>4.</b> Confirmez la commande, puis payez sur la page sécurisée de Five One Pay avec MVola, Orange Money ou Airtel Money. <b>5.</b> Dès que le paiement est confirmé, la livraison démarre toute seule."]],
+   "Choisissez votre jeu, puis le pack ou le montant voulu, et ajoutez-le au panier. Dans le panier, saisissez votre ID de jeu (et le Zone ID ou le serveur si le jeu le demande), puis touchez « Vérifier ». Contrôlez le nom du joueur affiché : si c’est bien le vôtre, vous pouvez continuer.",
+   "Confirmez ensuite la commande et payez sur la page sécurisée de Five One Pay avec MVola, Orange Money ou Airtel Money. Dès que le paiement est confirmé, la livraison démarre toute seule."]],
   ["Paiement sécurisé",[
    "Les paiements passent par <b>Five One Pay</b>, avec <b>MVola</b>, <b>Orange Money</b> et <b>Airtel Money</b>. Vous êtes redirigé vers la page de paiement sécurisée, puis vous revenez sur GameCash MG.",
    "Une commande passe par trois états : <b>En attente</b> de paiement, <b>Payée</b>, puis <b>Livrée</b>. Si vous quittez la page de paiement sans payer, rien n’est débité : vous pouvez reprendre la commande tant que le délai n’est pas dépassé, ou simplement recommander.",
@@ -8765,9 +8769,10 @@ function axAbout(){
   ["Vérification de l’ID de jeu",[
    "Avant de payer, le site vérifie votre ID auprès du jeu et affiche le <b>nom du joueur</b>. C’est la protection la plus importante contre les erreurs : une recharge est livrée exactement sur l’ID que vous avez saisi.",
    "<b>Contrôlez toujours le nom affiché.</b> Une recharge déjà livrée correctement sur l’ID indiqué, même saisi par erreur, ne peut pas toujours être annulée ni remboursée. En cas de doute, contactez immédiatement le Support avec votre numéro de commande."]],
-  ["Cartes cadeaux et code PIN",[
-   "Pour acheter une carte cadeau, vous devez être connecté et avoir créé votre <b>code PIN</b> (5 chiffres, créé une seule fois puis confirmé). Il est <b>définitif</b> et <b>jamais enregistré en clair</b> : seule une empreinte chiffrée est conservée, alors retenez-le bien.",
-   "Chaque code livré est rangé dans votre commande et reste masqué : touchez l’œil pour l’afficher et l’icône de copie pour l’utiliser. Vous pouvez aussi activer le <b>déverrouillage biométrique</b> (empreinte, visage ou verrouillage d’écran) pour l’afficher sans saisir le code PIN. Code PIN oublié ? Contactez le Support depuis votre compte."]],
+  ["Cartes cadeaux, code PIN et empreinte",[
+   "Pour acheter une carte cadeau, vous devez être connecté et avoir créé votre <b>code PIN</b> (5 chiffres, saisis deux fois pour confirmer). Il n’est <b>jamais enregistré en clair</b> : seule une empreinte chiffrée est conservée, alors retenez-le bien. Pour votre sécurité, les chiffres du clavier changent de place à chaque ouverture.",
+   "Chaque code livré est rangé dans votre commande et reste masqué : touchez l’œil pour l’afficher et l’icône de copie pour l’utiliser. Vous pouvez aussi activer le <b>déverrouillage biométrique</b> (empreinte, visage ou verrouillage d’écran) : il remplace le code PIN pour afficher vos cartes cadeaux, et le code PIN reste toujours disponible en secours.",
+   "Vous pouvez changer votre code PIN à tout moment depuis « Code PIN » dans votre compte. Code PIN oublié ? Touchez « Code PIN oublié ? » : après une nouvelle connexion, vous choisissez un nouveau code."]],
   ["Votre compte",[
    "Vous vous connectez par e-mail et mot de passe, ou avec Google. Un mot de passe oublié se récupère par e-mail. Vos informations personnelles (nom, pseudo, téléphone, photo de profil) sont modifiables à tout moment.",
    "Vos ID de jeu sont retenus après vos commandes pour recharger plus vite. Dans « Sécurité du compte », vous pouvez changer votre mot de passe et déconnecter tous les autres appareils. Si vous supprimez votre compte, votre profil, vos ID de jeu et votre panier sont supprimés ; les commandes sont conservées sans aucune donnée personnelle."]],
@@ -8779,9 +8784,8 @@ function axAbout(){
   ["Acheter en sécurité",[
    "Vérifiez toujours le nom du joueur avant de payer. Ne partagez jamais votre mot de passe ni votre code PIN, même avec le Support. Vérifiez l’adresse du site avant de payer : le paiement se fait uniquement via Five One Pay.",
    "Un doute sur une page Facebook ou un numéro WhatsApp ? Utilisez « Vérifier les contacts GameCash MG » dans Mon compte : seuls nos contacts officiels sont reconnus. Gardez votre numéro de commande et déconnectez-vous sur les appareils partagés."]]];
- var doc='<article class="axdoc"><div class="abh"><p class="axdl">GameCash MG · Madagascar</p><h3>La boutique des gamers de Madagascar</h3><p class="abs">Recharges de jeux et cartes cadeaux, payées en Ariary par Mobile Money et livrées automatiquement.</p><div class="abc"><span>24h/7j</span><span>MVola · Orange Money · Airtel Money</span><span>Livraison automatique</span></div></div>'+
-  T.map(function(x,i){return '<section class="abx"><h4><i>'+String(i+1).padStart(2,"0")+'</i><span>'+x[0]+'</span></h4>'+x[1].map(function(q){return '<p>'+q+'</p>'}).join("")+'</section>'}).join("")+
-  '<section class="abx"><h4><i>'+String(T.length+1).padStart(2,"0")+'</i><span>Nous contacter</span></h4><p>Nos seuls contacts officiels :</p><div class="abk"><a href="https://wa.me/261385795039" target="_blank" rel="noopener"><b>WhatsApp</b><small>+261 38 57 950 39</small></a><a href="https://www.facebook.com/profile.php?id=61594020151511" target="_blank" rel="noopener"><b>Facebook</b><small>GameCash MG</small></a><a href="mailto:gamecashmgofficiel@gmail.com"><b>Mail</b><small>gamecashmgofficiel@gmail.com</small></a></div></section></article>';
+ var doc='<article class="axdoc"><div class="abh"><p class="axdl">GameCash MG · Madagascar</p><h3>La boutique des gamers de Madagascar</h3><p class="abs">Recharges de jeux et cartes cadeaux, payées en Ariary par Mobile Money et livrées automatiquement, 24h/7j.</p></div>'+
+  T.map(function(x){return '<section class="abx"><h4>'+x[0]+'</h4>'+x[1].map(function(q){return '<p>'+q+'</p>'}).join("")+'</section>'}).join("")+'</article>';
  return doc+'<p class="axnote" style="text-align:center">Merci de votre confiance.</p>'}
 /* mise à jour « en place » : on ne remplace plus tout le HTML, seulement ce qui a changé (plus de clignotement) */
 function gcMorphKids(a,b){var ac=a.childNodes,bc=b.childNodes,k=0,x,y,i,at,n;
@@ -8916,7 +8920,7 @@ function bioLoad(f){if(!sb||!sess||!bioSupported()||BIO.busy||(!f&&Date.now()-BI
 function bioK(D){if(!bioSupported())return"na";if(D.pin===false)return"nopin";if(D.pin!==true||BIO.devs===null)return BIO.err?"err":"load";return bioHere()?"on":"off"}
 function pinSub(D){return D.pin===true?'<span class="axst on">Activé</span> · touchez pour le modifier':D.pin===false?'<span class="axst off">Non activé</span> · touchez pour le créer':"Vérification…"}
 function bioSub(D){var k=bioK(D);return k==="na"?"Indisponible sur cet appareil":k==="nopin"?"Créez d’abord votre code PIN":k==="err"?"Vérification impossible · touchez pour réessayer":k==="load"?"Vérification…":k==="on"?'<span class="axst on">Activé</span> · à la place du code PIN, sur cet appareil':'<span class="axst off">Désactivé</span> · à la place du code PIN, pour les cartes cadeaux'}
-function bioSwitch(D){var k=bioK(D),sm=(k==="on"||k==="off")?"":bioSub(D);return '<div class="axrow axsw nob'+(k==="na"?" dis":"")+'" role="switch" tabindex="0" aria-label="Déverrouillage biométrique" aria-checked="'+(k==="on")+'"'+(k==="na"||k==="load"?' aria-disabled="true"':'')+' data-biosw="1"><span class="axt"><b>Déverrouillage biométrique</b>'+(sm?'<small>'+sm+'</small>':'')+'</span><span class="sw2'+(k==="on"?" on":k==="load"?" ld":"")+'" aria-hidden="true"></span></div>'}
+function bioSwitch(D){var k=bioK(D),sm=(k==="on"||k==="off")?"À la place du code pour les Cartes Cadeaux":bioSub(D);return '<div class="axrow axsw nob'+(k==="na"?" dis":"")+'" role="switch" tabindex="0" aria-label="Déverrouillage biométrique" aria-checked="'+(k==="on")+'"'+(k==="na"||k==="load"?' aria-disabled="true"':'')+' data-biosw="1"><span class="axt"><b>Déverrouillage biométrique</b>'+(sm?'<small>'+sm+'</small>':'')+'</span><span class="sw2'+(k==="on"?" on":k==="load"?" ld":"")+'" aria-hidden="true"></span></div>'}
 function bioStTxt(){if(!bioSupported())return '<b>Indisponible</b>';if(BIO.devs===null)return '<b>Vérification…</b>';return bioHere()?'<b class="pnon">Activé</b>':'<b style="color:#c26a00">Désactivé</b>'}
 function bioToggle(){var k=bioK({pin:gpSt()});
  if(k==="na"){toast("Le déverrouillage biométrique n’est pas disponible sur cet appareil.","red");return}
@@ -9068,15 +9072,21 @@ function kpPress(k){if(!KP||KP.busy||!KP.cb||KP.v.length>=5)return;KP.v+=k;kpVib
 function kpBack(){if(!KP||KP.busy)return;kpVib(7);KP.v=KP.v.slice(0,-1);kpDots();kpMsg("")}
 var kpApi={
  step:function(t,s,cb){if(!KP)return;KP.cb=cb;KP.v="";KP.busy=false;var a=document.getElementById("kpT"),b=document.getElementById("kpS");if(a)a.textContent=t||"";if(b)b.textContent=s||"";kpDots();kpMsg("")},
- reset:function(m){if(!KP)return;KP.v="";KP.busy=false;kpDots();kpMsg(m||"");if(m)kpVib([45,70,45]);var w=document.querySelector("#kpO .kpd");if(w&&m){w.classList.remove("bad");void w.offsetWidth;w.classList.add("bad")}},
+ reset:function(m){if(!KP)return;KP.v="";KP.busy=false;kpDots();kpMsg(m||"");if(m){kpVib([45,70,45]);var g=document.querySelector("#kpO .kpg");if(g)g.innerHTML=kpKeys()}var w=document.querySelector("#kpO .kpd");if(w&&m){w.classList.remove("bad");void w.offsetWidth;w.classList.add("bad")}},
  wait:function(b){if(!KP)return;KP.busy=!!b;var o=document.getElementById("kpO");if(o)o.classList.toggle("ld",!!b)},
  link:function(b){var l=document.getElementById("kpL");if(l)l.hidden=!b},
  done:function(t,s,after){if(!KP)return;kpVib([20,50,30]);KP.cb=null;KP.busy=true;KP.after=after||null;var m=document.getElementById("kpM"),o=document.getElementById("kpO");if(o)o.classList.remove("ld");
   if(m)m.innerHTML='<span class="kpic ok">'+GPI.ok+'</span><h2>'+esc(t)+'</h2><p id="kpS">'+esc(s||"")+'</p><button type="button" class="btn" data-kd="1"><span>Terminer</span></button>'}
 };
+/* clavier PIN : les chiffres sont placés dans un ordre différent à chaque ouverture (et après une erreur) */
+function kpShuf(){var a=[0,1,2,3,4,5,6,7,8,9],i,j,t,r;
+ try{r=new Uint32Array(10);(window.crypto||window.msCrypto).getRandomValues(r)}catch(e){r=null}
+ for(i=a.length-1;i>0;i--){j=r?r[i]%(i+1):Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t}return a}
+function kpKeys(){var a=kpShuf(),k="";
+ a.slice(0,9).forEach(function(n){k+='<button type="button" class="kpk" data-k="'+n+'">'+n+'</button>'});
+ k+='<span></span><button type="button" class="kpk" data-k="'+a[9]+'">'+a[9]+'</button><button type="button" class="kpk kpb" data-kb="1" aria-label="Effacer">'+KPB+'</button>';return k}
 function kpOpen(o){kpClose(true);KP={v:"",busy:false,cb:o.cb,link:o.link||null,after:null};
- var k="";[1,2,3,4,5,6,7,8,9].forEach(function(n){k+='<button type="button" class="kpk" data-k="'+n+'">'+n+'</button>'});
- k+='<span></span><button type="button" class="kpk" data-k="0">0</button><button type="button" class="kpk kpb" data-kb="1" aria-label="Effacer">'+KPB+'</button>';
+ var k=kpKeys();
  var d=document.createElement("div");d.className="kpo";d.id="kpO";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
  d.innerHTML='<button type="button" class="kpx" data-kx="1" aria-label="Fermer">'+KPX+'</button><div class="kpm" id="kpM"><span class="kpic">'+GPI.lock+'</span><h2 id="kpT"></h2><p id="kpS"></p><div class="kpd" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="kpe" id="kpE" role="alert"></p><div class="kpg">'+k+'</div>'+(o.link?'<button type="button" class="kpl" id="kpL" data-kl="1">'+esc(o.link.t)+'</button>':'')+'</div>';
  document.documentElement.classList.add("kp-lock");document.body.appendChild(d);document.addEventListener("keydown",kpKey);kpApi.step(o.title,o.sub,o.cb);requestAnimationFrame(function(){d.classList.add("on")})}
@@ -9150,7 +9160,7 @@ function pinView(D){var st=D.pin,on=st===true,
  hd='<div class="pnh"><span class="pnic'+(on?' ok':'')+'">'+(on?GPI.shield:GPI.lock)+'</span><div class="pnq"><h3>Code PIN</h3>'+(on?'<span class="pnon"><i></i>Activé</span>':st===false?'<span class="pnoff"><i></i>Non activé</span>':'<span class="pnoff"><i></i>Vérification…</span>')+'</div></div>';
  if(st===false)return '<div class="panel axp pnx">'+hd+'<p class="pnt">Créez un code à 5 chiffres pour protéger vos cartes cadeaux. Il vous sera demandé pour afficher un code.</p><button type="button" class="btn full" data-gpmk="1"><span>Créer mon code PIN</span></button></div>';
  if(st!==true)return '<div class="panel axp pnx">'+hd+'<p class="pnt">Vérification en cours…</p></div>';
- return '<div class="panel axp pnx">'+hd+'<p class="pnt">Il protège l’affichage de vos cartes cadeaux. Nous ne le gardons jamais en clair.</p><div class="pnl"><button type="button" class="pnr" id="pnChg"><span>Modifier mon code PIN</span>'+HS_CH+'</button><button type="button" class="pnr" id="lbFg"><span>Code PIN oublié ?</span>'+HS_CH+'</button></div><p class="pnn">5 essais maximum, puis blocage de 15 minutes.</p></div>'}
+ return '<div class="panel axp pnx">'+hd+'<p class="pnt">Il protège l’affichage de vos cartes cadeaux. Nous ne le gardons jamais en clair.</p><div class="pnl"><button type="button" class="pnr" id="pnChg"><span>Modifier mon code PIN</span>'+HS_CH+'</button><button type="button" class="pnr" id="lbFg"><span>Code PIN oublié ?</span>'+HS_CH+'</button></div><p class="pnn">5 essais maximum, puis blocage de 15 minutes. Les chiffres du clavier changent de place à chaque ouverture, pour plus de sécurité.</p></div>'}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#gpMkN,#lbFg,#pnChg,#gfSend,#gfVer");if(!t)return;
  if(t.id==="gpMkN"){var o=gpOid;gpClose();kpCreate(function(){if(o)gpAsk(o)})}
  else if(t.id==="lbFg"){gpForgot()}
@@ -9166,7 +9176,9 @@ var LOGO="https://i.postimg.cc/3RPpFVwg/file-00000000b2a48208bec55c0a6818931f.pn
 var fab=$("#scFab"),w=$("#scw"),ml=$("#scMsgs"),inp=$("#scIn"),bd=$("#scBadge"),btn=$("#scSend"),fi=$("#scFile"),pv=$("#scPrev"),pvi=$("#scPrevI"),lb=$("#scLb");
 if(!fab||!w)return;
 var dl=document.createElement("div");dl.className="scdl";dl.hidden=true;dl.innerHTML='<div class="scdc" role="alertdialog" aria-label="Supprimer la conversation"><span class="scdi"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg></span><b>Supprimer la conversation ?</b><p>Tous vos messages et vos photos seront supprimés définitivement, aussi chez le Support. Cette action est irréversible.</p><div class="scda"><button type="button" id="scDlNo">Annuler</button><button type="button" class="rd" id="scDlOk">Supprimer</button></div></div>';w.appendChild(dl);
-var seen={},uid=null,msgs=[],unread=0,ch=null,chs=null,isOpen=false,pend=null,busy=false,sig={},pvu=null;
+var seen={},uid=null,msgs=[],unread=0,uAd=0,adTm=null,ch=null,chs=null,isOpen=false,pend=null,busy=false,sig={},pvu=null;
+/* coches : ✓ = pas encore lu par l'admin, ✓✓ = lu par l'admin (uniquement dans Support Admin, jamais dans l'Assistante IA) */
+var TK1='<svg class="sckv" viewBox="0 0 16 12" aria-hidden="true"><path d="M2 6.4l3.4 3.4L13 2.4"/></svg>',TK2='<svg class="sckv" viewBox="0 0 18 12" aria-hidden="true"><path d="M1.5 6.4l3.4 3.4L11.6 2.4M7 9.6l.4.4L16 2.4"/></svg>';
 window.__gcImg=function(f){return new Promise(function(ok,ko){
  if(!/^image\//.test(f.type))return ko(new Error("Fichier image requis"));
  if(f.type==="image/gif")return f.size>5242880?ko(new Error("Image trop lourde (5 Mo max)")):ok(f);
@@ -9183,13 +9195,15 @@ function add(m){if(msgs.some(function(x){return x.id===m.id}))return false;msgs.
 function resolveImgs(){[].forEach.call(ml.querySelectorAll("img[data-p]"),function(im){var p=im.dataset.p;if(sig[p]){im.src=sig[p];return}
  sb.storage.from("chat").createSignedUrl(p,3600).then(function(r){if(r.data&&r.data.signedUrl){sig[p]=r.data.signedUrl;if(im.isConnected)im.src=r.data.signedUrl}})})}
 function render(stick){
- var h="",last="";$("#scDel").hidden=!msgs.length;
+ var h="",last="",un={},cl=msgs.filter(function(x){return x.sender==="client"}),k0=Math.max(0,cl.length-uAd);cl.forEach(function(x,i){if(i>=k0)un[x.id]=1});$("#scDel").hidden=!msgs.length;
  if(!msgs.length)h='<div class="sce"><span class="scav"><img src="'+LOGO+'" alt=""></span><b>Bonjour, comment pouvons-nous vous aider ?</b><p>Écrivez votre message, un conseiller vous répond dès que possible. Pour une commande, indiquez son numéro (GC…).</p></div>';
  msgs.forEach(function(m){var d=dy(m.created_at),me=m.sender==="client";if(d!==last){h+='<div class="scdy"><span>'+d+'</span></div>';last=d}
-  var nw=seen[m.id]?"":" new";seen[m.id]=1;h+='<div class="scr '+(me?"me":"ad")+nw+'">'+(me?"":'<span class="scav s"><img src="'+LOGO+'" alt=""></span>')+'<div class="scbb">'+(m.image_path?'<img class="scim" data-p="'+esc(m.image_path)+'" alt="Photo" src="'+(sig[m.image_path]||PH)+'">':"")+(m.body?'<p>'+esc(m.body)+'</p>':"")+'<small>'+tm(m.created_at)+'</small></div></div>'});
+  var nw=seen[m.id]?"":" new";seen[m.id]=1;h+='<div class="scr '+(me?"me":"ad")+nw+'">'+(me?"":'<span class="scav s"><img src="'+LOGO+'" alt=""></span>')+'<div class="scbb">'+(m.image_path?'<img class="scim" data-p="'+esc(m.image_path)+'" alt="Photo" src="'+(sig[m.image_path]||PH)+'">':"")+(m.body?'<p>'+esc(m.body)+'</p>':"")+(me?'<small class="sck'+(un[m.id]?"":" rd")+'" title="'+(un[m.id]?"Envoyé":"Vu par le Support")+'"><span>'+tm(m.created_at)+'</span>'+(un[m.id]?TK1:TK2)+'</small>':'<small>'+tm(m.created_at)+'</small>')+'</div></div>'});
  var near=ml.scrollHeight-ml.scrollTop-ml.clientHeight<140;ml.innerHTML=h;resolveImgs();if(stick||near)ml.scrollTop=ml.scrollHeight}
 function markRead(){if(!uid)return;if(unread>0){unread=0;badge();sb.rpc("chat_mark_read").then(function(){},function(){})}}
-function load(){var u0=uid;if(!u0)return;
+function loadAd(){var u0=uid;if(!u0)return;sb.from("chat_threads").select("unread_admin").eq("user_id",u0).maybeSingle().then(function(r){if(uid!==u0||r.error||!r.data)return;var n=Number(r.data.unread_admin)||0;if(n!==uAd){uAd=n;render(false)}},function(){})}
+function adPoll(){clearInterval(adTm);adTm=setInterval(function(){if(uid&&isOpen&&!document.hidden)loadAd()},5000)}
+function load(){var u0=uid;if(!u0)return;loadAd();
  Promise.all([sb.from("chat_messages").select("id,sender,body,image_path,created_at").eq("user_id",u0).order("created_at",{ascending:false}).limit(200),sb.from("chat_threads").select("unread_client").eq("user_id",u0).maybeSingle(),sb.from("support_status").select("online").eq("id",1).maybeSingle()]).then(function(r){
   if(uid!==u0)return;
   if(!r[0].error&&r[0].data){r[0].data.forEach(add);render(true)}
@@ -9197,13 +9211,15 @@ function load(){var u0=uid;if(!u0)return;
   unread=(r[1].data&&r[1].data.unread_client)||0;badge();if(isOpen&&!document.hidden)markRead()}).catch(function(){})}
 function sub(){var u0=uid;
  ch=sb.channel("gc-chat-"+u0).on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_messages",filter:"user_id=eq."+u0},function(p){var m=p&&p.new;if(!m||uid!==u0)return;
+  if(m.sender==="client"&&add(m)){uAd++;render(true);return}
   if(add(m)){render(true);if(m.sender==="admin"){if(isOpen&&!document.hidden)markRead();else{unread++;badge();ping();toast("Nouveau message du Support")}}}})
- .on("postgres_changes",{event:"DELETE",schema:"public",table:"chat_threads",filter:"user_id=eq."+u0},function(){if(uid!==u0)return;msgs=[];seen={};sig={};unread=0;badge();render(true)})
+ .on("postgres_changes",{event:"UPDATE",schema:"public",table:"chat_threads",filter:"user_id=eq."+u0},function(p){if(uid!==u0||!p||!p.new)return;var n=Number(p.new.unread_admin);if(isFinite(n)&&n!==uAd){uAd=n;render(false)}})
+ .on("postgres_changes",{event:"DELETE",schema:"public",table:"chat_threads",filter:"user_id=eq."+u0},function(){if(uid!==u0)return;msgs=[];seen={};sig={};unread=0;uAd=0;badge();render(true)})
  .subscribe(function(s){if(s==="SUBSCRIBED")load()});
  chs=sb.channel("gc-support-status").on("postgres_changes",{event:"*",schema:"public",table:"support_status"},function(p){if(p&&p.new)setSt(!!p.new.online)}).subscribe()}
-function teardown(){if(ch){try{sb.removeChannel(ch)}catch(e){}ch=null}if(chs){try{sb.removeChannel(chs)}catch(e){}chs=null}
+function teardown(){clearInterval(adTm);uAd=0;if(ch){try{sb.removeChannel(ch)}catch(e){}ch=null}if(chs){try{sb.removeChannel(chs)}catch(e){}chs=null}
  uid=null;msgs=[];seen={};unread=0;sig={};badge();closeW();inp.value="";clearPv();document.body.classList.remove("sc-in")}
-function setUser(u){var id=u?u.id:null;if(id===uid)return;teardown();if(!id)return;uid=id;document.body.classList.add("sc-in");render(true);load();sub()}
+function setUser(u){var id=u?u.id:null;if(id===uid)return;teardown();if(!id)return;uid=id;document.body.classList.add("sc-in");render(true);load();sub();adPoll()}
 function place(){if(!isOpen)return;var vv=window.visualViewport,full=w.classList.contains("full"),sm=matchMedia("(max-width:959px)").matches;
  if(!vv){document.body.classList.remove("sc-kb");w.classList.remove("kbo","vvm");return}
  var kb=sm&&(window.innerHeight-vv.height>120);
@@ -9214,7 +9230,7 @@ function place(){if(!isOpen)return;var vv=window.visualViewport,full=w.classList
  else if(kb){w.classList.add("vvm");w.style.setProperty("--vvt",(vv.offsetTop+8)+"px");w.style.setProperty("--vvh",Math.max(200,Math.round(vv.height)-16)+"px")}
  else{w.classList.remove("vvm");w.style.removeProperty("--vvt");w.style.removeProperty("--vvh")}
  if(window.scrollY)window.scrollTo(0,0)}
-function openW(){if(!uid)return;fab.setAttribute("aria-label","Fermer le chat");clearTimeout(w._ct);w.classList.remove("closing");isOpen=true;w.hidden=false;document.body.classList.add("sc-open");place();render(true);markRead();if(!matchMedia("(pointer:coarse)").matches)setTimeout(function(){inp.focus()},60)}
+function openW(){if(!uid)return;fab.setAttribute("aria-label","Fermer le chat");clearTimeout(w._ct);w.classList.remove("closing");isOpen=true;w.hidden=false;document.body.classList.add("sc-open");place();render(true);markRead();loadAd();if(!matchMedia("(pointer:coarse)").matches)setTimeout(function(){inp.focus()},60)}
 function closeW(now){document.body.classList.remove("sc-kb","sc-open");fab.setAttribute("aria-label","Ouvrir le chat avec le Support");dl.hidden=true;
  if(!isOpen&&w.hidden)return;isOpen=false;clearTimeout(w._ct);
  var fin=function(){w.hidden=true;w.classList.remove("full","closing","kbo","vvm");w.style.removeProperty("--vvt");w.style.removeProperty("--vvh");var f=$("#scFull");if(f){f.setAttribute("aria-label","Plein écran");f.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>'}};
@@ -9229,13 +9245,13 @@ async function send(){
    path=u0+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
    var up=await sb.storage.from("chat").upload(path,b,{contentType:b.type,upsert:false});if(up.error)throw new Error("Envoi de l’image impossible")}
   var r=await sb.rpc("chat_send",{p_body:t,p_image:path});if(r.error)throw r.error;
-  if(uid===u0){add({id:r.data,sender:"client",body:t,image_path:path,created_at:new Date().toISOString()});inp.value="";fit();clearPv();render(true);btn.classList.remove("go");void btn.offsetWidth;btn.classList.add("go")}
+  if(uid===u0){if(add({id:r.data,sender:"client",body:t,image_path:path,created_at:new Date().toISOString()}))uAd++;inp.value="";fit();clearPv();render(true);setTimeout(loadAd,1200);btn.classList.remove("go");void btn.offsetWidth;btn.classList.add("go")}
  }catch(e){toast((e&&e.message)||"Envoi impossible. Réessayez.","red")}
  busy=false;btn.disabled=false}
 async function delAll(){var u0=uid,ok=$("#scDlOk");if(!u0||busy)return;busy=true;ok.disabled=true;ok.textContent="Suppression…";
  try{var l=await sb.storage.from("chat").list(u0,{limit:1000});if(l.data&&l.data.length)await sb.storage.from("chat").remove(l.data.map(function(o){return u0+"/"+o.name}));
   var r=await sb.rpc("chat_delete_mine");if(r.error)throw r.error;
-  if(uid===u0){msgs=[];seen={};sig={};unread=0;badge();clearPv();inp.value="";fit();render(true)}toast("Conversation supprimée")}
+  if(uid===u0){msgs=[];seen={};sig={};unread=0;uAd=0;badge();clearPv();inp.value="";fit();render(true)}toast("Conversation supprimée")}
  catch(e){toast("Suppression impossible. Réessayez.","red")}
  busy=false;ok.disabled=false;ok.textContent="Supprimer";dl.hidden=true}
 $("#scDel").addEventListener("click",function(){dl.hidden=false});
@@ -13362,21 +13378,14 @@ html body .gcl-b section>p:first-child small{display:block;margin-top:4px;color:
 html body .gcl-ok{display:block;width:100%;margin:18px 0 4px;border:0;border-radius:14px;padding:13px;background:var(--pri);color:#fff;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
 @media(prefers-reduced-motion:reduce){html body .lgw,html body .lgcv,html body .lgq,html body .ck .ckb{transition:none!important}}
 /* 4) À propos */
-html body .axdoc .abh{text-align:center;padding:8px 6px 4px}
-html body .axdoc .axdl{display:inline-block;margin:0 auto 12px;padding:7px 16px;border-radius:999px;background:var(--pri2);color:var(--pri);font-size:.8rem;font-weight:800;letter-spacing:.02em;text-transform:none;text-align:center}
-html body .axdoc .abh h3{margin:4px 0 8px;font-size:1.4rem;font-weight:800;letter-spacing:-.02em;line-height:1.25;text-align:center}
-html body .axdoc .abh .abs{max-width:46ch;margin:0 auto;text-align:center;color:var(--mut);opacity:1}
-html body .axdoc .abc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 4px}
-html body .axdoc .abc span{padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--pri) 9%,var(--card));color:var(--tx);font-size:.76rem;font-weight:700}
-html body .axdoc .abx{margin-top:14px;padding:16px 16px 6px;border-radius:18px;background:color-mix(in srgb,var(--pri) 6%,var(--card))}
-html body .axdoc .abx h4{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:1.04rem;font-weight:800;line-height:1.3}
-html body .axdoc .abx h4 i{flex:none;min-width:30px;height:30px;padding:0 6px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:.76rem;font-weight:800;background:var(--card);color:var(--pri)}
-html body .axdoc .abx p{margin:0 0 12px}
-html body .axdoc .abk{display:grid;gap:8px;margin:0 0 12px}
-html body .axdoc .abk a{display:block;padding:12px 14px;border-radius:14px;background:var(--card);color:var(--tx);text-decoration:none}
-html body .axdoc .abk a b{display:block;font-size:.92rem}
-html body .axdoc .abk a small{display:block;margin-top:2px;color:var(--mut);font-size:.82rem;overflow-wrap:anywhere}
-@media(min-width:700px){html body .axdoc .abk{grid-template-columns:1fr 1fr 1fr}}
+html body .axdoc{max-width:62ch;margin:0 auto;padding:6px 6px 10px}
+html body .axdoc .abh{text-align:left;padding:0 0 4px}
+html body .axdoc .axdl{display:block;margin:0 0 8px;padding:0;border-radius:0;background:none;color:var(--mut);font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:left}
+html body .axdoc .abh h3{margin:0 0 10px;font-size:1.35rem;font-weight:800;letter-spacing:-.02em;line-height:1.3;text-align:left}
+html body .axdoc .abh .abs{max-width:none;margin:0;text-align:left;color:var(--mut);opacity:1}
+html body .axdoc .abx{margin:28px 0 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+html body .axdoc .abx h4{display:block;margin:0 0 8px;font-size:1.04rem;font-weight:800;line-height:1.35;color:var(--tx)}
+html body .axdoc .abx p{margin:0 0 12px;font-size:.95rem;line-height:1.75}
 html body .gcl-b .lgst{display:none}
 html body .gcl-b .lgp{padding:0 0 6px}
 html body .gcl-b .lgh h3{font-size:1.3rem}
