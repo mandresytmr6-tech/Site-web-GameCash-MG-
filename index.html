@@ -14384,6 +14384,38 @@ html body .axdoc .abx ol>li{counter-increment:abn;padding-left:34px}
 html body .axdoc .abx ol>li::before{content:counter(abn);position:absolute;left:0;top:.2em;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:.76rem;font-weight:800;color:var(--pri);background:var(--pri2)}
 html body .axdoc .abx li b{font-weight:700}
 
+/* ===== v7 : page « Donner mon avis » avec les mêmes effets que le reste du compte ; chat en plein écran sur téléphone ===== */
+html body #acct .rvi,html body #acct .rvtp,html body #acct .rvsum,html body #acct .rvnw,html body #acct .rvop,html body #acct .rvk{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+html body #acct .panel.rvi,html body #acct .panel.rvtp{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s,background .2s}
+html body #acct .panel.rvi:hover,html body #acct .panel.rvtp:hover{border-color:var(--pri)}
+html body #acct .panel.rvi:active,html body #acct .panel.rvtp:active{transform:scale(.985)}
+html body #acct .rvtpi{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+html body #acct .rvtp:hover .rvtpi{transform:scale(1.07) rotate(-4deg)}
+html body #acct .rvk{transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s}
+html body #acct .rvk:hover{transform:scale(1.1)}
+html body #acct .rvk:active{transform:scale(.88)}
+html body #acct .rvnw,html body #acct .rvop{transition:transform .2s,border-color .2s,background .2s}
+html body #acct .rvnw:active,html body #acct .rvop:active{transform:scale(.97)}
+/* chat : le bouton flottant se cache quand le chat est en plein écran */
+body.sc-fullm .scfab{display:none!important}
+@media(prefers-reduced-motion:reduce){html body #acct .panel.rvi,html body #acct .panel.rvtp,html body #acct .rvk,html body #acct .rvtpi{transition:none}}
 </style>
+<script>
+(function(){
+ /* Chat : sur téléphone, il s'ouvre toujours en plein écran (depuis n'importe quelle page), ce qui règle la taille quand le clavier s'ouvre. */
+ try{var w=document.getElementById("scw"),f=document.getElementById("scFull");
+  if(w&&f&&window.MutationObserver){var was=w.hidden;
+   new MutationObserver(function(){var h=w.hidden;
+    if(was&&!h&&matchMedia("(max-width:959px)").matches&&!w.classList.contains("full")){f.click();if(!w.classList.contains("full"))w.classList.add("full")}
+    was=h}).observe(w,{attributes:true,attributeFilter:["hidden"]})}}catch(e){}
+ /* Page « Donner mon avis » : même petit effet de vague que les autres lignes du compte */
+ document.addEventListener("pointerdown",function(e){try{
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var t=e.target.closest&&e.target.closest("#acct .rvnw,#acct .rvop,#acct .rvk,#acct .rvi,#acct .rvtp");if(!t)return;
+  var r=t.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,i=document.createElement("i");
+  i.className="axrp";i.style.cssText="width:"+s+"px;height:"+s+"px;left:"+(e.clientX-r.left-s/2)+"px;top:"+(e.clientY-r.top-s/2)+"px";
+  t.appendChild(i);setTimeout(function(){if(i.parentNode)i.remove()},560)}catch(x){}},true);
+})();
+</script>
 </body>
 </html>
