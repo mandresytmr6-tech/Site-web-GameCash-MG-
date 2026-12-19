@@ -6647,14 +6647,15 @@ function gHead(){var h=$("#gH");if(!h)return;var up=tab==="up";
  var F=[[ic('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),"Livraison rapide","Recharges et cartes cadeaux livrées en quelques instants, 24h/7j."],
   [ic('<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/>'),"Paiement sécurisé","MVola, Orange Money et Airtel Money, via une passerelle protégée."],
   [ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),"Suivi en temps réel","Retrouvez l’historique et l’état de chacune de vos commandes."],
-  [ic('<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/>'),"Assistance réactive","Assistante IA instantanée et équipe joignable sur WhatsApp."]];
- h.innerHTML='<div class="gl"><svg viewBox="0 0 24 24">'+GI.lk+'</svg></div>'+
+  [ic('<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/>'),"Assistance intégrée","Discutez à tout moment avec l’Assistante IA ou le Support, directement sur le site."]];
+ var PL={m:"https://i.postimg.cc/SxgQZhp2/55eff293534003c14f445cecd553882d-icon.png",o:"https://i.postimg.cc/3RvKJ00W/images.png",a:"https://i.postimg.cc/vHMQbBYd/IMG-20261219-083836.png"};
+ h.innerHTML='<div class="gx-br"><span class="gx-lg"><img src="https://i.postimg.cc/0563LCG5/1000002078-removebg-preview.png" alt="" width="40" height="40" decoding="async" referrerpolicy="no-referrer"></span><b>GameCash <em>MG</em></b></div><div class="gl"><svg viewBox="0 0 24 24">'+GI.lk+'</svg></div>'+
  '<span class="gx-ey">'+(up?"Nouveau client":"Espace client")+'</span>'+
  '<h2>'+(up?"Créez votre compte GameCash MG":"Heureux de vous revoir")+'</h2>'+
  '<p>'+(up?"Un compte gratuit pour commander plus vite, suivre vos livraisons et garder votre historique en sécurité.":"Accédez à votre espace pour suivre vos commandes, retrouver vos ID de jeu et recharger en quelques secondes.")+'</p>'+
  '<ul class="gbn"><li>Toutes vos commandes gardées dans l’historique</li><li>Paiement sécurisé : MVola, Orange Money, Airtel Money</li><li>Livraison instantanée, 24h/7j</li></ul>'+
  '<div class="gx-fl">'+F.map(function(f){return '<div class="gx-f"><span class="gx-i">'+f[0]+'</span><div><b>'+f[1]+'</b><small>'+f[2]+'</small></div></div>'}).join("")+'</div>'+
- '<div class="gx-pay"><small>Moyens de paiement</small><span>MVola</span><span>Orange Money</span><span>Airtel Money</span></div>'}
+ '<div class="gx-pay"><small>Moyens de paiement acceptés</small><span title="MVola"><img src="'+PL.m+'" alt="MVola" loading="lazy" referrerpolicy="no-referrer"></span><span title="Orange Money"><img src="'+PL.o+'" alt="Orange Money" loading="lazy" referrerpolicy="no-referrer"></span><span title="Airtel Money"><img src="'+PL.a+'" alt="Airtel Money" loading="lazy" referrerpolicy="no-referrer"></span></div>'}
 function authBody(){var up=tab==="up";
   if(gm)return '<button type="button" class="gback lk" id="gBack">← Retour</button><div class="gbig">'+GLOGO+'</div><h3 style="margin:0;text-align:center;font-size:1.2rem">Continuer avec Google</h3>'+gf("aM","Votre adresse Gmail","email","prenom@gmail.com","email","ml")+'<button class="btn full" id="aGo"><span>Continuer</span></button><p class="gnote">Mode démo : aucune connexion réelle à Google n’est établie.</p>';
   var top='<button type="button" class="gb" id="gBtn">'+GLOGO+'Continuer avec Google</button><div class="or">ou</div>';
@@ -14014,7 +14015,7 @@ body.sc-fullm::before{content:"";position:fixed;inset:0;z-index:79;background:va
 
 
 /* ===== Connexion / Inscription sur ordinateur : une seule carte, panneau de marque + formulaire ===== */
-.gx-fl,.gx-pay,.gx-ey{display:none}
+.gx-fl,.gx-pay,.gx-ey,.gx-br{display:none}
 @media(min-width:960px){
  html body #accBox .ga.auth{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,6fr)!important;grid-template-rows:auto 1fr!important;gap:0!important;max-width:1080px!important;margin:30px auto 44px!important;padding:0!important;background:var(--card)!important;border:1px solid var(--bd)!important;border-radius:28px!important;box-shadow:0 24px 60px rgba(15,40,110,.12)!important;overflow:hidden!important}
  html body #accBox .ga.auth>.gh{grid-column:1!important;grid-row:1/span 2!important;margin:0!important;border-radius:0!important;padding:44px 40px!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:0;color:#fff!important;background:linear-gradient(155deg,#0a1b4d 0%,#0a3fb8 58%,#2b7bff 130%)!important;position:relative;overflow:hidden}
@@ -14030,12 +14031,18 @@ body.sc-fullm::before{content:"";position:fixed;inset:0;z-index:79;background:va
  html body #accBox .ga.auth>.gh .gx-i svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
  html body #accBox .ga.auth>.gh .gx-f b{display:block;font-size:.96rem;color:#fff!important;margin-bottom:2px}
  html body #accBox .ga.auth>.gh .gx-f small{display:block;font-size:.86rem;line-height:1.45;color:rgba(255,255,255,.78)!important}
- html body #accBox .ga.auth>.gh .gx-pay{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto;padding-top:30px}
+ html body #accBox .ga.auth>.gh .gx-pay{align-self:stretch;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto;padding-top:30px}
  html body #accBox .ga.auth>.gh .gx-pay small{flex:1 0 100%;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.62);font-weight:700}
- html body #accBox .ga.auth>.gh .gx-pay span{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);font-size:.82rem;font-weight:700;color:#fff}
+ html body #accBox .ga.auth>.gh .gx-pay span{width:52px;height:52px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+ html body #accBox .ga.auth>.gh .gx-pay span img{width:100%;height:100%;object-fit:contain;padding:5px;display:block}
+ html body #accBox .ga.auth>.gh .gx-br{display:flex;align-items:center;align-self:flex-start;gap:12px;margin-bottom:6px;text-align:left}
+ html body #accBox .ga.auth>.gh .gx-lg{width:46px;height:46px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+ html body #accBox .ga.auth>.gh .gx-lg img{width:34px;height:34px;object-fit:contain;display:block}
+ html body #accBox .ga.auth>.gh .gx-br b{font-size:1.2rem;color:#fff!important;text-align:left;letter-spacing:-.01em}
+ html body #accBox .ga.auth>.gh .gx-br em{font-style:normal;color:#7fb2ff!important}
  html body #accBox .ga.auth>.tabs{grid-column:2!important;grid-row:1!important;margin:30px 44px 0!important;height:52px!important;max-width:none!important}
  html body #accBox .ga.auth>.gc,html body #accBox .ga.auth>#authBody{grid-column:2!important;grid-row:2!important;align-self:start!important;padding:22px 44px 34px!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
- html body #accBox .ga.auth .sgf>.fg:nth-child(2){grid-column:1/-1!important;max-width:none!important}
+ html body #accBox .ga.auth .sgf>.fg:nth-child(2),html body #accBox .ga.auth .sgf>.fg:nth-child(4),html body #accBox .ga.auth .sgf>.fg:nth-child(5){grid-column:1/-1!important;max-width:none!important}
  html body #accBox .ga.auth.mk-on>.gc,html body #accBox .ga.auth.mk-on>#authBody{grid-column:1/-1!important}
 }
 @media(min-width:960px) and (max-width:1100px){html body #accBox .ga.auth>.gh{padding:36px 28px!important}html body #accBox .ga.auth>.gh h2{font-size:1.7rem!important}html body #accBox .ga.auth>.tabs{margin:26px 28px 0!important}html body #accBox .ga.auth>.gc,html body #accBox .ga.auth>#authBody{padding:20px 28px 28px!important}}
