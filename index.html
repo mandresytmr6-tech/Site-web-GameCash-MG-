@@ -14046,6 +14046,19 @@ body.sc-fullm::before{content:"";position:fixed;inset:0;z-index:79;background:va
  html body #accBox .ga.auth.mk-on>.gc,html body #accBox .ga.auth.mk-on>#authBody{grid-column:1/-1!important}
 }
 @media(min-width:960px) and (max-width:1100px){html body #accBox .ga.auth>.gh{padding:36px 28px!important}html body #accBox .ga.auth>.gh h2{font-size:1.7rem!important}html body #accBox .ga.auth>.tabs{margin:26px 28px 0!important}html body #accBox .ga.auth>.gc,html body #accBox .ga.auth>#authBody{padding:20px 28px 28px!important}}
+
+/* ===== Case à cocher « conditions » : simple, nette, sans animation ===== */
+html body .ck .ckb{width:20px!important;height:20px!important;border-radius:6px!important;border:1.5px solid color-mix(in srgb,var(--mut) 70%,transparent)!important;background:var(--card)!important;transition:none!important;animation:none!important;transform:none!important;box-shadow:none!important}
+html body .ck .ckb svg{width:13px!important;height:13px!important;stroke-width:3!important;stroke-dasharray:none!important;stroke-dashoffset:0!important;opacity:0;transition:none!important}
+html body .ck input:checked+.ckb{background:var(--pri)!important;border-color:var(--pri)!important;animation:none!important}
+html body .ck input:checked+.ckb svg{opacity:1}
+html body .ck:active .ckb{transform:none!important}
+html body .ck input{width:20px!important;height:20px!important}
+html body .ck:has(+ .em:not(:empty)) input:not(:checked)+.ckb{animation:none!important}
+/* ===== Logos de paiement : image pleine, sans cadre blanc ===== */
+html body #accBox .ga.auth>.gh .gx-pay span{width:54px!important;height:54px!important;border-radius:14px!important;background:transparent!important;box-shadow:0 6px 16px rgba(0,0,0,.25)!important;overflow:hidden!important;display:block!important;padding:0!important}
+html body #accBox .ga.auth>.gh .gx-pay span img{width:100%!important;height:100%!important;padding:0!important;object-fit:cover!important;transform:scale(1.22);display:block}
+html body #accBox .ga.auth>.gh .gx-pay small{color:rgba(255,255,255,.8)!important}
 /* ===== En-tête ordinateur : 2 lignes calmes — logo · menu · actions, puis recherche large et centrée ===== */
 @media(min-width:960px){
  html body header{padding:14px 0 12px}
