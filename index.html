@@ -13999,6 +13999,26 @@ body.sc-fullm .scfab,body.sc-open:has(#scw.full) .scfab{display:none!important}
 body.sc-fullm{overflow:hidden}
 .scw.full.gc-rs{top:0!important;bottom:0!important;height:auto!important}
 body.sc-fullm::before{content:"";position:fixed;inset:0;z-index:79;background:var(--bg,#f5f7fb)}
+
+/* ===== En-tête ordinateur : grille propre (logo · menu · recherche · notifications · communauté), plus de chevauchement ===== */
+@media(min-width:960px){
+ html body header .wrap{display:grid!important;grid-template-columns:auto auto minmax(150px,1fr) auto auto;align-items:center;column-gap:12px!important;row-gap:8px;flex-wrap:nowrap!important}
+ html body header .top{display:contents!important}
+ html body header .logo{grid-column:1;grid-row:1;order:0;margin:0;min-width:0}
+ html body header .dn{grid-column:2;grid-row:1;order:0;margin:0!important;flex:none;overflow:visible;gap:2px}
+ html body header .dn button{padding:10px 12px;font-size:.92rem}
+ html body header .search{grid-column:3;grid-row:1;order:0;width:100%;min-width:0;max-width:none!important;margin:0!important;flex:none}
+ html body header #notifBtn{grid-column:4;grid-row:1;order:0;margin:0!important}
+ html body header #annBtn{grid-column:5;grid-row:1;order:0;margin:0!important}
+ html body header #dtheme{display:none!important}
+}
+@media(min-width:960px) and (max-width:1199px){
+ html body header .wrap{grid-template-columns:auto 1fr auto auto}
+ html body header .dn{justify-self:start;margin-left:8px!important}
+ html body header #notifBtn{grid-column:3}
+ html body header #annBtn{grid-column:4}
+ html body header .search{grid-column:1/-1;grid-row:2;max-width:620px!important;margin:0 auto!important}
+}
 </style>
 <script>
 (function(){
