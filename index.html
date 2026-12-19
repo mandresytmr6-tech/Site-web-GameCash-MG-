@@ -14165,12 +14165,8 @@ html body #accBox .ga.auth>.gh .gx-pay small{color:rgba(255,255,255,.8)!importan
 .vcr.err.vv .vcx{width:38px;height:38px}
 .vcr.err.vv .vct b{font-size:1rem}
 .vcr.err.vv .vct small{color:var(--tx);line-height:1.4;font-size:.86rem}
-/* ===== Produits : même animation sur l'Accueil et dans les Catégories (apparition douce + logo qui se fond) ===== */
+/* ===== Accueil : mêmes apparition et logos que dans les Catégories (apparition douce au défilement) ===== */
 #r-g .card,#r-c .card{animation:none}
-#r-g .cov.hl .lg img,#r-c .cov.hl .lg img,#g-cats .cov.hl .lg img{transform:scale(1.08);transition:opacity .55s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-#r-g .cov.hl .lg.ok img,#r-c .cov.hl .lg.ok img,#g-cats .cov.hl .lg.ok img{opacity:1;transform:none}
-#r-g .cov.hl .lg.ok~b,#r-c .cov.hl .lg.ok~b,#g-cats .cov.hl .lg.ok~b{display:block!important;opacity:0;pointer-events:none;transition:opacity .4s ease}
-@media(prefers-reduced-motion:reduce){#r-g .cov.hl .lg img,#r-c .cov.hl .lg img,#g-cats .cov.hl .lg img{transform:none;transition:opacity .2s}}
 /* ===== Historique : indicateur en direct + petit éclat quand une commande change ===== */
 .hlt{font-style:normal;font-weight:600;opacity:.75;margin-left:4px}
 @keyframes hflash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pri) 45%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
