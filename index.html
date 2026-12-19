@@ -5436,6 +5436,7 @@ function rcFill(g,x){var u={u:x.u,z:x.z||"",v:x.n,s:x.s||(srvOf(g).cats||[]).joi
  var a=document.getElementById("u-"+g),z=document.getElementById("z-"+g),zf=document.getElementById("fg-z-"+g);
  if(a)a.value=u.u;if(z)z.value=u.z;if(zf&&u.z)zf.style.display="";
  gjRes(g,"ok",u.v,x.c?"("+x.c+")":"")}
+function gcPasted(b){try{b.blur()}catch(_){}var s=b.querySelector("span");b.classList.add("pasted");if(s)s.textContent="Collé";clearTimeout(b.__pt);b.__pt=setTimeout(function(){b.classList.remove("pasted");if(s)s.textContent="Coller"},1600)}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-gpaste],[data-rcp],[data-rcx]");if(!t)return;
  if(t.dataset.gpaste){var g=t.dataset.gpaste,inp=document.getElementById("u-"+g);
   var fail=function(m){toast(m||"Collage auto indisponible ici. Appuyez longtemps sur le champ puis « Coller ».","red");if(inp)inp.focus()};
@@ -5444,7 +5445,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   navigator.clipboard.readText().then(function(x){var r=pasteParse(g,x);if(!r||!inp){fail("Aucun ID trouvé dans le presse-papiers");return}
    var z=document.getElementById("z-"+g),zf=document.getElementById("fg-z-"+g);
    if(r.z&&z){z.value=r.z;if(zf)zf.style.display="";z.dispatchEvent(new Event("input",{bubbles:true}))}
-   inp.value=r.u;inp.dispatchEvent(new Event("input",{bubbles:true}));toast("ID collé")}).catch(function(){fail()});return}
+   inp.value=r.u;inp.dispatchEvent(new Event("input",{bubbles:true}));gcPasted(t);toast("ID collé")}).catch(function(){fail()});return}
  if(t.dataset.rcp){var a=t.dataset.rcp.split("|"),x=rcList(a[0])[+a[1]];if(x)rcFill(a[0],x);return}
  if(t.dataset.rcx){var b=t.dataset.rcx.split("|"),m=store.get("gc_rid",{}),l=Array.isArray(m[b[0]])?m[b[0]]:[];l.splice(+b[1],1);m[b[0]]=l;store.set("gc_rid",m);
   var box=document.getElementById("rc-"+b[0]);if(box)box.innerHTML=rcHtml(b[0])}});
@@ -8627,8 +8628,8 @@ var VC_OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L
 function vcShort(t){t=String(t||"").trim();return t.length>80?t.slice(0,77)+"…":t}
 function vcPanel(){
  return '<div class="panel axp rvc vcp"><div class="ah"><h3>Vérifier un contact</h3><p>On vous demande de payer ou d’envoyer un code ? Contrôlez d’abord que le numéro ou la page est bien celui de GameCash MG.</p></div>'+
- '<div class="vcf">'+VC_SRCH+'<input id="vcIn" class="vcin" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="03X XX XXX XX ou lien Facebook" aria-label="Numéro ou lien à vérifier"></div>'+
- '<p class="vcht">Numéro WhatsApp ou lien Facebook.</p>'+
+ '<div class="vcf">'+VC_SRCH+'<input id="vcIn" class="vcin" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="03X XX XXX XX ou lien Facebook" aria-label="Numéro ou lien à vérifier"><button type="button" class="vcclr" id="vcClr" aria-label="Effacer" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button type="button" class="vcpb" id="vcPaste"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-paste"/></svg><span>Coller</span></button></div>'+
+ '<p class="vcht">Numéro WhatsApp (ex : 034 12 345 67) ou lien Facebook.</p>'+
  '<button type="button" class="btn full vcgo" id="vcGo"><span>'+VC_SRCH+'Vérifier le contact</span></button>'+
  '<div id="vcRes" aria-live="polite"></div></div>'+
  '<div class="panel axp rvc vcp"><div class="ah"><h3>À retenir</h3></div><ul class="vcul">'+
@@ -8644,17 +8645,29 @@ function vcRpHtml(){
  if(VC.rp===1){var d=VC.rpBusy?" disabled":"";
   return '<div class="vcrf"><label for="vcRt">Précisions (facultatif)</label><textarea id="vcRt" maxlength="800" placeholder="Que vous a demandé ce contact ?">'+esc(VC.rpt)+'</textarea><p class="vcre" role="alert">'+esc(VC.rpErr)+'</p><div class="vcra"><button type="button" class="btn sec" id="vcRc"'+d+'><span>Annuler</span></button><button type="button" class="btn" id="vcRs"'+d+'><span>'+(VC.rpBusy?"Envoi…":"Envoyer")+'</span></button></div></div>'}
  return '<button type="button" class="vcrp" id="vcRp">'+VC_FLAG+'Signaler ce contact</button>'}
-function vcPaint(){var b=document.getElementById("vcRes");if(!b)return;var r=VC.res,g=document.getElementById("vcGo");
+function vcPaint(){var b=document.getElementById("vcRes");if(!b)return;var r=VC.res,g=document.getElementById("vcGo"),ff=document.querySelector(".vcf");if(ff)ff.classList.toggle("bad",!!(r&&r.vcv));
  if(g){g.disabled=VC.busy;var sp=g.querySelector("span");if(sp&&!sp.__o)sp.__o=sp.innerHTML;if(sp)sp.innerHTML=VC.busy?"Vérification…":sp.__o}
  if(!r){b.innerHTML="";return}
  var v=esc(vcShort(r.q));
- if(r.error){b.innerHTML='<div class="vcr err" role="alert"><div class="vcrow"><span class="vcx">'+VC_WRN+'</span><div class="vct"><b>'+esc(r.title||"Vérification impossible")+'</b></div></div><p>'+esc(r.error)+'</p></div>';return}
+ if(r.error){b.innerHTML='<div class="vcr err'+(r.vcv?' vv':'')+'" role="alert"><div class="vcrow"><span class="vcx">'+VC_WRN+'</span><div class="vct"><b>'+esc(r.title||"Vérification impossible")+'</b>'+(r.vcv?'<small>'+esc(r.error)+'</small>':'')+'</div></div>'+(r.vcv?'':'<p>'+esc(r.error)+'</p>')+'</div>';return}
  if(r.status==="official"){b.innerHTML='<div class="vcr ok"><div class="vcrow"><span class="rvvs" role="img" aria-label="Compte vérifié">'+RV_SEAL+'</span><div class="vct"><b>Contact officiel</b><small>'+esc(r.label||"GameCash MG")+'</small></div></div><div class="vcval">'+v+'</div><p>Ce contact appartient bien à GameCash MG. Même avec un contact officiel, ne donnez jamais votre mot de passe ni un code reçu.</p></div>';return}
  b.innerHTML='<div class="vcr no"><div class="vcrow"><span class="vcx">'+VC_SHX+'</span><div class="vct"><b>Contact non reconnu</b><small>Ne payez pas</small></div></div><div class="vcval">'+v+'</div><p>Ce contact ne fait pas partie des contacts officiels de GameCash MG. Ne lui envoyez ni argent, ni code.</p>'+vcRpHtml()+'</div>'}
-function vcMount(){var i=document.getElementById("vcIn");if(!i)return;i.value=VC.q;vcPaint()}
+function vcSync(){var i=document.getElementById("vcIn"),c=document.getElementById("vcClr");if(i&&c)c.hidden=!i.value}
+/* extrait un lien ou un numéro d'un texte collé (ex : « Contact : 034 12 345 67 ») */
+function vcPick(q){q=String(q||"").trim();if(vcKind(q))return q;
+ var u=q.match(/(?:https?:\/\/|www\.)[^\s<>"']+/i)||q.match(/\b(?:[a-z0-9-]+\.)*(?:facebook\.com|fb\.com|fb\.me|m\.me|wa\.me|messenger\.com)\/[^\s<>"']*/i);
+ if(u){var w=u[0].replace(/[),.;!?]+$/,"");if(vcKind(w))return w}
+ var p=q.match(/\+?\d[\d\s.\-()]{5,}\d/);if(p){var n=p[0].trim();if(n.replace(/\D/g,"").length>=7&&vcKind(n))return n}
+ return ""}
+function vcPaste(){var i=document.getElementById("vcIn");if(!i||VC.busy)return;
+ var fb=function(m){if(typeof toast==="function")toast(m||"Collage impossible ici. Appuyez longtemps sur le champ puis « Coller ».","red");try{i.focus()}catch(x){}};
+ if(!navigator.clipboard||!navigator.clipboard.readText){fb();return}
+ navigator.clipboard.readText().then(function(x){x=String(x||"").trim();if(!x){fb("Le presse-papiers est vide.");return}i.value=x.slice(0,300);VC.q=i.value;vcSync();vcRun()}).catch(function(){fb()})}
+function vcMount(){var i=document.getElementById("vcIn");if(!i)return;i.value=VC.q;vcSync();vcPaint()}
 function vcRun(){if(VC.busy)return;var i=document.getElementById("vcIn");if(!i)return;var q=i.value.trim();VC.q=i.value;VC.rp=0;VC.rpt="";VC.rpErr="";
- if(!q){VC.res={q:"",title:"Lien ou numéro requis",error:"Entrez d’abord le lien Facebook ou le numéro WhatsApp à vérifier."};vcPaint();return}
- if(!vcKind(q)){VC.res={q:q,title:"Lien ou numéro requis",error:"« "+vcShort(q)+" » n’est ni un lien ni un numéro. Collez le lien Facebook ou le numéro WhatsApp reçu : nous vérifierons s’il est vraiment celui de GameCash MG."};vcPaint();return}
+ if(!q){VC.res={q:"",vcv:1,title:"Lien ou numéro requis",error:"Entrez d’abord le lien Facebook ou le numéro WhatsApp à vérifier."};vcPaint();try{i.focus()}catch(x){}return}
+ var pk=vcPick(q);if(!pk){VC.res={q:q,vcv:1,title:"Format non reconnu",error:"Ce texte n’est ni un lien ni un numéro. Collez le lien Facebook ou le numéro WhatsApp reçu."};vcPaint();return}
+ q=pk;
   if(!sb){VC.res={q:q,error:"Service indisponible. Réessayez dans un instant."};vcPaint();return}
  VC.busy=true;VC.res=null;vcPaint();
  sb.rpc("contact_verify",{p_input:q.slice(0,300)}).then(function(r){if(r.error)throw r.error;var d=r.data||{};VC.res={q:q,status:d.status==="official"?"official":"unknown",label:d.label||""}}).catch(function(x){var m=(x&&x.message)||"";VC.res={q:q,error:/Failed to fetch|NetworkError|Load failed/i.test(m)||!navigator.onLine?"Connexion impossible. Vérifiez votre réseau puis réessayez.":"Une erreur s’est produite. Réessayez dans un instant."}}).then(function(){VC.busy=false;vcPaint()})}
@@ -8666,12 +8679,14 @@ function vcSend(){if(VC.rpBusy||!VC.res||VC.res.status!=="unknown")return;
  window.gcReportSend("autre",msg.slice(0,1500),"Contact suspect").then(function(){VC.rp=2;VC.rpt=""}).catch(function(x){VC.rpErr=window.gcReportErr?window.gcReportErr(x):"Envoi impossible pour le moment. Réessayez."}).then(function(){VC.rpBusy=false;vcPaint()})}
 document.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("button"):null;if(!t)return;
  if(t.id==="vcGo"){e.preventDefault();vcRun();return}
+ if(t.id==="vcPaste"){e.preventDefault();vcPaste();return}
+ if(t.id==="vcClr"){e.preventDefault();var ci=document.getElementById("vcIn");if(ci){ci.value="";VC.q="";VC.res=null;VC.rp=0;VC.rpt="";VC.rpErr="";vcPaint();vcSync();try{ci.focus()}catch(x){}}return}
  if(t.id==="vcRp"){VC.rp=1;VC.rpErr="";vcPaint();setTimeout(function(){var a=document.getElementById("vcRt");if(a){try{a.focus({preventScroll:true})}catch(x){a.focus()}}},60);return}
  if(t.id==="vcRc"){if(!VC.rpBusy){VC.rp=0;VC.rpErr="";vcPaint()}return}
  if(t.id==="vcRs"){vcSend()}});
 document.addEventListener("keydown",function(e){var t=e.target;if(t&&t.id==="vcIn"&&e.key==="Enter"){e.preventDefault();vcRun()}});
 document.addEventListener("input",function(e){var t=e.target;if(!t)return;
- if(t.id==="vcIn"){VC.q=t.value;if(VC.res&&!VC.busy){VC.res=null;VC.rp=0;VC.rpt="";VC.rpErr="";vcPaint()}}
+ if(t.id==="vcIn"){VC.q=t.value;vcSync();if(VC.res&&!VC.busy){VC.res=null;VC.rp=0;VC.rpt="";VC.rpErr="";vcPaint()}}
  else if(t.id==="vcRt"){VC.rpt=t.value}});
 var AXV={menu:["grid","Aperçu"],avis:["star","Donner mon avis"],vc:["shield","Vérifier les contacts"],orders:["clock","Mes commandes"],gift:["pinpad","Code PIN"],bio:["fp","Déverrouillage biométrique"],ids:["pad","Mes ID de jeu"],info:["user","Informations personnelles"],sec:["shield","Sécurité du compte"],help:["chat","Aide & Support"],rep:["alert","Signaler un problème"],terms:["list","Conditions d’utilisation"],privacy:["shield","Politique de confidentialité"],about:["bell","À propos"],theme:["sun","Apparence"],lang:["chat","Langue"]},AXO=["menu","info","ids","sec","orders","gift","bio","help","vc","rep","avis","theme","lang","terms","privacy","about"];
 
@@ -14099,5 +14114,46 @@ html body #accBox .ga.auth>.gh .gx-pay small{color:rgba(255,255,255,.8)!importan
  w.addEventListener("focusin",later);w.addEventListener("focusout",later);
 })();
 </script>
+<style id="gc-polish2">
+/* ===== Panier · Vérification ID : un seul cadre par élément, aucun halo bleu parasite ===== */
+.gj .gjg:focus-within,.gj .gjg:has(.kv.ok),.gj .gjg:has(.kv.ok):focus-within{border-color:var(--bd)!important;box-shadow:var(--sh)!important;outline:0!important}
+.gjf{display:flex;align-items:center;border:1.5px solid var(--bd)!important;border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:none!important;outline:0!important;transition:border-color .2s}
+.gjf:focus-within{border-color:color-mix(in srgb,var(--pri) 55%,var(--bd))!important;box-shadow:none!important;outline:0!important}
+.gjf .fld,.gjf .fld:focus,.gjf .fld:focus-visible{outline:0!important;box-shadow:none!important;border:0!important;background:transparent}
+.gjf .gjp,.gjf .gjp:focus,.gjf .gjp:focus-visible,.gjf .gjp:active{outline:0!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
+.gjf .gjp{align-self:center;flex:none;height:38px;margin:0 6px 0 0;padding:0 14px!important;border:0!important;border-radius:10px;background:var(--pri2);color:var(--pri);font-size:.86rem;font-weight:800;gap:6px;transition:background .2s,color .2s,transform .12s}
+.gjf .gjp:hover{background:color-mix(in srgb,var(--pri) 16%,var(--card))}
+.gjf .gjp:active{transform:scale(.94);filter:none}
+.gjf .gjp.pasted,.gjf .gjp.ok{background:#e3f8ec;color:#0c8a50}
+:root[data-theme="dark"] .gjf .gjp.pasted,:root[data-theme="dark"] .gjf .gjp.ok{background:rgba(18,183,106,.16);color:#4ae0a0}
+@media(max-width:380px){.gjf .gjp{padding:0 11px!important;font-size:.82rem}}
+/* ===== Compte · Vérifier un contact ===== */
+.vcf{height:52px;padding:0 8px 0 14px;gap:8px;border:1.5px solid var(--bd);border-radius:16px;transition:border-color .2s}
+.vcf:focus-within{border-color:color-mix(in srgb,var(--pri) 55%,var(--bd))}
+.vcf.bad,.vcf.bad:focus-within{border-color:#e5484d;animation:shk .4s}
+.vcin,.vcin:focus,.vcin:focus-visible{height:100%}
+.vcclr{flex:none;width:28px;height:28px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--tx) 10%,transparent);color:var(--mut);cursor:pointer;outline:0}
+.vcclr[hidden]{display:none}
+.vcclr svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.vcpb{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:0;border-radius:10px;background:var(--pri2);color:var(--pri);font:inherit;font-weight:800;font-size:.85rem;cursor:pointer;outline:0;transition:transform .12s,background .2s}
+.vcpb:active{transform:scale(.94)}
+.vcpb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vcht{margin:10px 2px 14px}
+.vcgo{margin-top:0}
+.vcr.err.vv{padding:12px 14px;margin-top:14px}
+.vcr.err.vv .vcx{width:38px;height:38px}
+.vcr.err.vv .vct b{font-size:1rem}
+.vcr.err.vv .vct small{color:var(--tx);line-height:1.4;font-size:.86rem}
+/* ===== Accueil : les logos des produits apparaissent en douceur (Catégories inchangées) ===== */
+#r-g .cov.hl .lg img,#r-c .cov.hl .lg img{transform:scale(1.08);transition:opacity .55s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+#r-g .cov.hl .lg.ok img,#r-c .cov.hl .lg.ok img{opacity:1;transform:none}
+#r-g .cov.hl .lg.ok~b,#r-c .cov.hl .lg.ok~b{display:block!important;opacity:0;pointer-events:none;transition:opacity .4s ease}
+#r-g .card:nth-child(2),#r-c .card:nth-child(2){animation-delay:.05s}
+#r-g .card:nth-child(3),#r-c .card:nth-child(3){animation-delay:.1s}
+#r-g .card:nth-child(4),#r-c .card:nth-child(4){animation-delay:.15s}
+#r-g .card:nth-child(5),#r-c .card:nth-child(5){animation-delay:.2s}
+#r-g .card:nth-child(n+6),#r-c .card:nth-child(n+6){animation-delay:.25s}
+@media(prefers-reduced-motion:reduce){#r-g .cov.hl .lg img,#r-c .cov.hl .lg img{transform:none;transition:opacity .2s}}
+</style>
 </body>
 </html>
