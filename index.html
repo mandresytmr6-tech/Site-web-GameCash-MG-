@@ -4660,14 +4660,13 @@ input:not(:-webkit-autofill):focus,input:not(:-webkit-autofill):focus-visible,te
 @media(prefers-reduced-motion:reduce){.lgrow{transition:none}}
 </style>
 <style id="gc-bat-css">
-.btn.mk.ld span{opacity:1}.btn.mk.ld::after{display:none}
-.btn.mk{display:flex;align-items:center;justify-content:center;gap:12px;opacity:1!important}
+.btn.mk{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#16306b!important;opacity:1!important;filter:none!important;box-shadow:none}
 .btn.mk:disabled{opacity:1;filter:none}
-.gcbat{position:relative;flex:none;width:34px;height:17px;border:2px solid rgba(255,255,255,.9);border-radius:5px;padding:2px;box-sizing:border-box;display:block}
-.gcbat::after{content:"";position:absolute;right:-5px;top:50%;width:3px;height:7px;margin-top:-3.5px;border-radius:0 2px 2px 0;background:rgba(255,255,255,.9)}
-.gcbat u{display:block;height:100%;width:0;border-radius:2px;background:#fff;text-decoration:none;transition:width .16s linear,background .25s}
-.gcbat.full u{background:#7dffb4;transition:width .45s cubic-bezier(.2,.8,.2,1),background .25s}
-@media(prefers-reduced-motion:reduce){.gcbat u{transition:none}}
+.btn.mk.ld span,.btn.mk span{position:relative;z-index:2;opacity:1;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.btn.mk.ld::after,.btn.mk::after{display:none!important}
+.btn.mk .gcfl{position:absolute;left:0;top:0;bottom:0;width:0;z-index:1;background:linear-gradient(90deg,#2f7bff,#1457e0);transition:none;border-radius:0 6px 6px 0;box-shadow:2px 0 10px rgba(47,123,255,.55)}
+.btn.mk .gcfl.full{transition:width .7s cubic-bezier(.3,.7,.2,1);border-radius:0;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.btn.mk .gcfl{transition:none}}
 </style>
 </head>
 <body data-gcv="home">
@@ -6304,12 +6303,13 @@ function renderIn(b,u){
   b.innerHTML=welcome(u.n)+'<div class="stats"><div><b>'+mine.length+'</b><small>Commandes</small></div><div><b>'+ar(sp)+'</b><small>Dépensé</small></div><div><b>'+count()+'</b><small>Au panier</small></div></div><div class="tabs t3">'+sg+'</div><div class="panel auth">'+h+'</div><button class="btn full sec" id="lo">Se déconnecter</button>';
   if(atab==="profile"){$("#aN").value=u.n;var m=$("#aM");m.value=u.m;m.disabled=true}
 }
-/* bouton « Créer mon compte » : « Création du compte » + batterie qui se remplit (sans pourcentage), puis le code OTP est demandé quand elle est pleine */
-function gcBat(btn){var sp=btn.querySelector("span"),old=sp?sp.textContent:"",p=6,t=0,ic=document.createElement("i"),u=document.createElement("u");
- btn.classList.add("mk");if(sp)sp.textContent="Création du compte";ic.className="gcbat";ic.setAttribute("aria-hidden","true");ic.appendChild(u);btn.appendChild(ic);u.style.width=p+"%";
- t=setInterval(function(){if(p<90){p+=(90-p)*.07+.35;u.style.width=p.toFixed(1)+"%"}},150);
- function reset(){clearInterval(t);btn.classList.remove("mk");if(sp)sp.textContent=old;if(ic.parentNode)ic.parentNode.removeChild(ic)}
- return{done:function(){clearInterval(t);u.style.width="100%";ic.classList.add("full");return new Promise(function(r){setTimeout(r,650)})},reset:reset}}
+/* bouton « Créer mon compte » -> « Création du compte » : le cadre bleu se remplit en continu, de gauche à droite, sans texte ni pourcentage ; le code OTP s'ouvre quand il est plein */
+function gcBat(btn){var sp=btn.querySelector("span"),old=sp?sp.textContent:"",fl=document.createElement("i"),raf=0,t0=Date.now(),p=0,dead=0;
+ btn.classList.add("mk");if(sp)sp.textContent="Création du compte";fl.className="gcfl";fl.setAttribute("aria-hidden","true");btn.insertBefore(fl,btn.firstChild);btn.setAttribute("aria-busy","true");
+ function tick(){if(dead)return;p=90*(1-Math.exp(-(Date.now()-t0)/3200));fl.style.width=p.toFixed(2)+"%";raf=requestAnimationFrame(tick)}
+ tick();
+ function reset(){dead=1;cancelAnimationFrame(raf);btn.classList.remove("mk");btn.removeAttribute("aria-busy");if(sp)sp.textContent=old;if(fl.parentNode)fl.parentNode.removeChild(fl)}
+ return{done:function(){dead=1;cancelAnimationFrame(raf);fl.classList.add("full");void fl.offsetWidth;fl.style.width="100%";return new Promise(function(r){setTimeout(r,1000)})},reset:reset}}
 function doAuth(){
   var m=$("#aM").value.trim().toLowerCase(),p=$("#aP")?$("#aP").value:"",em=/^\S+@\S+\.\S+$/.test(m),u=users.filter(function(x){return x.m===m})[0],bad=0;
   if(tab==="rs"){bad=vchk([["aM",em,"Veuillez saisir une adresse e-mail valide."]]);if(!bad)bad=vchk([["aM",!!u,"Aucun compte avec cet e-mail."]]);if(bad)return shk();rsM=m;return busy(function(){tab="rs2";renderAcc()})}
@@ -13940,7 +13940,7 @@ function setStage(st,msg){
   S.on=true;S.msg=msg;render();
 }
 function stop(){S.on=false;S.st=0;S.p=0;S.msg="";clearTimeout(S.end);render()}
-function scan(){
+function scan(){return;
   var vf=document.getElementById("vfy"),vo=!!(vf&&vf.classList.contains("on")),go=q("#aGo"),ld=!!(go&&go.classList.contains("ld")&&q("#aN"));
   var st=0,msg="";
   if(vo){
