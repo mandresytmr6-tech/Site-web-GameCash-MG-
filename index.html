@@ -7498,10 +7498,11 @@ VW.avis=async function(el){
    '<div class="xc" style="margin-bottom:14px"><h3>Lien Trustpilot</h3><p style="margin:0 0 8px;color:var(--m);font-size:.88rem;line-height:1.5">Ce lien s’affiche dans « Donner mon avis » côté client. Laissez le champ vide pour masquer la carte Trustpilot.</p><div class="xfm" style="grid-template-columns:1fr"><label>Adresse de votre page Trustpilot<input id="rvTp" type="url" inputmode="url" maxlength="300" placeholder="https://fr.trustpilot.com/review/votre-site" value="'+esc(RVA.tp)+'"></label></div><div class="xbar"><button class="xb" data-a="rv_tp">Enregistrer</button></div></div>'+
    '<div class="anf" role="tablist" aria-label="Filtrer les avis">'+[["all","Tous"],["vis","Visibles"],["off","Masqués"]].map(function(k){return'<button type="button" role="tab" aria-selected="'+(F===k[0])+'" class="'+(F===k[0]?"on":"")+'" data-a="rv_f" data-i="'+k[0]+'">'+k[1]+' <em>'+n[k[0]]+'</em></button>'}).join("")+'</div>'+
    table(["Client","Note","Avis","Date","État","Actions"],rows.map(function(r){
-    return'<tr><td><b>'+esc(r.official?"GameCash MG":r.name)+'</b>'+(r.official?" "+pill(["Officiel","i"]):"")+mtB(r.matricule)+'</td><td style="white-space:nowrap">'+rvBar(r.rating,"sm")+'</td><td style="min-width:240px;white-space:normal;line-height:1.45">'+esc(r.body)+'</td><td>'+fd(r.created_at)+'</td><td>'+pill(r.hidden?["Masqué","w"]:["Visible","g"])+'</td><td style="white-space:nowrap"><button class="xb m s" data-a="rv_h" data-i="'+esc(r.id)+'">'+(r.hidden?"Afficher":"Masquer")+'</button> <button class="xb m d" data-a="rv_d" data-i="'+esc(r.id)+'">Supprimer</button></td></tr>'}))};
+    return'<tr><td><b>'+esc(r.official?"GameCash MG":r.name)+'</b>'+(r.official?" "+pill(["Officiel","i"]):"")+mtB(r.matricule)+'</td><td style="white-space:nowrap">'+rvBar(r.rating,"sm")+'</td><td style="min-width:240px;white-space:normal;line-height:1.45">'+esc(r.body)+'</td><td>'+fd(r.created_at)+'</td><td>'+pill(r.hidden?["Masqué","w"]:["Visible","g"])+(r.official?"":" "+pill(r.verified?["Vérifié","i"]:["Non vérifié","w"]))+'</td><td style="white-space:nowrap">'+(r.official?"":'<button class="xb m s" data-a="rv_v" data-i="'+esc(r.id)+'">'+(r.verified?"Retirer « Vérifié »":"Marquer vérifié")+'</button> ')+'<button class="xb m s" data-a="rv_h" data-i="'+esc(r.id)+'">'+(r.hidden?"Afficher":"Masquer")+'</button> <button class="xb m d" data-a="rv_d" data-i="'+esc(r.id)+'">Supprimer</button></td></tr>'}))};
 A.addEventListener("click",function(e){var b=e.target.closest("[data-a^='rv_']");if(!b)return;var a=b.dataset.a,i=b.dataset.i;
   if(a==="rv_f"){RVA.f=i;VW.avis(g("xv"))}
   else if(a==="rv_tp")act(async function(){var v=(g("rvTp").value||"").trim();if(v&&!/^https:\/\/[^\s]+$/i.test(v))throw new Error("Saisissez une adresse complète commençant par https://");rq(await sb.from("settings").upsert({key:"trustpilot_url",value:v}));RVA.tp=v;note(v?"Lien Trustpilot enregistré":"Lien Trustpilot retiré")});
+  else if(a==="rv_v"){var vr=RVA.list.filter(function(x){return x.id===i})[0];if(!vr)return;act(async function(){rq(await sb.rpc("review_admin_verify",{p_id:i,p_verified:!vr.verified}));note(vr.verified?"Mention « Vérifié » retirée":"Avis marqué « Vérifié »");VW.avis(g("xv"))})}
   else if(a==="rv_h"){var r=RVA.list.filter(function(x){return x.id===i})[0];if(!r)return;act(async function(){rq(await sb.rpc("review_admin_hide",{p_id:i,p_hide:!r.hidden}));note(r.hidden?"Avis de nouveau visible":"Avis masqué");VW.avis(g("xv"))})}
   else if(a==="rv_d"){var d=RVA.list.filter(function(x){return x.id===i})[0];if(!d)return;
    gcAsk({title:"Supprimer cet avis ?",text:"L’avis de « "+(d.official?"GameCash MG":d.name)+" » sera supprimé définitivement. Pour le retirer sans le perdre, utilisez « Masquer ».",ok:"Supprimer",busy:"Suppression…",done:"Supprimé",danger:true,dark:!A.classList.contains("lt"),run:function(){return Promise.resolve(sb.rpc("review_admin_delete",{p_id:i})).then(function(r2){if(r2.error)throw r2.error;note("Avis supprimé");VW.avis(g("xv"))})}})}
@@ -8512,7 +8513,7 @@ function avHtml(u){var ini=esc(u.n.charAt(0).toUpperCase()+(u.n.split(" ")[1]||"
 document.addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG"||!t.dataset||t.dataset.ini==null||!t.parentNode)return;t.replaceWith(document.createTextNode(t.dataset.ini))},true);
 function syncDn(v){$$(".dn button").forEach(function(b){b.classList.toggle("on",b.dataset.go===(v==="game"?"cats":v==="order"?"history":v))})}
 /* ===== Avis clients : Mon compte > Donner mon avis (Supabase : review_feed, review_submit, review_delete) ===== */
-var RV={uid:null,ok:false,ld:false,err:"",avg:0,n:0,dist:{},tp:"",mine:null,items:[],more:false,mb:false,rate:0,draft:"",edit:false,busy:false,id:null,idb:false};
+var RV={uid:null,ok:false,ld:false,err:"",avg:0,n:0,dist:{},tp:"",mn:0,eid:null,showNew:null,items:[],more:false,mb:false,rate:0,draft:"",edit:false,busy:false,id:null,idb:false};
 var RVL=["","Très insatisfait","Peu satisfait","Correct","Satisfait","Excellent"];
 var RV_LOGO="https://i.postimg.cc/0563LCG5/1000002078-removebg-preview.png";
 var RV_STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.4l6.4-.9z"/></svg>';
@@ -8530,7 +8531,6 @@ function rvAv(it){
  if(it.anon)return'<span class="rva an">'+RV_USER+'</span>';
  var nm=it.name||"Client",hu=rvHue(nm);
  return'<span class="rva" style="background:hsl('+hu+' 70% 92%);color:hsl('+hu+' 60% 32%)">'+esc(rvIni(nm))+(/^https:\/\//.test(it.avatar||"")?'<img src="'+esc(it.avatar)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">':"")+'</span>'}
-function rvSub(){return RV.mine?"Votre avis : "+RV.mine.rating+" sur 5 · vous pouvez le modifier":"Notez GameCash MG et partagez votre expérience"}
 var RV_SEAL='<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#1877F2" d="M12 1.2L14.2 2.5L16.7 2.1L18 4.3L20.3 5.3L20.2 7.8L22 9.7L21.1 12L22 14.3L20.2 16.2L20.3 18.7L18 19.7L16.7 21.9L14.2 21.5L12 22.8L9.8 21.5L7.3 21.9L6 19.7L3.7 18.7L3.8 16.2L2 14.3L2.9 12L2 9.7L3.8 7.8L3.7 5.3L6 4.3L7.3 2.1L9.8 2.5Z"/><path d="M7.4 12.1L10.5 15.2L16.7 8.9" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function rvVf(){return '<div class="rvvf" role="img" aria-label="Compte vérifié"><span class="rvvs">'+RV_SEAL+'</span></div>'}
 function rvSum(){var n=RV.n,tot=Math.max(1,n);
@@ -8540,33 +8540,38 @@ function rvIdent(){var i=RV.id;if(!i)return"";
  if(i.official)return'<p class="rvon">Votre avis sera publié sous le nom <b>GameCash MG</b>, avec le badge de compte officiel.</p>';
  var re=!!i.can_real;
  return'<div class="rvid"><small>Votre avis sera affiché sous :</small><div class="rvseg"><button type="button" class="'+(i.mode==="real"?"on":"")+'" data-rv="id" data-m="real"'+(re?"":" disabled")+'><b>Mon nom</b><span>'+esc(re?i.real:"Nom non renseigné")+'</span></button><button type="button" class="'+(i.mode!=="real"?"on":"")+'" data-rv="id" data-m="pseudo"><b>Anonyme</b><span>'+esc(i.handle||"User")+'</span></button></div><small class="rvhint">Ce choix s’applique aussi à vos commentaires dans la Communauté.</small></div>'}
-function rvForm(){var r=RV.rate,len=(RV.draft||"").trim().length;
- return'<div class="panel axp rvc" id="rvForm"><div class="ah"><h3>'+(RV.edit?"Modifier mon avis":"Donnez votre avis")+'</h3><p>Votre retour aide les autres joueurs à commander en confiance et nous permet de nous améliorer.</p></div>'+
+var RV_PEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+var RV_TRASH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></svg>';
+var RV_OK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+function rvForm(ed){var r=RV.rate,len=(RV.draft||"").trim().length;
+ return'<div class="panel axp rvc" id="rvForm"><div class="ah"><h3>'+(ed?"Modifier mon avis":"Donnez votre avis")+'</h3><p>'+(ed?"Si l’avis était vérifié, il devra être vérifié de nouveau après modification.":"Votre retour aide les autres joueurs à commander en confiance et nous permet de nous améliorer.")+'</p></div>'+
  '<div class="rvpk" role="radiogroup" aria-label="Votre note">'+[1,2,3,4,5].map(function(i){return'<button type="button" class="rvk'+(i<=r?" on":"")+'" data-rv="star" data-n="'+i+'" role="radio" aria-checked="'+(i===r)+'" aria-label="'+i+' étoile'+(i>1?"s":"")+'">'+RV_STAR+'</button>'}).join("")+'</div><p class="rvlb" id="rvLb">'+(r?RVL[r]:"Touchez une étoile pour noter")+'</p>'+
- rvIdent()+
+ (ed?"":rvIdent())+
  '<textarea id="rvT" class="rvt" maxlength="600" rows="4" placeholder="Partagez votre expérience (10 caractères minimum)…" aria-label="Votre avis">'+esc(RV.draft)+'</textarea><div class="rvm"><small id="rvC" class="'+(len>=10?"ok":"")+'">'+len+' / 600</small></div>'+
- (RV.edit?'<div class="rvact"><button type="button" class="btn sec" data-rv="cancel"><span>Annuler</span></button><button type="button" class="btn" id="rvGo" data-rv="send"><span>Enregistrer</span></button></div>':'<button type="button" class="btn full" id="rvGo" data-rv="send"><span>Publier mon avis</span></button>')+'</div>'}
-function rvMine(){var m=RV.mine;
- return'<div class="panel axp rvc"><div class="ah"><h3>Votre avis</h3><p>Publié le '+rvDate(m.created_at)+'. Merci pour votre confiance.</p></div><div class="rvmr">'+rvBar(m.rating,"lg")+'</div><p class="rvb">'+esc(m.body).replace(/\n/g,"<br>")+'</p>'+
- (m.hidden?'<p class="rvwarn">Votre avis est momentanément masqué par notre équipe de modération : les autres clients ne le voient pas.</p>':"")+
- '<div class="rvact"><button type="button" class="btn sec" data-rv="edit"><span>Modifier</span></button><button type="button" class="btn sec dg" data-rv="del"><span>Supprimer</span></button></div></div>'}
+ ((ed||RV.mn>0)?'<div class="rvact"><button type="button" class="btn sec" data-rv="'+(ed?"cancel":"cancelnew")+'"><span>Annuler</span></button><button type="button" class="btn" id="rvGo" data-rv="send"><span>'+(ed?"Enregistrer":"Publier")+'</span></button></div>':'<button type="button" class="btn full" id="rvGo" data-rv="send"><span>Publier mon avis</span></button>')+'</div>'}
+function rvNewBtn(){return'<button type="button" class="btn sec full rvnw" data-rv="new"><span>'+RV_PEN+'Écrire un nouvel avis</span></button>'}
+function rvBadge(it){if(it.official)return"";return it.verified?'<span class="rvck ok">'+RV_OK+'Vérifié</span>':'<span class="rvck">Non vérifié</span>'}
 function rvTp(){var u=RV.tp;if(!/^https:\/\/[^\s]+$/i.test(u||""))return"";
  return'<div class="panel axp rvtp"><span class="rvtpi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.2 6.1 20.2l1.2-6.6L2.5 9l6.6-.9z"/></svg></span><div class="rvtpt"><b>Nos avis sur Trustpilot</b><small>Consultez-les ou laissez le vôtre.</small></div><a class="rvop" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+RV_EXT+'<span>Ouvrir</span></a></div>'}
-function rvItem(it){var nm=it.official?"GameCash MG":(it.name||"Client");
- return'<article class="panel axp rvi'+(it.official?" off":"")+'"><div class="rvh">'+rvAv(it)+'<div class="rvw"><b class="rvn"><span>'+esc(nm)+'</span>'+(it.official?RV_VER:"")+(it.mine?'<em class="rvme">Vous</em>':"")+'</b>'+rvBar(it.rating,"sm")+'</div><time class="rvdt" datetime="'+esc(it.created_at)+'">'+rvDate(it.created_at)+'</time></div><p class="rvb">'+esc(it.body).replace(/\n/g,"<br>")+'</p></article>'}
+function rvItem(it){if(RV.eid&&RV.eid===it.id)return rvForm(true);var nm=it.official?"GameCash MG":(it.name||"Client");
+ var act=it.mine?'<span class="rvtl"><button type="button" class="rvic" data-rv="edit" data-id="'+esc(it.id)+'" aria-label="Modifier mon avis" title="Modifier">'+RV_PEN+'</button><button type="button" class="rvic dg" data-rv="del" data-id="'+esc(it.id)+'" aria-label="Supprimer mon avis" title="Supprimer">'+RV_TRASH+'</button></span>':"";
+ return'<article class="panel axp rvi'+(it.official?" off":"")+(it.mine?" mn":"")+'"><div class="rvh">'+rvAv(it)+'<div class="rvw"><b class="rvn"><span>'+esc(nm)+'</span>'+(it.official?RV_VER:"")+(it.mine?'<em class="rvme">Vous</em>':"")+'</b><div class="rvsb">'+rvBar(it.rating,"sm")+rvBadge(it)+'</div></div><div class="rvdr"><time class="rvdt" datetime="'+esc(it.created_at)+'">'+rvDate(it.created_at)+'</time>'+act+'</div></div><p class="rvb">'+esc(it.body).replace(/\n/g,"<br>")+'</p>'+
+ (it.mine&&it.hidden?'<p class="rvwarn">Cet avis est momentanément masqué par notre équipe de modération : les autres clients ne le voient pas.</p>':"")+'</article>'}
 function rvPanel(u){
  if(!RV.ok)return RV.err?'<div class="panel axp rvc"><div class="ah"><h3>Avis momentanément indisponibles</h3><p>'+esc(RV.err)+'</p></div><button type="button" class="btn sec full" data-rv="retry"><span>Réessayer</span></button></div>':'<div class="rvwt" aria-busy="true"></div>';
- return rvSum()+((RV.mine&&!RV.edit)?rvMine():rvForm())+rvTp()+
+ var L=RV.items.filter(function(x){return x.mine}).concat(RV.items.filter(function(x){return !x.mine}));
+ var showForm=!RV.eid&&(RV.showNew===true||RV.mn===0);
+ return rvSum()+(showForm?rvForm(false):(RV.eid?"":rvNewBtn()))+rvTp()+
   '<h4 class="axs rvh4">Ce que disent nos clients</h4>'+
-  (RV.items.length?RV.items.map(rvItem).join("")+(RV.more?'<button type="button" class="btn sec full" data-rv="more"'+(RV.mb?" disabled":"")+'><span>Afficher plus d’avis</span></button>':""):'<div class="panel axp rvem"><b>Aucun avis pour le moment</b><p>Soyez le premier à partager votre expérience avec GameCash MG.</p></div>')}
+  (L.length?L.map(rvItem).join("")+(RV.more?'<button type="button" class="btn sec full" data-rv="more"'+(RV.mb?" disabled":"")+'><span>Afficher plus d’avis</span></button>':""):'<div class="panel axp rvem"><b>Aucun avis pour le moment</b><p>Soyez le premier à partager votre expérience avec GameCash MG.</p></div>')}
 async function rvLoad(more){
  if(!sb||!curUid)return;if(RV.ld&&!more)return;var u0=curUid;RV.ld=true;if(more)RV.mb=true;
  try{var bf=more&&RV.items.length?RV.items[RV.items.length-1].created_at:null,r=await sb.rpc("review_feed",{p_limit:20,p_before:bf});if(r.error)throw r.error;var d=r.data||{};if(u0!==curUid)return;
-  var it=d.items||[];RV.avg=+d.avg||0;RV.n=+d.count||0;RV.dist=d.dist||{};RV.tp=d.trustpilot||"";RV.mine=d.mine||null;RV.items=more?RV.items.concat(it):it;RV.more=it.length>=20;RV.ok=true;RV.err=""}
+  var it=d.items||[];RV.avg=+d.avg||0;RV.n=+d.count||0;RV.dist=d.dist||{};RV.tp=d.trustpilot||"";RV.mn=+d.mine_n||0;RV.items=more?RV.items.concat(it):it;RV.more=it.length>=20;RV.ok=true;RV.err=""}
  catch(e){if(u0===curUid&&!RV.ok)RV.err=rvErr(e);else if(u0===curUid)toast(rvErr(e),"red")}
  RV.ld=false;RV.mb=false;rvPoke()}
 function rvIdLoad(){if(!sb||!curUid||RV.idb)return;RV.idb=true;var u0=curUid;sb.rpc("ann_identity_get").then(function(r){if(r.error)throw r.error;if(u0===curUid){RV.id=r.data;rvPoke()}}).catch(function(){}).then(function(){RV.idb=false})}
-function rvMount(){if(!curUid)return;if(RV.uid!==curUid){RV={uid:curUid,ok:false,ld:false,err:"",avg:0,n:0,dist:{},tp:"",mine:null,items:[],more:false,mb:false,rate:0,draft:"",edit:false,busy:false,id:null,idb:false}}
+function rvMount(){if(!curUid)return;if(RV.uid!==curUid){RV={uid:curUid,ok:false,ld:false,err:"",avg:0,n:0,dist:{},tp:"",mn:0,eid:null,showNew:null,items:[],more:false,mb:false,rate:0,draft:"",edit:false,busy:false,id:null,idb:false}}
  if(!RV.ok&&!RV.ld)rvLoad();if(!RV.id)rvIdLoad()}
 function rvPoke(){try{if(window.gcAcctOn&&window.gcAcctOn()){window.gcAcRefresh();rvSync()}}catch(e){}}
 function rvPaint(){var f=$("#rvForm");if(!f)return;$$(".rvk",f).forEach(function(b){var n=+b.dataset.n;b.classList.toggle("on",n<=RV.rate);b.setAttribute("aria-checked",n===RV.rate?"true":"false")});var l=$("#rvLb");if(l)l.textContent=RV.rate?RVL[RV.rate]:"Touchez une étoile pour noter";var c=$("#rvC"),n=(RV.draft||"").trim().length;if(c){c.textContent=n+" / 600";c.classList.toggle("ok",n>=10)}}
@@ -8576,16 +8581,18 @@ function rvSend(t){
  if(RV.busy)return;var body=(RV.draft||"").trim();
  if(!RV.rate){toast("Choisissez une note de 1 à 5 étoiles.","red");return}
  if(body.length<10){toast("Votre avis doit contenir au moins 10 caractères.","red");return}
- RV.busy=true;var was=!!RV.mine,done=swr(t,was?"Enregistrement…":"Publication…");
- sb.rpc("review_submit",{p_rating:RV.rate,p_body:body}).then(function(r){if(r.error)throw r.error;RV.mine=r.data;RV.edit=false;RV.draft="";RV.rate=0;toast(was?"Votre avis a été mis à jour.":"Merci ! Votre avis a été publié.");return rvLoad()}).catch(function(e){toast(rvErr(e),"red")}).then(function(){RV.busy=false;if(done)done();rvRender()})}
-function rvDel(){
- gcAsk({title:"Supprimer votre avis ?",text:"Votre avis sera retiré définitivement. Vous pourrez en publier un nouveau à tout moment.",ok:"Supprimer",busy:"Suppression…",done:"Supprimé",danger:true,dark:document.documentElement.getAttribute("data-theme")==="dark",run:function(){return sb.rpc("review_delete").then(function(r){if(r.error)throw r.error;RV.mine=null;RV.edit=false;RV.rate=0;RV.draft="";toast("Votre avis a été supprimé.");return rvLoad()}).then(function(){rvRender()})}})}
+ RV.busy=true;var was=!!RV.eid,pid=RV.eid||null,done=swr(t,was?"Enregistrement…":"Publication…");
+ sb.rpc("review_submit",{p_rating:RV.rate,p_body:body,p_id:pid}).then(function(r){if(r.error)throw r.error;RV.eid=null;RV.showNew=false;RV.mn=Math.max(RV.mn,1);RV.draft="";RV.rate=0;toast(was?"Votre avis a été mis à jour.":"Merci ! Votre avis a été publié.");return rvLoad()}).catch(function(e){toast(rvErr(e),"red")}).then(function(){RV.busy=false;if(done)done();rvRender();if(!was){try{var h=$(".rvh4");if(h)h.scrollIntoView({block:"start",behavior:"smooth"})}catch(e){}}})}
+function rvDel(id){
+ gcAsk({title:"Supprimer cet avis ?",text:"Cet avis sera retiré définitivement. Vous pourrez en publier un nouveau à tout moment.",ok:"Supprimer",busy:"Suppression…",done:"Supprimé",danger:true,dark:document.documentElement.getAttribute("data-theme")==="dark",run:function(){return sb.rpc("review_delete",{p_id:id}).then(function(r){if(r.error)throw r.error;if(RV.eid===id){RV.eid=null;RV.rate=0;RV.draft=""}toast("Votre avis a été supprimé.");return rvLoad()}).then(function(){rvRender()})}})}
 document.addEventListener("click",function(e){var t=e.target.closest?e.target.closest("[data-rv]"):null;if(!t||!acct.contains(t))return;var a=t.dataset.rv;
  if(a==="star"){RV.rate=+t.dataset.n||0;rvPaint()}
  else if(a==="send")rvSend(t);
- else if(a==="edit"){if(!RV.mine)return;RV.edit=true;RV.rate=RV.mine.rating;RV.draft=RV.mine.body;rvRender()}
- else if(a==="cancel"){RV.edit=false;RV.rate=0;RV.draft="";rvRender()}
- else if(a==="del")rvDel();
+ else if(a==="edit"){var it=RV.items.filter(function(x){return x.id===t.dataset.id})[0];if(!it||!it.mine)return;RV.eid=it.id;RV.rate=it.rating;RV.draft=it.body;rvRender()}
+ else if(a==="cancel"){RV.eid=null;RV.rate=0;RV.draft="";rvRender()}
+ else if(a==="new"){RV.showNew=true;RV.eid=null;RV.rate=0;RV.draft="";rvRender();try{var f=$("#rvT");if(f)f.focus()}catch(e){}}
+ else if(a==="cancelnew"){RV.showNew=false;RV.rate=0;RV.draft="";rvRender()}
+ else if(a==="del")rvDel(t.dataset.id);
  else if(a==="more"){if(!RV.mb)rvLoad(true)}
  else if(a==="retry"){RV.err="";RV.ok=false;rvLoad();rvRender()}
  else if(a==="id"){var m=t.dataset.m;if(!RV.id||t.disabled||RV.id.mode===m)return;var pm=RV.id.mode;RV.id.mode=m;
@@ -13967,6 +13974,44 @@ try{
   var ab=document.getElementById("accBox");if(ab)new MutationObserver(scan).observe(ab,{subtree:true,childList:true,attributes:true,attributeFilter:["class"]});
   var vf=document.getElementById("vfy");if(vf)new MutationObserver(scan).observe(vf,{subtree:true,childList:true,attributes:true,attributeFilter:["class"],characterData:true});
 }catch(e){}
+})();
+</script>
+
+<style id="gc-v10">
+/* ===== Avis : avis multiples, icônes discrètes, badge Vérifié / Non vérifié ===== */
+.rvdr{flex:none;align-self:flex-start;display:grid;justify-items:end;gap:6px}
+.rvtl{display:inline-flex;gap:4px}
+.rvic{width:32px;height:32px;border-radius:10px;border:0;display:grid;place-items:center;background:var(--pri2);color:var(--pri);cursor:pointer}
+.rvic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rvic.dg{background:rgba(239,68,68,.12);color:#dc2626}
+.rvic:active{transform:scale(.9)}
+.rvi.mn{border-color:color-mix(in srgb,var(--pri) 35%,var(--bd))}
+.rvsb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rvck{display:inline-flex;align-items:center;gap:3px;padding:1px 8px 1px 6px;border-radius:99px;font-size:.7rem;font-weight:700;line-height:1.5;background:color-mix(in srgb,var(--tx) 7%,transparent);color:var(--mut)}
+.rvck svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rvck.ok{background:rgba(22,163,74,.14);color:#15803d}
+:root[data-theme="dark"] .rvck.ok{background:rgba(34,197,94,.18);color:#4ade80}
+.rvnw span{display:inline-flex;align-items:center;gap:8px}
+.rvnw svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* ===== Chat plein écran : bouton rond masqué + fond neutre derrière le clavier ===== */
+body.sc-fullm .scfab,body.sc-open:has(#scw.full) .scfab{display:none!important}
+body.sc-fullm{overflow:hidden}
+body.sc-fullm::before{content:"";position:fixed;inset:0;z-index:79;background:var(--bg,#f5f7fb)}
+</style>
+<script>
+(function(){
+ var w=document.getElementById("scw");if(!w)return;
+ function isFull(){return w.classList.contains("full")&&!w.hidden}
+ function sync(){document.body.classList.toggle("sc-fullm",isFull())}
+ function fx(){sync();if(!isFull())return;var vv=window.visualViewport;if(!vv)return;
+  w.style.setProperty("--vvt",Math.max(0,vv.offsetTop)+"px");w.style.setProperty("--vvh",Math.round(vv.height)+"px");
+  if(window.scrollY)window.scrollTo(0,0)}
+ function later(){fx();[60,150,300,500,800,1200].forEach(function(t){setTimeout(fx,t)})}
+ try{new MutationObserver(sync).observe(w,{attributes:true,attributeFilter:["class","hidden"]})}catch(e){}
+ sync();
+ if(window.visualViewport){visualViewport.addEventListener("resize",fx);visualViewport.addEventListener("scroll",fx)}
+ window.addEventListener("resize",later);
+ w.addEventListener("focusin",later);w.addEventListener("focusout",later);
 })();
 </script>
 </body>
