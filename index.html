@@ -2744,7 +2744,7 @@ body.sc-kb .scfab{display:none!important}
 .sch{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;padding-top:calc(12px + env(safe-area-inset-top,0px));background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;flex:none}
 .sct{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 .sct b{font-size:1rem;font-weight:800;line-height:1.1}
-.scav{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid rgba(255,255,255,.9);display:block}
+.scav{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:#fff;border:0;display:block}
 .scav img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .scav.s{width:28px;height:28px;border:1px solid var(--bd,#e5e7eb);margin-bottom:2px}
 .scd{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#ef4444;border:2px solid #1d4ed8}
@@ -2800,7 +2800,7 @@ body.sc-kb .scfab{display:none!important}
 .scw.ai #aiPane{display:flex}
 .scw.ai #scMsgs,.scw.ai #scPrev,.scw.ai>.scf,.scw.ai #scDel,.scw.ai .scd{display:none!important}
 .scw.ai .sch{background:linear-gradient(135deg,#6d28d9,#2563eb)}
-.aiav{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#2563eb);display:grid;place-items:center;border:2px solid rgba(255,255,255,.9);color:#fff}
+.aiav{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#2563eb);display:grid;place-items:center;border:0;color:#fff}
 .aiav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .scw:not(.ai) .sch .scav.ia{display:none}.scw.ai .sch .scav:not(.ia){display:none}
 .aiw0{margin:0 auto;text-align:center;padding:10px 6px 14px;max-width:320px}
@@ -8463,7 +8463,7 @@ function mBadge(){var n=M.th.reduce(function(a,t){return a+(t.unread_admin||0)},
 async function mLoadTh(){M.th=rq(await sb.from("chat_threads").select("user_id,client_name,last_body,last_at,last_sender,unread_admin,created_at").order("last_at",{ascending:false}).limit(300));mBadge();xavLoad(M.th.map(function(t){return t.user_id})).then(function(ch){if(ch&&S.v==="msg"){mDrawList();if(M.cur&&g("mgc")&&g("mgc").querySelector(".mgh .mga")){var a=g("mgc").querySelector(".mgh .mga");a.innerHTML=xav(M.cur,mNm(M.cur))}}});
  if(M.cur&&!mTh(M.cur)){M.cur=null;var mg=g("mg");if(mg){mg.classList.remove("in");g("mgc").innerHTML='<div class="mgph">Cette conversation a été supprimée.</div>'}}if(S.v==="msg")mDrawList()}
 async function mStatus(){var r=await sb.from("support_status").select("online").eq("id",1).maybeSingle();M.on=!!(r.data&&r.data.online)}
-function mTog(){var b=g("mgTog");if(!b)return;b.className="mgsw "+(M.on?"on":"off");b.innerHTML="<i></i><span>"+(M.on?"En ligne":"Hors ligne")+"</span>"}
+function mTog(){var b=g("mgTog");if(!b)return;b.className="mgsw "+(M.on?"on":"off")+(M.busy?" bz":"");b.setAttribute("role","switch");b.setAttribute("aria-checked",M.on?"true":"false");b.setAttribute("aria-label","Statut du support : "+(M.on?"en ligne":"hors ligne"));b.disabled=!!M.busy;if(!b.querySelector(".mgswt"))b.innerHTML='<span class="mgswl"></span><span class="mgswt" aria-hidden="true"><i></i></span>';b.querySelector(".mgswl").textContent=M.on?"En ligne":"Hors ligne"}
 function mDrawList(){var l=g("mgl");if(!l)return;var q=M.q.trim().toLowerCase(),r=M.th.filter(function(t){return !q||(t.client_name||"").toLowerCase().indexOf(q)>-1});
  l.innerHTML=r.length?r.map(function(t){var u=t.unread_admin>0;return '<button class="mgi'+(t.user_id===M.cur?" on":"")+(u?" un":"")+'" data-m="th" data-i="'+esc(t.user_id)+'"><span class="mga">'+xav(t.user_id,t.client_name||"C")+'</span><span class="mgx"><b>'+esc(t.client_name||"Client")+'</b><small>'+(t.last_sender==="admin"?"Vous : ":"")+esc(t.last_body)+'</small></span><span class="mgr">'+mS(t.last_at)+(u?'<em>'+t.unread_admin+'</em>':"")+'</span></button>'}).join(""):'<p class="mgph">Aucune conversation.</p>'}
 function mSign(im){var p=im.dataset.p;if(M.sig[p]){im.src=M.sig[p];return}sb.storage.from("chat").createSignedUrl(p,3600).then(function(r){if(r.data&&r.data.signedUrl){M.sig[p]=r.data.signedUrl;if(im.isConnected)im.src=r.data.signedUrl}})}
@@ -8513,11 +8513,11 @@ function mEdit(p){var n=p&&p.new;if(!n||!n.id)return;var x=M.ms.filter(function(
 function mStop(){mTcStop();clearTimeout(M.tr);if(M.ch){try{sb.removeChannel(M.ch)}catch(e){}M.ch=null}}
 VW.msg=async function(el){M.q="";M.cur=null;
  el.innerHTML='<div class="mg" id="mg"><div class="mgs"><div><b>Statut du support</b><small>Les clients voient « Admin en ligne » ou « Admin hors ligne » dans le chat.</small></div><button class="mgsw off" id="mgTog" data-m="tog"></button></div><div class="mgb"><aside class="mgl0"><input id="mgQ" placeholder="Rechercher un client…" autocomplete="off"><div class="mgl" id="mgl"></div></aside><section class="mgc" id="mgc"><div class="mgph">Sélectionnez une conversation pour répondre.</div></section></div></div>';
- await Promise.all([mLoadTh(),mStatus()]);mTog();mDrawList()};
+ mTog();try{await Promise.all([mLoadTh(),mStatus()])}catch(e){}mTog();mDrawList()};
 A.addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(!b)return;var a=b.dataset.m;
  if(a==="th")act(function(){return mOpen(b.dataset.i)});
  else if(a==="back"){mTcSend("typing",{on:false});M.cur=null;g("mg").classList.remove("in");g("mgc").innerHTML='<div class="mgph">Sélectionnez une conversation pour répondre.</div>';mDrawList()}
- else if(a==="tog")act(async function(){var v=!M.on;rq(await sb.rpc("admin_set_support_online",{p_online:v}));M.on=v;mTog();note(v?"Support en ligne":"Support hors ligne");if(v&&window.Notification&&Notification.permission==="default")Notification.requestPermission()});
+ else if(a==="tog"){if(M.busy)return;var tv=!M.on,tp=M.on;M.busy=true;M.on=tv;mTog();act(async function(){try{rq(await sb.rpc("admin_set_support_online",{p_online:tv}));note(tv?"Support en ligne":"Support hors ligne");if(tv&&window.Notification&&Notification.permission==="default")Notification.requestPermission()}catch(e){M.on=tp;throw e}finally{M.busy=false;mTog()}})}
  else if(a==="send")act(mSend);
  else if(a==="att"){var f=g("mgFile");if(f)f.click()}
  else if(a==="pvx"){M.pend=null;mPv()}
@@ -9290,15 +9290,14 @@ function acx(){try{if(!typAC){var C=window.AudioContext||window.webkitAudioConte
 function tone(f1,f2,dur,vol,type,delay){var c=acx();if(!c||c.state!=="running")return;try{var t0=c.currentTime+(delay||0),o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f1,t0);if(f2&&f2!==f1)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.008);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+dur+.03)}catch(e){}}
 function typNode(){var d=document.createElement("div");d.className="scr ad sctyp";d.setAttribute("aria-label","Le Support écrit un message");d.innerHTML='<span class="scav s"><img src="'+LOGO+'" alt=""></span><div class="scbb"><span class="sctd" aria-hidden="true"><i></i><i></i><i></i></span></div>';return d}
 function typHide(){clearTimeout(typT);typOn=false;typN=0;try{lpLoop("adm",false)}catch(e){}var n=ml.querySelector(".sctyp");if(n)n.remove()}
-function typShow(){if(!typOn){typOn=true;var near=ml.scrollHeight-ml.scrollTop-ml.clientHeight<170;ml.appendChild(typNode());if(near)ml.scrollTop=ml.scrollHeight}try{lpLoop("adm",true)}catch(e){}clearTimeout(typT);typT=setTimeout(typHide,3200)}
+function typShow(){if(!typOn){typOn=true;var near=ml.scrollHeight-ml.scrollTop-ml.clientHeight<170;ml.appendChild(typNode());if(near)ml.scrollTop=ml.scrollHeight}try{lpLoop("adm",true)}catch(e){}clearTimeout(typT);typT=setTimeout(typHide,4500)}
 /* son d'écriture : douce petite mélodie en boucle (façon Messenger) tant que quelqu'un écrit ; s'arrête dès qu'il arrête.
    Plus aucun son par lettre ou par chiffre. */
 var lpT=null,lpS={},lpK=0,LPN=[587,659,784,0,659,784,880,0];
 function lpOn(){return !!(lpS.adm||lpS.ai)}
-function lpPlay(){if(!isOpen||document.hidden||!sndOk())return;var ai=w.classList.contains("ai");if(!((lpS.adm&&!ai)||(lpS.ai&&ai)))return;
- var f=LPN[lpK++%LPN.length];if(!f)return;tone(f,f*1.16,.24,.045,"sine",0);tone(f*2,f*2.1,.14,.012,"sine",.01)}
+function lpPlay(){/* plus aucun son pendant l'écriture : seuls les trois points s'affichent */}
 function lpStop(){clearInterval(lpT);lpT=null}
-function lpLoop(src,on){lpS[src]=!!on;if(lpOn()){if(!lpT){lpK=0;lpPlay();lpT=setInterval(function(){if(!lpOn()||!isOpen){lpStop();return}lpPlay()},340)}}else lpStop()}
+function lpLoop(src,on){lpS[src]=!!on;lpStop()}
 window.gcTypeLoop=lpLoop;
 function onTyp(p){var d=p&&p.payload;if(!d||!uid)return;if(d.on===false){typHide();return}typShow()}
 function onSeen(){if(!uAd)return;uAd=0;render(false)}
@@ -9313,7 +9312,7 @@ function render(stick){
  if(!msgs.length)h='<div class="sce"><span class="scav"><img src="'+LOGO+'" alt=""></span><b>Bonjour, comment pouvons-nous vous aider ?</b><p>Écrivez votre message, un conseiller vous répond dès que possible. Pour une commande, indiquez son numéro (GC…).</p></div>';
  msgs.forEach(function(m){var d=dy(m.created_at),me=m.sender==="client";if(d!==last){h+='<div class="scdy"><span>'+d+'</span></div>';last=d}
   var nw=seen[m.id]?"":" new";seen[m.id]=1;h+='<div class="scr '+(me?"me":"ad")+nw+'" data-id="'+esc(String(m.id))+'">'+(me?"":'<span class="scav s"><img src="'+LOGO+'" alt=""></span>')+'<div class="scbb">'+(m.image_path?'<img class="scim" data-p="'+esc(m.image_path)+'" alt="Photo" src="'+(sig[m.image_path]||PH)+'">':"")+(m.body?'<p>'+esc(m.body)+'</p>':"")+(me?'<small class="sck'+tkc(m.id,un[m.id])+'" title="'+(un[m.id]?"Envoyé":"Vu par le Support")+'"><span>'+(m.edited_at?"modifié · ":"")+tm(m.created_at)+'</span>'+(un[m.id]?TK1:TK2)+'</small>':'<small>'+(m.edited_at?"modifié · ":"")+tm(m.created_at)+'</small>')+'</div></div>'});
- var near=ml.scrollHeight-ml.scrollTop-ml.clientHeight<140;ml.innerHTML=h;if(typOn)ml.appendChild(typNode());resolveImgs();if(stick||near)ml.scrollTop=ml.scrollHeight}
+ var near=ml.scrollHeight-ml.scrollTop-ml.clientHeight<140;ml.innerHTML=h;if(typOn){var tn0=typNode();tn0.classList.add("nox");ml.appendChild(tn0)}resolveImgs();if(stick||near)ml.scrollTop=ml.scrollHeight}
 function markRead(){if(!uid)return;if(unread>0){unread=0;badge();sb.rpc("chat_mark_read").then(function(){},function(){})}}
 function loadAd(){var u0=uid;if(!u0)return;sb.from("chat_threads").select("unread_admin").eq("user_id",u0).maybeSingle().then(function(r){if(uid!==u0||r.error||!r.data)return;var n=Number(r.data.unread_admin)||0;if(n!==uAd){uAd=n;render(false)}},function(){})}
 function adPoll(){clearInterval(adTm);adTm=setInterval(function(){if(uid&&isOpen&&!document.hidden)loadAd()},5000)}
@@ -14175,6 +14174,67 @@ html body #accBox .ga.auth>.gh .gx-pay small{color:rgba(255,255,255,.8)!importan
 @keyframes hflash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pri) 45%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
 .hv.hfl{animation:hflash 1.6s ease-out}
 @media(prefers-reduced-motion:reduce){.hv.hfl{animation:none}}
+</style>
+<style id="gc-final-v17">
+/* ===== v17 · animations des cartes (Accueil + Catégories) sans saut · interrupteur du support · « écrit… » ===== */
+
+/* 1) Accueil (téléphone / tablette) : la rangée ne défile que de gauche à droite, jamais en hauteur (plus de cartes qui montent/descendent) */
+@media(max-width:959px){
+ html body #v-home .row{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding-top:10px;padding-bottom:16px;margin-top:-6px;margin-bottom:-2px}
+}
+
+/* 2) Pas de « survol » collant sur écran tactile : le déplacement vers le haut n'existe qu'à la souris */
+html body .card:hover,html body .card.gm:hover{transform:none}
+@media(hover:hover) and (pointer:fine){
+ html body .card:hover,html body .card.gm:hover{transform:translateY(-6px)}
+ html body .card.so:hover{transform:none!important}
+}
+
+/* 3) Apparition douce des produits : même animation partout (Accueil, Catégories, page d'un jeu) */
+html body #v-home .row .card.rv,html body #g-cats .card.rv,html body #gBox .pg .pt.rv{opacity:0;transform:translateY(16px) scale(.97);will-change:opacity,transform}
+html body #v-home .row .card.rv.in,html body #g-cats .card.rv.in,html body #gBox .pg .pt.rv.in{opacity:1;transform:none;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)!important;transition-delay:var(--d,0s)!important}
+html body #v-home .row .card,html body #g-cats .card{animation:none!important}
+html body #v-home .row .card.sk,html body #g-cats .card.sk{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+ html body #v-home .row .card.rv,html body #g-cats .card.rv,html body #gBox .pg .pt.rv{opacity:1!important;transform:none!important;transition:none!important}
+}
+
+/* 4) Chat Support : trois points « écrit… » stables (pas de ré-animation à chaque rafraîchissement du chat) */
+.sctyp.nox{animation:none}
+
+/* 5) Admin › Messages › Statut du support : vrai interrupteur En ligne / Hors ligne */
+#adm .mgsw{display:inline-flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;min-height:42px;border-radius:99px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .25s,border-color .25s,color .25s,transform .12s}
+#adm .mgsw .mgswl{font-size:.86rem;line-height:1;min-width:5.1em;text-align:right}
+#adm .mgsw .mgswt{position:relative;display:block;width:48px;height:28px;border-radius:99px;background:var(--r);flex:none;transition:background .25s}
+#adm .mgsw .mgswt i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .28s cubic-bezier(.3,1.35,.5,1)}
+#adm .mgsw.on .mgswt{background:var(--a)}
+#adm .mgsw.on .mgswt i{transform:translateX(20px);background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+#adm .mgsw.bz{opacity:.7;cursor:progress}
+#adm .mgsw:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+@media(max-width:820px){#adm .mgsw{padding-left:12px;gap:8px}#adm .mgsw .mgswl{font-size:.8rem;min-width:4.6em}}
+@media(prefers-reduced-motion:reduce){#adm .mgsw .mgswt,#adm .mgsw .mgswt i{transition:none}}
+</style>
+<style id="gc-final-v18">
+/* ===== v18 · Produit épuisé : petit « Épuisé » incliné, propre, et produit totalement non cliquable ===== */
+html body .card.so,html body .pt.out{position:relative;overflow:hidden;pointer-events:none;cursor:not-allowed;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html body .card.so *,html body .pt.out *{pointer-events:none}
+html body .card.so:hover,html body .card.so:active{transform:none!important;box-shadow:var(--sh)!important}
+html body .card.so .go{opacity:.35}
+html body .card.so .cov{filter:grayscale(.9);opacity:.6}
+html body .pt.out .pim,html body .pt.out .cov{filter:grayscale(.9);opacity:.55}
+html body .card.so .disc.ou,html body .pt.out .otg{display:none}
+html body .card.so::after,html body #gBox .pg .pt.out::after,html body .pt.out::after{
+ content:"Épuisé";display:block;position:absolute;left:50%;top:50%;right:auto;width:auto;height:auto;
+ transform:translate(-50%,-50%) rotate(-12deg);
+ padding:5px 14px;border-radius:8px;background:#d0213f;color:#fff;
+ font-size:.76rem;font-weight:800;letter-spacing:.04em;text-transform:none;line-height:1;white-space:nowrap;text-align:center;
+ border:0;box-shadow:0 4px 12px rgba(208,33,63,.35);z-index:5;pointer-events:none}
+/* page d'un jeu : le texte se place sur la zone de l'image/titre de la ligne */
+html body #gBox .pg .pt.out::after{top:50%}
+@media(max-width:380px){html body .card.so::after,html body .pt.out::after{font-size:.72rem;padding:5px 12px}}
+/* page d'un jeu (cartes .gxt) : l'ancienne règle « sans tampon » masquait le texte, on le rétablit */
+html body #gBox .pg.gxg .pt.gxt.out{position:relative;overflow:hidden}
+html body #gBox .pg.gxg .pt.gxt.out::after{content:"Épuisé";display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);padding:5px 14px;border-radius:8px;background:#d0213f;color:#fff;font-size:.76rem;font-weight:800;letter-spacing:.04em;line-height:1;white-space:nowrap;border:0;box-shadow:0 4px 12px rgba(208,33,63,.35);z-index:5;pointer-events:none}
 </style>
 </body>
 </html>
