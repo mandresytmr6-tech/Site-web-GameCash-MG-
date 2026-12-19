@@ -5586,12 +5586,12 @@ function mergeDv(o,d){if(!d||!d.delivery)return false;var n=JSON.stringify(d.del
 var DVT={};
 function syncPay(){
  if(document.hidden)return;
- orders.filter(function(o){var k=o.st||"pending";return o.tk&&(k==="pending"||k==="accepted"||(k==="delivered"&&!DVT[o.id]&&!(o.dv&&o.dv.lines&&o.dv.lines.length)))}).forEach(function(o){
+ orders.filter(function(o){var k=o.st||"pending";return o.tk&&(k==="pending"||k==="accepted"||(k==="delivered"&&((current==="order"&&o.id===oid)||(!DVT[o.id]&&!(o.dv&&o.dv.lines&&o.dv.lines.length)))))}).forEach(function(o){
   var pend=(o.st||"pending")==="pending";if((o.st||"pending")==="delivered")DVT[o.id]=1;
   fetch((pend?FN+"/status":FD)+"?order="+encodeURIComponent(o.id)+"&t="+encodeURIComponent(o.tk),{headers:{apikey:SB_KEY}}).then(function(r){return r.json()}).then(function(d){
    if(!d||!d.status)return;
    var ch=false;
-   if(d.status!=="pending"&&d.status!==(o.st||"pending")){gcTrack("order_status",{order_id:o.id,status:d.status});gcSetStatus(o.id,d.status);ch=true}
+   if(d.status!==(o.st||"pending")){gcTrack("order_status",{order_id:o.id,status:d.status});gcSetStatus(o.id,d.status);ch=true}
    var t=orders.filter(function(x){return x.id===o.id})[0];
    if(t){if(pend){t.pu=d.paymentUrl||""}if(d.payStatus&&t.pst!==d.payStatus){gcTrack("payment_status",{order_id:o.id,status:d.payStatus});t.pst=d.payStatus;ch=true}if(d.acceptedAt){var va2=Date.parse(d.acceptedAt)||t.va;if(va2!==t.va){t.va=va2;ch=true}}if(d.deliveredAt){var dl2=Date.parse(d.deliveredAt)||t.dl;if(dl2!==t.dl){t.dl=dl2;ch=true}}if(mergeDv(t,d))ch=true;store.set("gc_orders",orders);
     if(ch){if(current==="history")renderHist(false);else if(current==="order")renderOrder(true)}}
@@ -5727,7 +5727,7 @@ function fillHist(anim){var e=$("#hL");if(!e)return;var all=myOrders(),list=hLis
   if(!list.length){h='<div class="hz"><span><svg><use href="#i-'+(hq.trim()?"search":"check")+'"/></svg></span><h4>'+(hq.trim()?"Aucun résultat":"Rien à afficher ici")+'</h4><p>'+(hq.trim()?"Aucune commande ne correspond à « "+esc(hq.trim())+" ». Essayez un numéro de commande ou le nom d’un jeu.":hf==="run"?"Aucune commande en cours pour le moment.":hf==="wait"?"Aucune commande en attente de paiement.":hf==="ref"?"Aucune livraison rejetée.":"Aucune commande n’a encore été livrée.")+'</p></div>'}
   else{var last="",shown=list.slice(0,hl);shown.forEach(function(o,ix){var g=grp(o);if(g!==last){h+='<div class="hg">'+g+'</div>';last=g}h+=oCard(o,ix)});
    if(list.length>hl)h+='<button type="button" class="hmore" data-hmore="1">Afficher plus</button>'}
-  e.classList.toggle("na",anim===false);e.innerHTML=h}
+  e.classList.toggle("na",anim===false);if(e.__h===h)return;e.__h=h;e.innerHTML=h}
 function renderHist(anim){
   var b=$("#hBox"),all=myOrders(),isD=function(o){return stat(o)[0]===3},
   nDone=all.filter(isD).length,nRef=all.filter(function(o){return stat(o)[0]===0}).length,nWait=all.filter(function(o){var q=payState(o);return q==="unpaid"}).length,nRun=all.length-nDone-nRef-nWait,
@@ -5741,6 +5741,7 @@ function renderHist(anim){
   if(all.length>=3)h+='<div class="hq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hQ" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Rechercher : n° de commande, jeu…" aria-label="Rechercher dans l’historique" value="'+esc(hq)+'"></div>';
   var ch=[["all","Toutes",all.length],["run","En cours",nRun],["done","Livrées",nDone]];if(nRef)ch.push(["ref","Rejetées",nRef]);if(nWait)ch.splice(1,0,["wait","En attente",nWait]);
   h+='<div class="chips">'+ch.map(function(c){return '<button data-hf="'+c[0]+'" class="'+(c[0]===hf?"on":"")+'">'+c[1]+'<em>'+c[2]+'</em></button>'}).join("")+'</div><div id="hL"></div>';
+  var hk=h.replace(/<em class="hlt"[^>]*>[^<]*<\/em>/,"");if(b.__hk===hk&&$("#hL")){fillHist(anim);return}b.__hk=hk;
   b.innerHTML=h;fillHist(anim);
   if(keepQ){var i=$("#hQ");if(i){i.focus();try{i.setSelectionRange(i.value.length,i.value.length)}catch(e){}}}
 }
@@ -5968,6 +5969,8 @@ document.addEventListener("click",function(e){
   var h=e.target.closest("[data-oid]");if(h)openOrder(h.dataset.oid);
 });
 document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.oid){e.preventDefault();openOrder(e.target.dataset.oid)}});
+(function(){var pd=null;document.addEventListener("pointerdown",function(e){var h=e.target.closest&&e.target.closest("[data-oid]");pd=h?{id:h.dataset.oid,x:e.clientX,y:e.clientY,t:Date.now()}:null},{passive:true,capture:true});
+document.addEventListener("click",function(e){var p=pd;pd=null;if(!p||Date.now()-p.t>900)return;var t=e.target;if(t.closest&&(t.closest("[data-oid]")||t.closest("button,a,input,select,textarea")))return;if(Math.abs(e.clientX-p.x)>12||Math.abs(e.clientY-p.y)>12)return;if(current==="history"||current==="account")openOrder(p.id)},true)})();
 /* game page */
 var gid=null,gcat=0,gmode="";
 function openGame(id,c,mode){
@@ -6291,7 +6294,7 @@ function payState(o){if(isExp(o))return"expired";var k=stat(o)[0];if(k===0)retur
 function stat(o){var k=o.st||"pending";return k==="delivered"?[3,"Livré"]:k==="accepted"?[2,"En cours"]:k==="refused"?[0,"Refusé"]:isExp(o)?[0,"Expiré"]:[1,pwLbl(o)]}
 function syncOrders(){var s=store.get("gc_orders",null);if(s&&s.length>=orders.length)orders=s}
 function paidOk(o){var k=stat(o)[0];return k===2||k===3}
-window.gcSetStatus=function(id,status){syncOrders();var o=orders.filter(function(x){return x.id===id})[0];if(!o||["pending","accepted","delivered","refused"].indexOf(status)<0)return false;o.st=status;if(status==="accepted"||status==="delivered")o.va=o.va||Date.now();if(status==="delivered")o.dl=Date.now();store.set("gc_orders",orders);if(current==="history")renderHist(false);else if(current==="order")renderOrder(true);return true};
+window.gcSetStatus=function(id,status){syncOrders();var o=orders.filter(function(x){return x.id===id})[0];if(!o||["pending","accepted","delivered","refused"].indexOf(status)<0)return false;o.st=status;if(status==="accepted"||status==="delivered")o.va=o.va||Date.now();if(status==="delivered")o.dl=o.dl||Date.now();else delete o.dl;if(status==="pending")delete o.va;store.set("gc_orders",orders);if(current==="history")renderHist(false);else if(current==="order")renderOrder(true);return true};
 window.addEventListener("storage",function(e){if(e.key==="gc_orders"){syncOrders();if(current==="history")renderHist(false);else if(current==="order")renderOrder(true)}});
 function shk(){var b=$("#aGo"),a=(b&&b.closest(".auth"))||$("#accBox .auth")||$(".auth");if(!a)return;a.classList.remove("shk");void a.offsetWidth;a.classList.add("shk");clearTimeout(a._sk);a._sk=setTimeout(function(){a.classList.remove("shk")},450)}
 function busy(fn){var g=$("#aGo");g.classList.add("ld");g.disabled=true;setTimeout(fn,700)}
