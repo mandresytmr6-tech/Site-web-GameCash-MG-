@@ -5735,7 +5735,7 @@ function renderHist(anim){
   if(hf==="ref"&&!nRef)hf="all";if(hf==="wait"&&!nWait)hf="all";
   var keepQ=document.activeElement&&document.activeElement.id==="hQ";
   b.classList.toggle("na",anim===false);
-  var h='<div class="hh"><div class="hhr"><h3>Historique</h3><span class="hlv" role="status" aria-label="Suivi en direct"><i></i>En direct<em class="hlt" id="hluT">· '+hluTxt()+'</em></span></div><p>'+(all.length?"Suivi en temps réel : paiement et livraison de toutes vos commandes, mis à jour tout seuls.":"Vos commandes apparaîtront ici dès la première, avec leur suivi en temps réel.")+'</p></div>';
+  var h='<div class="hh"><div class="hhr"><h3>Historique</h3>'+hluHtml()+'</div><p>'+(all.length?"Suivi en temps réel : paiement et livraison de toutes vos commandes, mis à jour tout seuls.":"Vos commandes apparaîtront ici dès la première, avec leur suivi en temps réel.")+'</p></div>';
   if(!all.length){b.innerHTML=h+'<div class="hz"><span><svg><use href="#i-clock"/></svg></span><h4>Aucune commande pour le moment</h4><p>Votre première commande apparaîtra ici, avec son suivi en temps réel.</p><button class="btn" data-go="cats">Découvrir les produits</button></div>';return}
   h+='<div class="hs hvst"><div><b>'+nDone+'</b><small>Livrées</small></div><div><b>'+nRun+'</b><small>En cours</small></div><div><b>'+ar(spent)+'</b><small>Total payé</small></div></div>';
   if(all.length>=3)h+='<div class="hq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hQ" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="Rechercher : n° de commande, jeu…" aria-label="Rechercher dans l’historique" value="'+esc(hq)+'"></div>';
@@ -6637,7 +6637,7 @@ function renderAcctView(u){
 function openAcct(u){renderAcctView(u)}
 function closeAcct(){if(!acct.classList.contains("on"))return;acct.__y=acct.scrollTop;acct.classList.remove("on");try{if(window.gcLibLock)window.gcLibLock(true)}catch(e){}if(!rec.classList.contains("on"))document.body.style.overflow=""}
 function swapAt(a){var u=curU();if(!u)return;atab=a;renderAcctView(u)}
-acct.addEventListener("click",function(e){var b=e.target.closest("button");if(b&&b.id==="acBack"){var u=curU();if(u&&acView()!=="menu"){atab="menu";renderAcctView(u)}else{closeAcct();go("home")}}});
+acct.addEventListener("click",function(e){var b=e.target.closest("button");if(b&&b.id==="acBack"){var u=curU();if(u&&acView()!=="menu"){var bl=$("#aBody");if(bl)bl.classList.add("axlv");setTimeout(function(){var u3=curU();if(!u3)return;atab="menu";renderAcctView(u3);axSwap()},110)}else{closeAcct();go("home")}}});
 P.forEach(function(p){if(p.l){var im=new Image();im.onload=function(){LGOK[p.l]=1};im.src=p.l}});
 renderHome();save();
 var h=location.hash.slice(1),H0=h;go(["home","cats","cart","ann"].indexOf(h)>-1?h:"home",true);
@@ -6754,8 +6754,17 @@ function applyOrdRow(w){var o=orders.filter(function(x){return x.id===w.id})[0],
  if(dl){if(o.dl!==dl){o.dl=dl;ch=true}}else if(o.dl&&w.status!=="delivered"){delete o.dl;ch=true}
  if(ch)HFL[w.id]=Date.now();return ch}
 function oRefresh(){HLU=Date.now();store.set("gc_orders",orders);if(current==="history"){if(!(document.activeElement&&document.activeElement.id==="hQ"))renderHist(false)}else if(current==="order")renderOrder(true)}
-function hluTxt(){var s=Math.max(0,Math.round((Date.now()-HLU)/1000));return s<5?"à l’instant":s<60?"il y a "+s+" s":s<3600?"il y a "+Math.floor(s/60)+" min":"il y a "+Math.floor(s/3600)+" h"}
-setInterval(function(){var e=document.getElementById("hluT");if(e)e.textContent="· "+hluTxt()},5000);
+/* « En direct » : reflète l'état réel de la connexion temps réel (plus de compteur qui repart à zéro) */
+var HCS="wait",HERR=false;
+function hluState(){if(navigator.onLine===false||HERR)return"off";return HCS}
+function hluLbl(){var k=hluState();return k==="off"?"Hors ligne":k==="wait"?"Connexion":"En direct"}
+function hluTxt(){var k=hluState(),s=Math.round((Date.now()-HLU)/1000);
+ if(k==="off")return"· dernière mise à jour à "+hm(HLU);
+ if(k==="wait")return"· en cours…";
+ return s>120?"· dernière mise à jour il y a "+Math.floor(s/60)+" min":"· à jour"}
+function hluHtml(){var k=hluState();return '<span class="hlv'+(k==="live"?"":" "+k)+'" id="hluV" role="status" aria-live="polite" aria-label="Suivi en direct"><i></i><b id="hluL">'+hluLbl()+'</b><em class="hlt" id="hluT">'+hluTxt()+'</em></span>'}
+function hluUi(){var v=document.getElementById("hluV");if(!v)return;var k=hluState();v.classList.toggle("off",k==="off");v.classList.toggle("wait",k==="wait");var l=document.getElementById("hluL"),t=document.getElementById("hluT");if(l&&l.textContent!==hluLbl())l.textContent=hluLbl();if(t){var x=hluTxt();if(t.textContent!==x)t.textContent=x}}
+setInterval(hluUi,5000);window.addEventListener("online",function(){HERR=false;hluUi();try{if(sess)syncSb()}catch(e){}});window.addEventListener("offline",hluUi);
 /* paiement expiré à l'heure pile : l'écran suit le temps même sans nouvel événement */
 var HSG="";setInterval(function(){if(document.hidden||(current!=="history"&&current!=="order"))return;var sg=myOrders().map(function(o){return o.id+stat(o)[0]+payState(o)}).join();if(HSG&&sg!==HSG){if(current==="history"){if(!(document.activeElement&&document.activeElement.id==="hQ"))renderHist(false)}else renderOrder(true)}HSG=sg},5000);
 var syncSbD=dbn(function(){syncSb()},1500);
@@ -6763,9 +6772,9 @@ function syncSb(){if(!sb||!users[0])return;sb.from("orders").select("id,status,p
  r.data.forEach(function(w){if(applyOrdRow(w))ch=true});
  /* commande supprimée côté admin : elle disparaît aussi de l'Historique */
  if(r.data.length){var ids={},old=Date.parse(r.data[r.data.length-1].created_at)||0,n0=orders.length;r.data.forEach(function(w){ids[w.id]=1});orders=orders.filter(function(o){return !(o.tk&&o.u===sess&&!ids[o.id]&&(r.data.length<100||(o.ts||0)>=old))});if(orders.length!==n0)ch=true}
- if(ch)oRefresh();else HLU=Date.now();
+ HERR=false;if(ch)oRefresh();else{HLU=Date.now();hluUi()}
  try{if(window.gcLibSync)window.gcLibSync()}catch(e){}
- if(acct.classList.contains("on"))acRefresh()}).catch(function(){ORD_OK=true;if(acct.classList.contains("on"))acRefresh()})}
+ if(acct.classList.contains("on"))acRefresh()}).catch(function(){ORD_OK=true;HERR=true;hluUi();if(acct.classList.contains("on"))acRefresh()})}
 gcLive("gc-sb",["profiles","orders"],syncSb);
 
 /* inscription : message général + compte à rebours quand la limite est atteinte (durée donnée par le serveur) */
@@ -6994,7 +7003,7 @@ function startUser(u){
   userCh=sb.channel("gc-user-"+u.id)
    .on("postgres_changes",{event:"*",schema:"public",table:"orders",filter:"user_id=eq."+u.id},function(p){var n=p&&p.new;if(p&&p.eventType!=="DELETE"&&n&&n.id){try{if(applyOrdRow(n))oRefresh()}catch(e){}}syncSbD()})
    .on("postgres_changes",{event:"UPDATE",schema:"public",table:"profiles",filter:"id=eq."+u.id},function(p){if(p&&p.new){applyRemoteProf(p.new,false);applyAcctProf(p.new);gpLoad(true)}})
-   .subscribe(function(st){if(st==="SUBSCRIBED"){if(userCh&&userCh.__s)syncSb();if(userCh)userCh.__s=1}});
+   .subscribe(function(st){HCS=st==="SUBSCRIBED"?"live":(st==="CLOSED"||st==="CHANNEL_ERROR"||st==="TIMED_OUT")?"off":"wait";if(HCS==="live")HERR=false;hluUi();if(st==="SUBSCRIBED"){if(userCh&&userCh.__s)syncSb();if(userCh)userCh.__s=1}});
   try{if(window.gcReportStart)window.gcReportStart(u.id)}catch(e){}
 }
 if(sb){
@@ -8599,7 +8608,7 @@ function rvItem(it){if(RV.eid&&RV.eid===it.id)return rvForm(true);var nm=it.offi
  return'<article class="panel axp rvi'+(it.official?" off":"")+(it.mine?" mn":"")+'"><div class="rvh">'+rvAv(it)+'<div class="rvw"><b class="rvn"><span>'+esc(nm)+'</span>'+(it.official?RV_VER:"")+(it.mine?'<em class="rvme">Vous</em>':"")+'</b><div class="rvsb">'+rvBar(it.rating,"sm")+rvBadge(it)+'</div></div><div class="rvdr"><time class="rvdt" datetime="'+esc(it.created_at)+'">'+rvDate(it.created_at)+'</time>'+act+'</div></div><p class="rvb">'+esc(it.body).replace(/\n/g,"<br>")+'</p>'+
  (it.mine&&it.hidden?'<p class="rvwarn">Cet avis est momentanément masqué par notre équipe de modération : les autres clients ne le voient pas.</p>':"")+'</article>'}
 function rvPanel(u){
- if(!RV.ok)return RV.err?'<div class="panel axp rvc"><div class="ah"><h3>Avis momentanément indisponibles</h3><p>'+esc(RV.err)+'</p></div><button type="button" class="btn sec full" data-rv="retry"><span>Réessayer</span></button></div>':'<div class="rvwt" aria-busy="true"></div>';
+ if(!RV.ok)return RV.err?'<div class="panel axp rvc"><div class="ah"><h3>Avis momentanément indisponibles</h3><p>'+esc(RV.err)+'</p></div><button type="button" class="btn sec full" data-rv="retry"><span>Réessayer</span></button></div>':'<div class="rvwt rvsk" aria-busy="true" role="status" aria-label="Chargement des avis"><div class="panel axp"><i class="sk" style="width:38%;height:14px"></i><i class="sk" style="width:55%;height:34px;margin-top:12px"></i><i class="sk" style="width:100%;height:8px;margin-top:16px"></i><i class="sk" style="width:100%;height:8px;margin-top:8px"></i><i class="sk" style="width:100%;height:8px;margin-top:8px"></i></div><div class="panel axp"><div class="skr"><i class="sk c"></i><div class="skc"><i class="sk" style="width:45%;height:13px"></i><i class="sk" style="width:30%;height:10px;margin-top:8px"></i></div></div><i class="sk" style="width:100%;height:11px;margin-top:14px"></i><i class="sk" style="width:82%;height:11px;margin-top:8px"></i></div><div class="panel axp"><div class="skr"><i class="sk c"></i><div class="skc"><i class="sk" style="width:40%;height:13px"></i><i class="sk" style="width:28%;height:10px;margin-top:8px"></i></div></div><i class="sk" style="width:100%;height:11px;margin-top:14px"></i><i class="sk" style="width:64%;height:11px;margin-top:8px"></i></div></div>';
  var L=RV.items.filter(function(x){return x.mine}).concat(RV.items.filter(function(x){return !x.mine}));
  var showForm=!RV.eid&&(RV.showNew===true||RV.mn===0);
  return rvSum()+(showForm?rvForm(false):(RV.eid?"":rvNewBtn()))+rvTp()+
@@ -8779,7 +8788,12 @@ function acBody(u){var v=acView(),D=axData(u),ld=(AP.err?'<div class="axld er"><
  if(v==="gift")return h+pinView(D);
  if(v==="bio")return h+bioView(D);
  if(v==="ids")return h+'<div class="panel axp"><div class="ah"><h3>ID de jeu enregistrés</h3><p>Retenus automatiquement lors de vos commandes pour recharger plus vite la prochaine fois. Ils sont liés à votre compte : vous les retrouvez sur tous vos appareils.</p></div>'+(D.ids.length?axIdList(D):'<p class="axnote">Aucun ID enregistré pour le moment. Saisissez et vérifiez votre ID de jeu lors d’une recharge : il sera retenu ici automatiquement. Vous pouvez le supprimer à tout moment avec « Supprimer ».</p><button type="button" class="btn sec full" data-go="cats"><span>Recharger un jeu</span></button>')+'</div><div class="panel axp"><div class="axsafe" style="margin:0;padding:0;border:0"><svg><use href="#i-shield"/></svg><p><b>Vérifiez toujours votre ID avant de payer.</b> Une recharge livrée sur un mauvais compte ne peut pas toujours être annulée.</p></div></div>';
- if(v==="info")return h+'<div class="axtwo axinfo"><div class="panel axp"><div class="ah"><h3>Identité</h3><p>Ces informations sont affichées sur votre compte et servent à traiter vos commandes.</p></div>'+(AP.matricule?'<div class="axkv"><span>Matricule client</span><b>'+esc(AP.matricule)+'</b></div>':"")+fld("aN","Nom complet","text","Ex : Rakoto Jean","name")+fld("aPs","Pseudo","text","Ex : Rakoto_ML","nickname",'<small class="sl2">24 caractères max : lettres, chiffres, _ . -</small>')+'<label class="lb" style="margin-top:14px;display:block">Photo de profil</label><div class="axphr"><button type="button" class="axmini" data-phpick="1"><span>'+(phUrl()?"Changer la photo":(u.gp?"Remplacer la photo Google":"Ajouter une photo"))+'</span></button>'+(phUrl()?'<button type="button" class="axmini rm" data-phrm="1">Retirer</button>':"")+'<small>JPG, PNG ou WebP</small></div></div><div class="panel axp"><div class="ah"><h3>Coordonnées</h3><p>Pour vous joindre en cas de besoin au sujet d’une commande.</p></div><div class="axkv"><span>Adresse e-mail</span><b>'+esc(u.m)+'</b></div>'+fld("aPh","Téléphone","tel","034 12 345 67","tel")+'<p class="axnote">Pour modifier votre mot de passe, ouvrez <button type="button" class="lk" data-nv="sec">Sécurité du compte</button>.</p></div></div><button class="btn full" id="axSave"><span>Enregistrer les modifications</span></button>';
+ if(v==="info"){var mc=AP.matricule||cid(u),dj="",gg=(u.pv||[]).indexOf("google")>-1;try{var dd=new Date(u.c);if(u.c&&!isNaN(dd.getTime()))dj=dd.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}catch(e){}
+  return h+'<div class="panel axp ifp"><div class="ifhd"><span class="ifav">'+avHtml(u)+'</span><div class="ifwho"><b>'+esc(u.n)+'</b><small>'+(u.ps?"@"+esc(u.ps):"Pseudo non défini")+'</small></div></div><div class="axphr"><button type="button" class="axmini" data-phpick="1"><span>'+(phUrl()?"Changer la photo":(u.gp?"Remplacer la photo Google":"Ajouter une photo"))+'</span></button>'+(phUrl()?'<button type="button" class="axmini rm" data-phrm="1">Retirer</button>':"")+'<small>JPG, PNG ou WebP</small></div></div>'+
+  '<div class="axtwo axinfo"><div class="panel axp"><div class="ah"><h3>Mes informations</h3><p>Elles servent à traiter vos commandes et à vous joindre si besoin.</p></div>'+fld("aN","Nom complet","text","Ex : Rakoto Jean","name",'<small class="sl2">Votre vrai nom, affiché sur votre compte.</small>')+fld("aPs","Pseudo (facultatif)","text","Ex : Rakoto_ML","nickname",'<small class="sl2">24 caractères max : lettres, chiffres, _ . -</small>')+fld("aPh","Téléphone","tel","034 12 345 67","tel",'<small class="sl2">Numéro malgache, utilisé seulement pour vous joindre au sujet d’une commande.</small>')+
+  '<div class="axkv"><span>Adresse e-mail</span><b>'+esc(u.m)+'</b></div><p class="axnote">L’adresse e-mail ne peut pas être modifiée.</p></div>'+
+  '<div class="panel axp"><div class="ah"><h3>Mon compte</h3><p>Ces informations ne se modifient pas.</p></div><div class="axkv"><span>Matricule client</span><b>'+esc(mc)+' <button class="cp cpi" data-copy="'+esc(mc)+'" aria-label="Copier le matricule" title="Copier">'+CPI+'</button></b></div>'+(dj?'<div class="axkv"><span>Membre depuis</span><b>'+esc(dj)+'</b></div>':"")+'<div class="axkv"><span>Connexion</span><b>'+(gg?"Google":"E-mail et mot de passe")+'</b></div><p class="axnote">Pour changer votre mot de passe ou gérer vos appareils, ouvrez <button type="button" class="lk" data-nv="sec">Sécurité du compte</button>.</p></div></div>'+
+  '<button class="btn full" id="axSave"><span>Enregistrer les modifications</span></button>'}
   if(v==="sec"){var isG=(u.pv||[]).indexOf("google")>-1&&(u.pv||[]).indexOf("email")<0;return h+'<div class="axtwo"><div class="panel axp"><div class="ah"><h3>Connexion</h3><p>Les informations liées à votre accès. Pour des raisons de sécurité, votre code PIN n’est jamais affiché : seul son état (activé ou non) l’est.</p></div><div class="axkv"><span>E-mail</span><b>'+esc(u.m)+'</b></div><div class="axkv"><span>Statut</span><b class="axok"><svg><use href="#i-check"/></svg>Compte protégé</b></div><div class="axkv"><span>Code PIN</span>'+pinTxt+'</div><div class="axkv"><span>Déverrouillage biométrique</span>'+bioStTxt()+'</div><div class="axkv"><span>Dernière connexion</span><b>'+fmtDt(u.ls)+'</b></div><div class="axkv"><span>Appareil actuel</span><b>'+esc(devName())+'</b></div><div class="axkv"><span>Compte créé le</span><b>'+(u.c?new Date(u.c).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}):"—")+'</b></div></div>'+
   (isG?'<div class="panel axp"><div class="ah"><h3>Connexion avec Google</h3><p>Votre compte est protégé par Google : il n’y a pas de mot de passe GameCash à gérer.</p></div><div class="axkv"><span>Méthode</span><b class="axok"><svg><use href="#i-check"/></svg>Google</b></div><p class="axnote">Pour changer de mot de passe Google, utilisez les paramètres de votre compte Google.</p></div></div>':'<div class="panel axp"><div class="ah"><h3>Mot de passe</h3><p>Changez-le régulièrement ; 8 caractères minimum.</p></div>'+fld("aC","Mot de passe actuel","password","Mot de passe actuel","current-password")+fld("aP","Nouveau mot de passe","password","8 caractères minimum","new-password",'<small class="sl2" id="axStr"></small>')+fld("aP2","Confirmer","password","Retapez-le ici","new-password")+'<button class="btn full" id="axPw"><span>Mettre à jour le mot de passe</span></button></div></div>')+
   '<div class="axtwo">'+
@@ -8973,7 +8987,7 @@ document.addEventListener("click",function(e){var t=e.target.closest?e.target.cl
  if(t.id==="dtheme"){var th=$("#theme");if(th)th.click();return}
  if(t.dataset.ax){atab=t.dataset.ax;go("account");return}
  if(!acct.contains(t))return;var u=curU();if(!u)return;
- if(t.dataset.nv){var nv=t.dataset.nv;if(nv===atab&&acView()===nv)return;axRipple(t,e);clearTimeout(axNavT);axNavT=setTimeout(function(){var u2=curU();if(!u2)return;if(atab==="gift"&&nv!=="gift"){try{window.gcLibLock()}catch(x){}}atab=nv;renderAcctView(u2);axSwap()},110);return}
+ if(t.dataset.nv){var nv=t.dataset.nv;if(nv===atab&&acView()===nv)return;axRipple(t,e);clearTimeout(axNavT);var bl=$("#aBody");if(bl)bl.classList.add("axlv");axNavT=setTimeout(function(){var u2=curU();if(!u2)return;if(atab==="gift"&&nv!=="gift"){try{window.gcLibLock()}catch(x){}}atab=nv;renderAcctView(u2);axSwap()},110);return}
  if(!sb)return;
  if(t.id==="axSave"){var n=$("#aN").value.trim(),ps=$("#aPs").value.trim(),ph=$("#aPh").value.replace(/[\s.-]/g,""),av="a1";
   if(vchk([["aN",n.length>=2,"Entrez votre nom complet."],["aPs",/^[A-Za-z0-9_. -]{0,24}$/.test(ps),"Lettres, chiffres, _ . - (24 max)."],["aPh",PHRE.test(ph),"Numéro invalide (ex. 034 12 345 67)."]]))return;
@@ -9151,7 +9165,7 @@ document.addEventListener("keydown",function(e){var t=e.target;if((e.key==="Ente
 /* ===== Icône « Copier » + effets du menu Compte ===== */
 function cpDone(c){clearTimeout(c.__cpt);c.classList.remove("done");void c.offsetWidth;c.classList.add("done");c.setAttribute("data-hold","1");c.__cpt=setTimeout(function(){if(c.isConnected){c.classList.remove("done");c.removeAttribute("data-hold")}},1600)}
 function axRipple(t,e){try{if(!t||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;var r=t.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,x=(e&&e.clientX?e.clientX:r.left+r.width/2)-r.left-s/2,y=(e&&e.clientY?e.clientY:r.top+r.height/2)-r.top-s/2,i=document.createElement("i");i.className="axrp";i.style.cssText="width:"+s+"px;height:"+s+"px;left:"+x+"px;top:"+y+"px";t.appendChild(i);setTimeout(function(){if(i.parentNode)i.remove()},560)}catch(x){}}
-function axSwap(){var b=document.getElementById("aBody");if(b){b.classList.remove("axswp");void b.offsetWidth;b.classList.add("axswp")}}
+function axSwap(){var b=document.getElementById("aBody");if(b){b.classList.remove("axlv","axswp");void b.offsetWidth;b.classList.add("axswp")}}
 var axNavT=0;
 function gpSt(){if(gpFor!==sess){gpin=null;gpFor=sess;GPR={};gpBusy=false;bioReset()}return gpin}
 function hasGiftCart(){return cart.some(function(i){var p=byId[i.id],g=(p&&p.g)||i.id,q=byId[g]||p;return !!q&&(q.k==="c"||vch(g))})}
@@ -14399,6 +14413,37 @@ html body #acct .rvnw:active,html body #acct .rvop:active{transform:scale(.97)}
 /* chat : le bouton flottant se cache quand le chat est en plein écran */
 body.sc-fullm .scfab{display:none!important}
 @media(prefers-reduced-motion:reduce){html body #acct .panel.rvi,html body #acct .panel.rvtp,html body #acct .rvk,html body #acct .rvtpi{transition:none}}
+
+/* ===== v8 : Avis (chargement + entrée/sortie), Informations personnelles, « En direct » ===== */
+html body #acct #aBody.axlv>*,html body #acct #aBody.axlv .axm>*{animation:none!important;opacity:0;transform:translateY(-8px);transition:opacity .11s ease,transform .11s ease}
+html body #acct .rvwt.rvsk{min-height:0;display:grid;gap:14px;padding:0;margin:12px 0 0;background:none;border:0;box-shadow:none}
+html body #acct .rvsk .sk{display:block;border-radius:8px;background:linear-gradient(90deg,var(--pri2) 25%,color-mix(in srgb,var(--pri2) 55%,var(--card)) 50%,var(--pri2) 75%);background-size:200% 100%;animation:gcShim 1.3s linear infinite}
+html body #acct .rvsk .sk.c{flex:none;width:44px;height:44px;border-radius:50%}
+html body #acct .rvsk .skr{display:flex;align-items:center;gap:12px}
+html body #acct .rvsk .skc{flex:1}
+@keyframes gcShim{from{background-position:200% 0}to{background-position:-200% 0}}
+html body #acct #aBody .rvsum,html body #acct #aBody .rvnw,html body #acct #aBody .rvtp,html body #acct #aBody .rvh4,html body #acct #aBody .rvi,html body #acct #aBody .rvem,html body #acct #aBody .rvc,html body #acct #aBody .rvf{animation:axSwp .38s cubic-bezier(.2,.8,.2,1) both!important}
+html body #acct #aBody>:nth-child(2){animation-delay:.04s!important}
+html body #acct #aBody>:nth-child(3){animation-delay:.08s!important}
+html body #acct #aBody>:nth-child(4){animation-delay:.12s!important}
+html body #acct #aBody>:nth-child(n+5){animation-delay:.16s!important}
+@media(prefers-reduced-motion:reduce){html body #acct #aBody .rvsum,html body #acct #aBody .rvnw,html body #acct #aBody .rvtp,html body #acct #aBody .rvh4,html body #acct #aBody .rvi,html body #acct #aBody .rvem,html body #acct #aBody .rvc,html body #acct #aBody .rvf,html body #acct .rvsk .sk{animation:none!important}}
+/* Informations personnelles */
+html body #acct .ifp{display:grid;gap:14px}
+html body #acct .ifhd{display:flex;align-items:center;gap:14px;min-width:0}
+html body #acct .ifav{flex:none;width:68px;height:68px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--pri2);color:var(--pri);font-weight:800;font-size:1.3rem;border:2px solid color-mix(in srgb,var(--pri) 30%,transparent)}
+html body #acct .ifav img{width:100%;height:100%;object-fit:cover;display:block}
+html body #acct .ifwho{min-width:0}
+html body #acct .ifwho b{display:block;font-size:1.08rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #acct .ifwho small{color:var(--mut);font-size:.86rem}
+html body #acct .axkv b .cpi{vertical-align:middle;margin-left:6px}
+/* « En direct » : états */
+.hlv b{font-weight:inherit}
+.hlv.wait{color:#b7791f;background:rgba(245,165,36,.16)}
+.hlv.wait i{background:#f5a524}
+.hlv.off{color:var(--mut);background:var(--pri2)}
+.hlv.off i{background:#98a2b3;animation:none}
+.hlt{text-transform:none;letter-spacing:0}
 </style>
 <script>
 (function(){
