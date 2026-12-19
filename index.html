@@ -6,7 +6,7 @@
 <script>/* date lisible : « 23 Août » ; avec l'année (« 12 Septembre 2025 ») au-delà d'un an */
 function gcNote(){return'<div class="gcnote" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 3.2-2M10.7 5.1A15 15 0 0 1 22 9M2 9a15 15 0 0 1 3-2.2M12 20h.01"/></svg><div><b>Vous êtes hors ligne</b><span>Vérifiez votre connexion. Les commandes sont indisponibles pour le moment.</span></div><button type="button" data-gcretry>Réessayer</button></div>'}
 function gcDay(t){try{var d=new Date(t),y=Date.now()-d.getTime()>=365*864e5,s=d.toLocaleDateString("fr-FR",{timeZone:"Indian/Antananarivo",day:"numeric",month:"long",year:y?"numeric":undefined});return s.replace(/(\d+\s)(\p{L})/u,function(m,a,b){return a+b.toUpperCase()})}catch(e){return""}}</script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <script id="gc-oauth-early">/* capture du retour Google (#access_token=…, ou erreur si annulé / refusé) avant tout autre script : sinon le routeur le remplace par #home et la session est perdue. En cas d'annulation, l'adresse est nettoyée AVANT l'initialisation de Supabase (sinon il déconnecterait la session en cours). */
 (function(){try{var h=location.hash||"",q=location.search||"";
 var tok=/(^|[#&?])(access_token|refresh_token)=/.test(h),err=/(^|[#&?])(error|error_code|error_description)=/.test(h)||/[?&](error|error_code|error_description)=/.test(q),code=/[?&]code=/.test(q);
@@ -8531,6 +8531,7 @@ function rvAv(it){
  if(it.anon)return'<span class="rva an">'+RV_USER+'</span>';
  var nm=it.name||"Client",hu=rvHue(nm);
  return'<span class="rva" style="background:hsl('+hu+' 70% 92%);color:hsl('+hu+' 60% 32%)">'+esc(rvIni(nm))+(/^https:\/\//.test(it.avatar||"")?'<img src="'+esc(it.avatar)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">':"")+'</span>'}
+function rvSub(){return RV.mn>0?"Vous avez publié "+RV.mn+" avis · modifiables à tout moment":"Notez GameCash MG et partagez votre expérience"}
 var RV_SEAL='<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#1877F2" d="M12 1.2L14.2 2.5L16.7 2.1L18 4.3L20.3 5.3L20.2 7.8L22 9.7L21.1 12L22 14.3L20.2 16.2L20.3 18.7L18 19.7L16.7 21.9L14.2 21.5L12 22.8L9.8 21.5L7.3 21.9L6 19.7L3.7 18.7L3.8 16.2L2 14.3L2.9 12L2 9.7L3.8 7.8L3.7 5.3L6 4.3L7.3 2.1L9.8 2.5Z"/><path d="M7.4 12.1L10.5 15.2L16.7 8.9" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function rvVf(){return '<div class="rvvf" role="img" aria-label="Compte vérifié"><span class="rvvs">'+RV_SEAL+'</span></div>'}
 function rvSum(){var n=RV.n,tot=Math.max(1,n);
@@ -13979,8 +13980,8 @@ try{
 
 <style id="gc-v10">
 /* ===== Avis : avis multiples, icônes discrètes, badge Vérifié / Non vérifié ===== */
-.rvdr{flex:none;align-self:flex-start;display:grid;justify-items:end;gap:6px}
-.rvtl{display:inline-flex;gap:4px}
+.rvdr{flex:none;align-self:flex-start;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.rvtl{display:flex;gap:6px;justify-content:flex-end;align-items:center}
 .rvic{width:32px;height:32px;border-radius:10px;border:0;display:grid;place-items:center;background:var(--pri2);color:var(--pri);cursor:pointer}
 .rvic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rvic.dg{background:rgba(239,68,68,.12);color:#dc2626}
@@ -13996,6 +13997,7 @@ try{
 /* ===== Chat plein écran : bouton rond masqué + fond neutre derrière le clavier ===== */
 body.sc-fullm .scfab,body.sc-open:has(#scw.full) .scfab{display:none!important}
 body.sc-fullm{overflow:hidden}
+.scw.full.gc-rs{top:0!important;bottom:0!important;height:auto!important}
 body.sc-fullm::before{content:"";position:fixed;inset:0;z-index:79;background:var(--bg,#f5f7fb)}
 </style>
 <script>
@@ -14003,10 +14005,14 @@ body.sc-fullm::before{content:"";position:fixed;inset:0;z-index:79;background:va
  var w=document.getElementById("scw");if(!w)return;
  function isFull(){return w.classList.contains("full")&&!w.hidden}
  function sync(){document.body.classList.toggle("sc-fullm",isFull())}
- function fx(){sync();if(!isFull())return;var vv=window.visualViewport;if(!vv)return;
-  w.style.setProperty("--vvt",Math.max(0,vv.offsetTop)+"px");w.style.setProperty("--vvh",Math.round(vv.height)+"px");
-  if(window.scrollY)window.scrollTo(0,0)}
- function later(){fx();[60,150,300,500,800,1200].forEach(function(t){setTimeout(fx,t)})}
+ function fx(){sync();if(!isFull())return;var vv=window.visualViewport;
+  var ih=window.innerHeight,rs=!vv||(Math.abs(ih-vv.height)<2&&vv.offsetTop<1);
+  w.classList.toggle("gc-rs",rs);
+  if(vv){w.style.setProperty("--vvt",Math.max(0,vv.offsetTop)+"px");w.style.setProperty("--vvh",Math.round(vv.height)+"px")}
+  if(window.scrollY)window.scrollTo(0,0);
+  var m=document.getElementById("scMsgs"),a=document.getElementById("aiMsgs");[m,a].forEach(function(x){if(x&&x.offsetParent&&x.scrollHeight-x.scrollTop-x.clientHeight<420)x.scrollTop=x.scrollHeight})}
+ var pt=null;function poll(){clearInterval(pt);var n=0;pt=setInterval(function(){fx();if(++n>25||!w.contains(document.activeElement)&&n>8)clearInterval(pt)},120)}
+ function later(){fx();poll()}
  try{new MutationObserver(sync).observe(w,{attributes:true,attributeFilter:["class","hidden"]})}catch(e){}
  sync();
  if(window.visualViewport){visualViewport.addEventListener("resize",fx);visualViewport.addEventListener("scroll",fx)}
